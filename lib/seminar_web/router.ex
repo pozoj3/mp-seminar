@@ -17,6 +17,10 @@ defmodule SeminarWeb.Router do
   scope "/", SeminarWeb do
     pipe_through :browser
 
+    get "/seminar", PageController, :seminar
+    get "/kod", PageController, :kod
+
+
     get "/", PageController, :home
   end
 

@@ -1,0 +1,148 @@
+<Layouts.app flash={@flash}>
+  <article class="mx-auto max-w-3xl space-y-12">
+    <%!-- Naslov --%>
+    <header class="space-y-2 border-b border-base-300 pb-6">
+      <p class="text-sm uppercase tracking-wide text-base-content/60">Seminar · Ime kolegija</p>
+      <h1 class="text-3xl font-bold sm:text-4xl">Naslov seminara</h1>
+      <p class="text-base-content/70">Petar Grubić · studeni 2026.</p>
+    </header>
+
+    <%!-- Sadržaj --%>
+    <nav aria-label="Sadržaj" class="rounded-box bg-base-200 p-6">
+      <h2 class="mb-3 text-lg font-semibold">Sadržaj</h2>
+      <ol class="list-decimal space-y-1 pl-5">
+        <li><a href="#uvod" class="link link-hover">Uvod</a></li>
+        <li>
+          <a href="#pozadina" class="link link-hover">Teorijska pozadina</a>
+          <ol class="mt-1 list-[lower-alpha] space-y-1 pl-5">
+            <li><a href="#osnovni-pojmovi" class="link link-hover">Osnovni pojmovi</a></li>
+            <li><a href="#povijest" class="link link-hover">Kratka povijest</a></li>
+          </ol>
+        </li>
+        <li><a href="#implementacija" class="link link-hover">Implementacija</a></li>
+        <li><a href="#rezultati" class="link link-hover">Rezultati</a></li>
+        <li><a href="#zakljucak" class="link link-hover">Zaključak</a></li>
+        <li><a href="#literatura" class="link link-hover">Literatura</a></li>
+      </ol>
+    </nav>
+
+    <%!-- 1. Uvod --%>
+    <section id="uvod" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold">1. Uvod</h2>
+      <p class="leading-relaxed">
+        Ovo je privremeni tekst uvoda. Ovdje ukratko opisuješ temu seminara, zašto je
+        zanimljiva i što će čitatelj naučiti. Jedan do dva odlomka su dovoljna.
+      </p>
+      <p class="leading-relaxed">
+        Drugi odlomak uvoda može navesti strukturu rada: u drugom poglavlju je teorijska
+        pozadina, u trećem implementacija, a u četvrtom rezultati.
+      </p>
+    </section>
+
+    <%!-- 2. Teorijska pozadina --%>
+    <section id="pozadina" class="scroll-mt-24 space-y-6">
+      <h2 class="text-2xl font-semibold">2. Teorijska pozadina</h2>
+
+      <div id="osnovni-pojmovi" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.1 Osnovni pojmovi</h3>
+        <p class="leading-relaxed">
+          Privremeni tekst o osnovnim pojmovima. Ovdje definiraš pojmove koje koristiš
+          kroz ostatak seminara.
+        </p>
+        <ul class="list-disc space-y-1 pl-6">
+          <li><strong>Pojam A</strong>: kratka definicija prvog pojma.</li>
+          <li><strong>Pojam B</strong>: kratka definicija drugog pojma.</li>
+          <li><strong>Pojam C</strong>: kratka definicija trećeg pojma.</li>
+        </ul>
+      </div>
+
+      <figure class="space-y-2">
+        <img
+          src={~p"/images/placeholder.svg"}
+          alt="Privremena slika: ovdje dolazi dijagram ili ilustracija"
+          class="w-full rounded-box border border-base-300"
+        />
+        <figcaption class="text-center text-sm text-base-content/60">
+          Slika 1. Opis slike (privremeno)
+        </figcaption>
+      </figure>
+
+      <div id="povijest" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.2 Kratka povijest</h3>
+        <p class="leading-relaxed">
+          Privremeni tekst o povijesti teme: tko je što otkrio ili predložio i kada.
+          Možeš navesti izvore iz literature, npr. [1].
+        </p>
+      </div>
+    </section>
+
+    <%!-- 3. Implementacija --%>
+    <section id="implementacija" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold">3. Implementacija</h2>
+      <p class="leading-relaxed">
+        Privremeni tekst o implementaciji. Ovdje objašnjavaš kod i pokazuješ najvažnije
+        isječke. Cijeli kod je u repozitoriju seminara.
+      </p>
+      <pre class="overflow-x-auto rounded-box bg-base-300 p-4 text-sm"><code>def zbroji(a, b) do
+  a + b
+end</code></pre>
+      <p class="leading-relaxed">
+        Cijeli kod:
+        <a href="https://github.com/pozoj3/seminar" class="link link-primary">github.com/pozoj3/seminar</a>
+      </p>
+    </section>
+
+    <%!-- 4. Rezultati --%>
+    <section id="rezultati" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold">4. Rezultati</h2>
+      <p class="leading-relaxed">
+        Privremeni tekst o rezultatima. Ako imaš brojeve, tablica ih lijepo prikaže:
+      </p>
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Ulaz</th>
+              <th>Vrijeme (ms)</th>
+              <th>Napomena</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Primjer 1</td>
+              <td>12</td>
+              <td>privremeno</td>
+            </tr>
+            <tr>
+              <td>Primjer 2</td>
+              <td>48</td>
+              <td>privremeno</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <%!-- 5. Zaključak --%>
+    <section id="zakljucak" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold">5. Zaključak</h2>
+      <p class="leading-relaxed">
+        Privremeni tekst zaključka: što je pokazano, što je ostalo otvoreno i što bi se
+        moglo napraviti dalje.
+      </p>
+    </section>
+
+    <%!-- Literatura --%>
+    <section id="literatura" class="scroll-mt-24 space-y-4 border-t border-base-300 pt-6">
+      <h2 class="text-2xl font-semibold">Literatura</h2>
+      <ol class="list-decimal space-y-1 pl-6 text-sm">
+        <li>Autor, A. <em>Naslov knjige</em>. Izdavač, godina.</li>
+        <li>Autor, B. „Naslov članka”. <em>Časopis</em>, godina.</li>
+      </ol>
+    </section>
+
+    <p class="pb-8 text-center">
+      <a href="#" class="link link-hover text-sm">Natrag na vrh</a>
+    </p>
+  </article>
+</Layouts.app>
