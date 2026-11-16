@@ -50,6 +50,8 @@ if config_env() == :prod do
 
   maybe_ipv6 = if System.get_env("ECTO_IPV6") in ~w(true 1), do: [:inet6], else: []
 
+  config :seminar, :admin_password, System.fetch_env!("ADMIN_PASSWORD")
+
   config :seminar, Seminar.Repo,
     # ssl: true,
     url: database_url,

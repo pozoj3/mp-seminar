@@ -14,6 +14,10 @@ defmodule SeminarWeb.Router do
     plug :accepts, ["json"]
   end
 
+  pipeline :admin do
+    plug :admin_auth
+  end
+
   scope "/", SeminarWeb do
     pipe_through :browser
 
@@ -26,7 +30,11 @@ defmodule SeminarWeb.Router do
   end
 
   scope "/admin", SeminarWeb.Admin do
-    pipe_through :browser
+    pipe_through [:browser, :admin]
+
+    get "/", AdminController, :home
+
+    get "/login", AdminController, :login
 
     get "/index", AdminController, :index
   end
@@ -51,5 +59,12 @@ defmodule SeminarWeb.Router do
       live_dashboard "/dashboard", metrics: SeminarWeb.Telemetry
       forward "/mailbox", Plug.Swoosh.MailboxPreview
     end
+  end
+
+  defp admin_auth(conn, _opts) do
+    Plug.BasicAuth.basic_auth(conn,
+      username: "admin",
+      password: Application.fetch_env!(:seminar, :admin_password)
+    )
   end
 end

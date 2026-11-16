@@ -1,0 +1,47 @@
+<Layouts.app flash={@flash}>
+  <section class="space-y-6">
+    <header class="space-y-2 border-b border-base-300 pb-6">
+      <p class="text-sm uppercase tracking-wide text-base-content/60">Admin</p>
+      <h1 class="text-3xl font-bold">Rezultati kviza</h1>
+      <p class="text-base-content/70">
+        Ovdje će biti svi odgovori iz kviza. Za sad nema podataka, jer baza još nije spojena.
+      </p>
+    </header>
+
+    <div class="stats stats-vertical w-full border border-base-300 sm:stats-horizontal">
+      <div class="stat">
+        <div class="stat-title">Broj odgovora</div>
+        <div class="stat-value">0</div>
+        <div class="stat-desc">privremeno</div>
+      </div>
+      <div class="stat">
+        <div class="stat-title">Zadnji odgovor</div>
+        <div class="stat-value text-2xl">—</div>
+        <div class="stat-desc">privremeno</div>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto rounded-box border border-base-300">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Ime i prezime</th>
+            <th>Pitanje 1</th>
+            <th>Pitanje 2</th>
+            <th>Pitanje 3</th>
+            <th>Pitanje 4</th>
+            <th>Pitanje 5</th>
+            <th>Vrijeme</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="7" class="py-8 text-center text-base-content/60">
+              Još nema odgovora.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Layouts.app>
