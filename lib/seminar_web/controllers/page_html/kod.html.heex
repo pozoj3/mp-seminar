@@ -1,0 +1,82 @@
+<Layouts.app flash={@flash}>
+  <article class="mx-auto max-w-3xl space-y-12">
+    <%!-- Naslov --%>
+    <header class="space-y-3 border-b border-base-300 pb-6">
+      <h1 class="text-3xl font-bold sm:text-4xl">Kod</h1>
+      <p class="leading-relaxed text-base-content/70">
+        Ovdje su najvažniji dijelovi koda iz seminara, s kratkim objašnjenjem.
+        Cijeli kod je u repozitoriju.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://github.com/pozoj3/seminar" class="btn btn-primary">
+          Repozitorij na GitHubu
+        </a>
+        <a
+          href="https://github.com/pozoj3/seminar/archive/refs/heads/main.zip"
+          class="btn btn-outline"
+        >
+          Preuzmi kod (ZIP)
+        </a>
+      </div>
+    </header>
+
+    <%!-- Isječak 1 --%>
+    <section class="space-y-4">
+      <h2 class="text-2xl font-semibold">1. Glavna funkcija</h2>
+      <p class="leading-relaxed">
+        Privremeni opis: što ova funkcija radi i zašto je bitna za temu seminara.
+      </p>
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-2 font-mono text-xs text-base-content/70">
+          kod/glavno.ex
+        </div>
+        <pre class="overflow-x-auto bg-base-300 p-4 text-sm"><code>def zbroji(a, b) do
+  a + b
+end
+
+def zbroji_listu(lista) do
+  Enum.reduce(lista, 0, &amp;zbroji/2)
+end</code></pre>
+      </div>
+      <p class="leading-relaxed">
+        Privremeno objašnjenje koda ispod isječka, red po red ili samo najvažniji dio.
+      </p>
+    </section>
+
+    <%!-- Isječak 2: kod s vitičastim zagradama --%>
+    <section class="space-y-4">
+      <h2 class="text-2xl font-semibold">2. Pomoćna funkcija</h2>
+      <p class="leading-relaxed">
+        Privremeni opis drugog isječka. Ovaj kod sadrži vitičaste zagrade, pa
+        <code class="font-mono">pre</code>
+        ima atribut <code class="font-mono">phx-no-curly-interpolation</code>,
+        da ih HEEx ne tumači kao Elixir.
+      </p>
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-2 font-mono text-xs text-base-content/70">
+          kod/pomocno.ex
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 text-sm"><code>def novi_igrac(ime) do
+  %{ime: ime, bodovi: 0}
+end
+
+def dodaj_bodove(igrac, n) do
+  {:ok, %{igrac | bodovi: igrac.bodovi + n}}
+end</code></pre>
+      </div>
+    </section>
+
+    <%!-- Pokretanje --%>
+    <section class="space-y-4">
+      <h2 class="text-2xl font-semibold">3. Kako pokrenuti</h2>
+      <ol class="list-decimal space-y-2 pl-6">
+        <li>Preuzmi ili kloniraj repozitorij.</li>
+        <li>Uđi u folder <code class="font-mono">kod</code>.</li>
+        <li>Pokreni naredbu ispod.</li>
+      </ol>
+      <pre class="overflow-x-auto rounded-box bg-base-300 p-4 text-sm"><code>git clone https://github.com/pozoj3/seminar.git
+cd seminar/kod
+elixir glavno.exs</code></pre>
+    </section>
+  </article>
+</Layouts.app>

@@ -1,0 +1,5 @@
+defmodule SeminarWeb.AdminHTML do
+  use SeminarWeb, :html
+
+  embed_templates "admin_html/*"
+end

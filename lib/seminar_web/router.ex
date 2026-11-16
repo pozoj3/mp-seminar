@@ -20,8 +20,15 @@ defmodule SeminarWeb.Router do
     get "/seminar", PageController, :seminar
     get "/kod", PageController, :kod
 
+    get "/kviz", PageController, :kviz
 
     get "/", PageController, :home
+  end
+
+  scope "/admin", SeminarWeb.Admin do
+    pipe_through :browser
+
+    get "/index", AdminController, :index
   end
 
   # Other scopes may use custom stacks.

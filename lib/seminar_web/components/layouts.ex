@@ -25,48 +25,48 @@ defmodule SeminarWeb.Layouts do
       </Layouts.app>
 
   """
+
+  # Zamijeni ovim cijelu postojecu funkciju `app` u
+  # lib/seminar_web/components/layouts.ex
+  # (od `attr :flash ...` iznad nje do `end` na njenom kraju).
+  # Funkcije `flash_group` i `theme_toggle` ispod nje ostavi kakve jesu.
+
   attr :flash, :map, required: true, doc: "the map of flash messages"
 
   attr :current_scope, :map,
     default: nil,
-    doc: "the current [scope](https://phoenix.hexdocs.pm/scopes.html)"
+    doc: "the current [scope](https://hexdocs.pm/phoenix/scopes.html)"
 
   slot :inner_block, required: true
 
   def app(assigns) do
     ~H"""
-    <header class="navbar px-4 sm:px-6 lg:px-8">
-      <div class="flex-1">
-        <a href="/" class="flex-1 flex w-fit items-center gap-2">
-          <img src={~p"/images/logo.svg"} width="36" />
-          <span class="text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</span>
-        </a>
-      </div>
-      <div class="flex-none">
-        <ul class="flex px-1 space-x-4 items-center">
-          <li>
-            <a href="https://phoenixframework.org/" class="btn btn-ghost">Website</a>
-          </li>
-          <li>
-            <a href="https://github.com/phoenixframework/phoenix" class="btn btn-ghost">GitHub</a>
-          </li>
-          <li>
-            <.theme_toggle />
-          </li>
-          <li>
-            <a href="https://phoenix.hexdocs.pm/overview.html" class="btn btn-primary">
-              Get Started <span aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
+    <header class="sticky top-0 z-10 border-b border-base-300 bg-base-100/90 backdrop-blur">
+      <nav class="mx-auto flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+        <.link navigate={~p"/"} class="mr-auto text-lg font-bold">
+          Naslov seminara
+        </.link>
+
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <li><.link navigate={~p"/seminar"} class="link link-hover">Seminar</.link></li>
+          <li><.link navigate={~p"/kod"} class="link link-hover">Kod</.link></li>
+          <%!-- Odkomentiraj kad dodas rutu za kviz:
+          <li><.link navigate={~p"/kviz"} class="link link-hover">Kviz</.link></li>
+          --%>
+          <li><.theme_toggle /></li>
         </ul>
-      </div>
+      </nav>
     </header>
 
-    <main class="px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl space-y-4">
+    <main class="px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl">
         {render_slot(@inner_block)}
       </div>
     </main>
+
+    <footer class="border-t border-base-300 px-4 py-6 text-center text-sm text-base-content/60">
+      Petar Grubić · Seminar iz kolegija · 2026.
+    </footer>
 
     <.flash_group flash={@flash} />
     """
