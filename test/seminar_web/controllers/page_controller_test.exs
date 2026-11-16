@@ -1,8 +1,8 @@
 defmodule SeminarWeb.PageControllerTest do
   use SeminarWeb.ConnCase
 
-  test "GET /", %{conn: conn} do
+  test "GET / preusmjerava na /seminar", %{conn: conn} do
     conn = get(conn, ~p"/")
-    assert html_response(conn, 200) =~ "Peace of mind from prototype to production"
+    assert redirected_to(conn) == ~p"/seminar"
   end
 end
