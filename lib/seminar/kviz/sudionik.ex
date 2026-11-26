@@ -7,6 +7,8 @@ defmodule Seminar.Kviz.Sudionik do
     field :pocetak, :utc_datetime
     field :kraj, :utc_datetime
 
+    has_many :odgovori, Seminar.Kviz.Odgovor
+
     timestamps(type: :utc_datetime)
   end
 

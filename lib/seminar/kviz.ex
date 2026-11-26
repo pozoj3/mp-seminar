@@ -207,4 +207,100 @@ defmodule Seminar.Kviz do
   def change_sudionik(%Sudionik{} = sudionik, attrs \\ %{}) do
     Sudionik.changeset(sudionik, attrs)
   end
+
+  alias Seminar.Kviz.Odgovor
+
+  @doc """
+  Returns the list of odgovori.
+
+  ## Examples
+
+      iex> list_odgovori()
+      [%Odgovor{}, ...]
+
+  """
+  def list_odgovori do
+    Repo.all(Odgovor)
+  end
+
+  @doc """
+  Gets a single odgovor.
+
+  Raises `Ecto.NoResultsError` if the Odgovor does not exist.
+
+  ## Examples
+
+      iex> get_odgovor!(123)
+      %Odgovor{}
+
+      iex> get_odgovor!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_odgovor!(id), do: Repo.get!(Odgovor, id)
+
+  @doc """
+  Creates a odgovor.
+
+  ## Examples
+
+      iex> create_odgovor(%{field: value})
+      {:ok, %Odgovor{}}
+
+      iex> create_odgovor(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_odgovor(attrs) do
+    %Odgovor{}
+    |> Odgovor.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a odgovor.
+
+  ## Examples
+
+      iex> update_odgovor(odgovor, %{field: new_value})
+      {:ok, %Odgovor{}}
+
+      iex> update_odgovor(odgovor, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_odgovor(%Odgovor{} = odgovor, attrs) do
+    odgovor
+    |> Odgovor.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a odgovor.
+
+  ## Examples
+
+      iex> delete_odgovor(odgovor)
+      {:ok, %Odgovor{}}
+
+      iex> delete_odgovor(odgovor)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_odgovor(%Odgovor{} = odgovor) do
+    Repo.delete(odgovor)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking odgovor changes.
+
+  ## Examples
+
+      iex> change_odgovor(odgovor)
+      %Ecto.Changeset{data: %Odgovor{}}
+
+  """
+  def change_odgovor(%Odgovor{} = odgovor, attrs \\ %{}) do
+    Odgovor.changeset(odgovor, attrs)
+  end
 end

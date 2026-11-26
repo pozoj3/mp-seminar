@@ -155,4 +155,49 @@ defmodule Seminar.KvizTest do
       assert %Ecto.Changeset{} = Kviz.change_sudionik(sudionik)
     end
   end
+
+  describe "odgovori" do
+    alias Seminar.Kviz.Odgovor
+
+    import Seminar.KvizFixtures
+
+    test "create_odgovor/1 sprema odgovor sudionika na pitanje" do
+      sudionik = sudionik_fixture()
+      pitanje = pitanje_fixture()
+
+      assert {:ok, %Odgovor{} = odgovor} =
+               Kviz.create_odgovor(%{
+                 odgovor: "Zagreb",
+                 sudionik_id: sudionik.id,
+                 pitanje_id: pitanje.id
+               })
+
+      assert odgovor.odgovor == "Zagreb"
+    end
+
+    test "create_odgovor/1 bez sudionika i pitanja vraća grešku" do
+      assert {:error, %Ecto.Changeset{}} = Kviz.create_odgovor(%{odgovor: "x"})
+    end
+
+    test "isti sudionik ne može dvaput odgovoriti na isto pitanje" do
+      odgovor = odgovor_fixture()
+
+      assert {:error, changeset} =
+               Kviz.create_odgovor(%{
+                 odgovor: "y",
+                 sudionik_id: odgovor.sudionik_id,
+                 pitanje_id: odgovor.pitanje_id
+               })
+
+      assert "već postoji odgovor na ovo pitanje" in errors_on(changeset).sudionik_id
+    end
+
+    test "brisanje sudionika briše i njegove odgovore" do
+      odgovor = odgovor_fixture()
+      sudionik = Kviz.get_sudionik!(odgovor.sudionik_id)
+
+      assert {:ok, _} = Kviz.delete_sudionik(sudionik)
+      assert_raise Ecto.NoResultsError, fn -> Kviz.get_odgovor!(odgovor.id) end
+    end
+  end
 end

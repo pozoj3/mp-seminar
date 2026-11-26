@@ -38,4 +38,23 @@ defmodule Seminar.KvizFixtures do
 
     sudionik
   end
+
+  @doc """
+  Generate a odgovor.
+  """
+  def odgovor_fixture(attrs \\ %{}) do
+    sudionik = sudionik_fixture()
+    pitanje = pitanje_fixture()
+
+    {:ok, odgovor} =
+      attrs
+      |> Enum.into(%{
+        odgovor: "some odgovor",
+        sudionik_id: sudionik.id,
+        pitanje_id: pitanje.id
+      })
+      |> Seminar.Kviz.create_odgovor()
+
+    odgovor
+  end
 end

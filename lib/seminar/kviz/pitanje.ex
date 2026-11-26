@@ -10,6 +10,8 @@ defmodule Seminar.Kviz.Pitanje do
     field :tocan_odgovor, :string
     field :redoslijed, :integer, default: 0
 
+    has_many :odgovori, Seminar.Kviz.Odgovor
+
     timestamps(type: :utc_datetime)
   end
 
