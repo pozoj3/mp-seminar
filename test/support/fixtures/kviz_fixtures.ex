@@ -22,4 +22,20 @@ defmodule Seminar.KvizFixtures do
 
     pitanje
   end
+
+  @doc """
+  Generate a sudionik.
+  """
+  def sudionik_fixture(attrs \\ %{}) do
+    {:ok, sudionik} =
+      attrs
+      |> Enum.into(%{
+        ime: "some ime",
+        kraj: ~U[2026-11-25 11:08:00Z],
+        pocetak: ~U[2026-11-25 11:08:00Z]
+      })
+      |> Seminar.Kviz.create_sudionik()
+
+    sudionik
+  end
 end

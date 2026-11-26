@@ -88,4 +88,71 @@ defmodule Seminar.KvizTest do
       assert %Ecto.Changeset{} = Kviz.change_pitanje(pitanje)
     end
   end
+
+  describe "sudionici" do
+    alias Seminar.Kviz.Sudionik
+
+    import Seminar.KvizFixtures
+
+    @invalid_attrs %{ime: nil, pocetak: nil, kraj: nil}
+
+    test "list_sudionici/0 returns all sudionici" do
+      sudionik = sudionik_fixture()
+      assert Kviz.list_sudionici() == [sudionik]
+    end
+
+    test "get_sudionik!/1 returns the sudionik with given id" do
+      sudionik = sudionik_fixture()
+      assert Kviz.get_sudionik!(sudionik.id) == sudionik
+    end
+
+    test "create_sudionik/1 with valid data creates a sudionik" do
+      valid_attrs = %{
+        ime: "some ime",
+        pocetak: ~U[2026-11-25 11:08:00Z],
+        kraj: ~U[2026-11-25 11:08:00Z]
+      }
+
+      assert {:ok, %Sudionik{} = sudionik} = Kviz.create_sudionik(valid_attrs)
+      assert sudionik.ime == "some ime"
+      assert sudionik.pocetak == ~U[2026-11-25 11:08:00Z]
+      assert sudionik.kraj == ~U[2026-11-25 11:08:00Z]
+    end
+
+    test "create_sudionik/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Kviz.create_sudionik(@invalid_attrs)
+    end
+
+    test "update_sudionik/2 with valid data updates the sudionik" do
+      sudionik = sudionik_fixture()
+
+      update_attrs = %{
+        ime: "some updated ime",
+        pocetak: ~U[2026-11-26 11:08:00Z],
+        kraj: ~U[2026-11-26 11:08:00Z]
+      }
+
+      assert {:ok, %Sudionik{} = sudionik} = Kviz.update_sudionik(sudionik, update_attrs)
+      assert sudionik.ime == "some updated ime"
+      assert sudionik.pocetak == ~U[2026-11-26 11:08:00Z]
+      assert sudionik.kraj == ~U[2026-11-26 11:08:00Z]
+    end
+
+    test "update_sudionik/2 with invalid data returns error changeset" do
+      sudionik = sudionik_fixture()
+      assert {:error, %Ecto.Changeset{}} = Kviz.update_sudionik(sudionik, @invalid_attrs)
+      assert sudionik == Kviz.get_sudionik!(sudionik.id)
+    end
+
+    test "delete_sudionik/1 deletes the sudionik" do
+      sudionik = sudionik_fixture()
+      assert {:ok, %Sudionik{}} = Kviz.delete_sudionik(sudionik)
+      assert_raise Ecto.NoResultsError, fn -> Kviz.get_sudionik!(sudionik.id) end
+    end
+
+    test "change_sudionik/1 returns a sudionik changeset" do
+      sudionik = sudionik_fixture()
+      assert %Ecto.Changeset{} = Kviz.change_sudionik(sudionik)
+    end
+  end
 end
