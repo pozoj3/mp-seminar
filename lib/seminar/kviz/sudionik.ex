@@ -35,4 +35,13 @@ defmodule Seminar.Kviz.Sudionik do
 
   defp trim_ime(ime) when is_binary(ime), do: String.trim(ime)
   defp trim_ime(ime), do: ime
+
+  @doc """
+  Changeset za slanje cijelog kviza: sudionik zajedno sa svim odgovorima.
+  """
+  def kviz_changeset(sudionik, attrs) do
+    sudionik
+    |> changeset(attrs)
+    |> cast_assoc(:odgovori, with: &Seminar.Kviz.Odgovor.kviz_changeset/2)
+  end
 end

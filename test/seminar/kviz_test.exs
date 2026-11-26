@@ -200,4 +200,51 @@ defmodule Seminar.KvizTest do
       assert_raise Ecto.NoResultsError, fn -> Kviz.get_odgovor!(odgovor.id) end
     end
   end
+
+  describe "posalji_kviz/1" do
+    import Seminar.KvizFixtures
+
+    setup do
+      %{sad: DateTime.utc_now() |> DateTime.truncate(:second)}
+    end
+
+    test "sprema sudionika i sve odgovore", %{sad: sad} do
+      p1 = pitanje_fixture()
+      p2 = pitanje_fixture()
+
+      attrs = %{
+        ime: "Ana",
+        pocetak: sad,
+        kraj: sad,
+        odgovori: [%{pitanje_id: p1.id, odgovor: "a"}, %{pitanje_id: p2.id, odgovor: "b"}]
+      }
+
+      assert {:ok, sudionik} = Kviz.posalji_kviz(attrs)
+      assert length(sudionik.odgovori) == 2
+      assert Enum.all?(sudionik.odgovori, &(&1.sudionik_id == sudionik.id))
+    end
+
+    test "neispravan odgovor: ništa se ne sprema", %{sad: sad} do
+      p1 = pitanje_fixture()
+
+      attrs = %{
+        ime: "Ana",
+        pocetak: sad,
+        odgovori: [%{pitanje_id: p1.id, odgovor: "a"}, %{odgovor: "bez pitanja"}]
+      }
+
+      assert {:error, %Ecto.Changeset{}} = Kviz.posalji_kviz(attrs)
+      assert Kviz.list_sudionici() == []
+    end
+
+    test "prazno ime: ništa se ne sprema", %{sad: sad} do
+      p1 = pitanje_fixture()
+
+      attrs = %{ime: "", pocetak: sad, odgovori: [%{pitanje_id: p1.id, odgovor: "a"}]}
+
+      assert {:error, changeset} = Kviz.posalji_kviz(attrs)
+      assert "can't be blank" in errors_on(changeset).ime
+      assert Kviz.list_sudionici() == []
+    end
+  end
 end

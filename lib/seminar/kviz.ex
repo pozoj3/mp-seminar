@@ -303,4 +303,23 @@ defmodule Seminar.Kviz do
   def change_odgovor(%Odgovor{} = odgovor, attrs \\ %{}) do
     Odgovor.changeset(odgovor, attrs)
   end
+
+  @doc """
+  Sprema sudionika i sve njegove odgovore odjednom.
+
+  Vraća `{:ok, sudionik}` ili `{:error, changeset}`. Ako bilo što nije ispravno,
+  ništa se ne sprema.
+  """
+  def posalji_kviz(attrs) do
+    %Sudionik{}
+    |> Sudionik.kviz_changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Vraća changeset za formu kviza. Koristit će ga LiveView.
+  """
+  def change_kviz(%Sudionik{} = sudionik \\ %Sudionik{}, attrs \\ %{}) do
+    Sudionik.kviz_changeset(sudionik, attrs)
+  end
 end

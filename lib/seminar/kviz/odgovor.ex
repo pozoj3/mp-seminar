@@ -21,4 +21,18 @@ defmodule Seminar.Kviz.Odgovor do
       message: "već postoji odgovor na ovo pitanje"
     )
   end
+
+  @doc """
+  Changeset za odgovor koji se sprema zajedno sa sudionikom (vidi `Kviz.posalji_kviz/1`).
+  `sudionik_id` ne treba zadavati, Ecto ga postavi sam.
+  """
+  def kviz_changeset(odgovor, attrs) do
+    odgovor
+    |> cast(attrs, [:odgovor, :pitanje_id])
+    |> validate_required([:pitanje_id])
+    |> assoc_constraint(:pitanje)
+    |> unique_constraint([:sudionik_id, :pitanje_id],
+      message: "već postoji odgovor na ovo pitanje"
+    )
+  end
 end
