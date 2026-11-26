@@ -37,6 +37,8 @@ defmodule SeminarWeb.Router do
     get "/login", AdminController, :login
 
     get "/index", AdminController, :index
+
+    get "/kviz", AdminController, :kviz
   end
 
   # Other scopes may use custom stacks.

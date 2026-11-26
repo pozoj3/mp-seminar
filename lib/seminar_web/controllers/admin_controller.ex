@@ -12,4 +12,8 @@ defmodule SeminarWeb.Admin.AdminController do
   def home(conn, _params) do
     redirect(conn, to: ~p"/admin/index")
   end
+
+  def kviz(conn, _params) do
+    redirect(conn, to: ~p"/admin/index")
+  end
 end
