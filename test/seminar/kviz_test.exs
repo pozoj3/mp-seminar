@@ -41,8 +41,8 @@ defmodule Seminar.KvizTest do
       assert pitanje.aktivno == true
       assert pitanje.tekst == "some tekst"
       assert pitanje.tip == :slobodno
-      assert pitanje.opcije == ["option1", "option2"]
-      assert pitanje.tocan_odgovor == "some tocan_odgovor"
+      assert pitanje.opcije == []
+      assert pitanje.tocan_odgovor == nil
       assert pitanje.redoslijed == 42
     end
 

@@ -8,6 +8,10 @@ defmodule Seminar.Kviz do
 
   alias Seminar.Kviz.Pitanje
 
+  def sljedeci_redoslijed do
+    (Repo.aggregate(Pitanje, :max, :redoslijed) || 0) + 1
+  end
+
   @doc """
   Returns the list of pitanja.
 
@@ -18,7 +22,9 @@ defmodule Seminar.Kviz do
 
   """
   def list_pitanja do
-    Repo.all(Pitanje)
+    Pitanje
+    |> order_by([:redoslijed, :id])
+    |> Repo.all()
   end
 
   @doc """
@@ -27,7 +33,7 @@ defmodule Seminar.Kviz do
   def list_aktivna_pitanja do
     Pitanje
     |> where(aktivno: true)
-    |> order_by(:redoslijed)
+    |> order_by([:redoslijed, :id])
     |> Repo.all()
   end
 
@@ -96,7 +102,12 @@ defmodule Seminar.Kviz do
 
   """
   def delete_pitanje(%Pitanje{} = pitanje) do
-    Repo.delete(pitanje)
+    pitanje
+    |> Ecto.Changeset.change()
+    |> Ecto.Changeset.no_assoc_constraint(:odgovori,
+      message: "pitanje ima odgovore, deaktiviraj ga umjesto brisanja"
+    )
+    |> Repo.delete()
   end
 
   @doc """

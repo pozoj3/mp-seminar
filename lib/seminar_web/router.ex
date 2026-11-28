@@ -41,6 +41,15 @@ defmodule SeminarWeb.Router do
     get "/kviz", AdminController, :kviz
   end
 
+  scope "/admin", SeminarWeb do
+    pipe_through [:browser, :admin]
+
+    live "/pitanja", PitanjeLive.Index, :index
+    live "/pitanja/new", PitanjeLive.Form, :new
+    live "/pitanja/:id", PitanjeLive.Show, :show
+    live "/pitanja/:id/edit", PitanjeLive.Form, :edit
+  end
+
   # Other scopes may use custom stacks.
   # scope "/api", SeminarWeb do
   #   pipe_through :api
