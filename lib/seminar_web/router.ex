@@ -24,7 +24,9 @@ defmodule SeminarWeb.Router do
     get "/seminar", PageController, :seminar
     get "/kod", PageController, :kod
 
-    get "/kviz", PageController, :kviz
+    live "/kviz", KvizLive
+
+    get "/kviz/hvala", KvizController, :hvala
 
     get "/", PageController, :home
   end
