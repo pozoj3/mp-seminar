@@ -28,7 +28,7 @@ defmodule SeminarWeb.PitanjeLiveTest do
     test "lists all pitanja", %{conn: conn, pitanje: pitanje} do
       {:ok, _index_live, html} = live(conn, ~p"/admin/pitanja")
 
-      assert html =~ "Listing Pitanja"
+      assert html =~ "Pitanja"
       assert html =~ pitanje.tekst
     end
 

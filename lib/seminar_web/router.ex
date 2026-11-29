@@ -36,11 +36,13 @@ defmodule SeminarWeb.Router do
 
     get "/", AdminController, :home
 
-    get "/login", AdminController, :login
+    delete "/sudionici/:id", AdminController, :delete_sudionik
+
+    #get "/login", AdminController, :login
 
     get "/index", AdminController, :index
 
-    get "/kviz", AdminController, :kviz
+    #get "/kviz", AdminController, :kviz
   end
 
   scope "/admin", SeminarWeb do

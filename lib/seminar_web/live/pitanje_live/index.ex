@@ -7,14 +7,17 @@ defmodule SeminarWeb.PitanjeLive.Index do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash}>
-      <.header>
-        Listing Pitanja
-        <:actions>
-          <.button variant="primary" navigate={~p"/admin/pitanja/new"}>
-            <.icon name="hero-plus" /> New Pitanje
-          </.button>
-        </:actions>
-      </.header>
+    <.header>
+      Pitanja
+      <:actions>
+        <.button navigate={~p"/admin/index"}>
+          <.icon name="hero-arrow-left" /> Rezultati
+        </.button>
+        <.button variant="primary" navigate={~p"/admin/pitanja/new"}>
+          <.icon name="hero-plus" /> New Pitanje
+        </.button>
+      </:actions>
+    </.header>
 
       <.table
         id="pitanja"
@@ -56,7 +59,7 @@ defmodule SeminarWeb.PitanjeLive.Index do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Listing Pitanja")
+     |> assign(:page_title, "Pitanja")
      |> stream(:pitanja, list_pitanja())}
   end
 

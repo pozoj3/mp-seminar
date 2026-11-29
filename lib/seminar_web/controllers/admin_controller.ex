@@ -19,4 +19,13 @@ defmodule SeminarWeb.Admin.AdminController do
   def kviz(conn, _params) do
     redirect(conn, to: ~p"/admin/index")
   end
+
+  def delete_sudionik(conn, %{"id" => id}) do
+  sudionik = Seminar.Kviz.get_sudionik!(id)
+  {:ok, _} = Seminar.Kviz.delete_sudionik(sudionik)
+
+  conn
+  |> put_flash(:info, "Obrisan sudionik: #{sudionik.ime}")
+  |> redirect(to: ~p"/admin/index")
+end
 end

@@ -69,11 +69,12 @@
               <th>Početak (UTC)</th>
               <th>Trajanje</th>
               <th>Točno</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
             <tr :if={@sudionici == []}>
-              <td colspan="4" class="py-8 text-center text-base-content/60">
+              <td colspan="5" class="py-8 text-center text-base-content/60">
                 Još nema odgovora.
               </td>
             </tr>
@@ -82,6 +83,16 @@
               <td>{vrijeme(s.pocetak)}</td>
               <td>{trajanje(s)}</td>
               <td class="font-mono">{bodovi(s)}</td>
+              <td class="text-right">
+                <.link
+                  href={~p"/admin/sudionici/#{s.id}"}
+                  method="delete"
+                  data-confirm={"Obrisati #{s.ime} i sve njegove odgovore?"}
+                  class="link link-error text-sm"
+                >
+                  Obriši
+                </.link>
+              </td>
             </tr>
           </tbody>
         </table>
