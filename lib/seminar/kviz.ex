@@ -333,4 +333,27 @@ defmodule Seminar.Kviz do
   def change_kviz(%Sudionik{} = sudionik \\ %Sudionik{}, attrs \\ %{}) do
     Sudionik.kviz_changeset(sudionik, attrs)
   end
+
+  @doc """
+  Aktivna pitanja, svako sa svojim odgovorima (i sudionikom uz svaki odgovor).
+  """
+  def list_aktivna_pitanja_s_odgovorima do
+    odgovori = from(o in Odgovor, order_by: o.inserted_at, preload: :sudionik)
+
+    Pitanje
+    |> where(aktivno: true)
+    |> order_by([:redoslijed, :id])
+    |> preload(odgovori: ^odgovori)
+    |> Repo.all()
+  end
+
+  @doc """
+  Svi sudionici, najnoviji prvi, svaki sa svojim odgovorima (i pitanjem uz svaki odgovor).
+  """
+  def list_sudionici_s_odgovorima do
+    Sudionik
+    |> order_by(desc: :inserted_at)
+    |> preload(odgovori: :pitanje)
+    |> Repo.all()
+  end
 end

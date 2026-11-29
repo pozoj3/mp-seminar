@@ -1,49 +1,91 @@
 <Layouts.app flash={@flash}>
-  <section class="space-y-6">
-    <header class="space-y-2 border-b border-base-300 pb-6">
-      <p class="text-sm uppercase tracking-wide text-base-content/60">Admin</p>
-      <h1 class="text-3xl font-bold">Rezultati kviza</h1>
-      <p class="text-base-content/70">
-        Ovdje će biti svi odgovori iz kviza. Za sad nema podataka, jer baza još nije spojena.
-      </p>
+  <section class="space-y-10">
+    <header class="flex flex-wrap items-end justify-between gap-4 border-b border-base-300 pb-6">
+      <div class="space-y-1">
+        <p class="text-sm uppercase tracking-wide text-base-content/60">Admin</p>
+        <h1 class="text-3xl font-bold">Rezultati kviza</h1>
+      </div>
+      <.link navigate={~p"/admin/pitanja"} class="btn btn-primary">Uredi pitanja</.link>
     </header>
 
-    <.link navigate={~p"/admin/pitanja"} class="btn btn-primary">Uredi pitanja</.link>
-
-    <div class="stats stats-vertical w-full border border-base-300 sm:stats-horizontal">
+    <div class="stats border border-base-300">
       <div class="stat">
-        <div class="stat-title">Broj odgovora</div>
-        <div class="stat-value">0</div>
-        <div class="stat-desc">privremeno</div>
+        <div class="stat-title">Sudionika</div>
+        <div class="stat-value">{length(@sudionici)}</div>
       </div>
       <div class="stat">
-        <div class="stat-title">Zadnji odgovor</div>
-        <div class="stat-value text-2xl">—</div>
-        <div class="stat-desc">privremeno</div>
+        <div class="stat-title">Aktivnih pitanja</div>
+        <div class="stat-value">{length(@pitanja)}</div>
       </div>
     </div>
 
-    <div class="overflow-x-auto rounded-box border border-base-300">
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Ime i prezime</th>
-            <th>Pitanje 1</th>
-            <th>Pitanje 2</th>
-            <th>Pitanje 3</th>
-            <th>Pitanje 4</th>
-            <th>Pitanje 5</th>
-            <th>Vrijeme</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td colspan="7" class="py-8 text-center text-base-content/60">
-              Još nema odgovora.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <%!-- Po pitanjima --%>
+    <div class="space-y-8">
+      <h2 class="text-2xl font-semibold">Po pitanjima</h2>
+
+      <p :if={@pitanja == []} class="text-base-content/60">Nema aktivnih pitanja.</p>
+
+      <article :for={pitanje <- @pitanja} class="space-y-4 rounded-box border border-base-300 p-5">
+        <h3 class="text-lg font-semibold">{pitanje.tekst}</h3>
+
+        <ul :if={pitanje.tip == :izbor} class="space-y-1">
+          <li :for={{opcija, broj} <- po_opcijama(pitanje)} class="flex justify-between gap-4">
+            <span>
+              {opcija}
+              <span
+                :if={opcija == pitanje.tocan_odgovor}
+                class="badge badge-success badge-sm ml-2"
+              >
+                točno
+              </span>
+            </span>
+            <span class="font-mono">{broj}</span>
+          </li>
+        </ul>
+
+        <details>
+          <summary class="cursor-pointer text-sm text-base-content/70">
+            Svi odgovori ({length(pitanje.odgovori)})
+          </summary>
+          <ul class="mt-3 space-y-2">
+            <li :for={odgovor <- pitanje.odgovori} class="border-l-2 border-base-300 pl-3">
+              <span class="font-semibold">{odgovor.sudionik.ime}:</span>
+              {odgovor.odgovor || "—"}
+            </li>
+          </ul>
+        </details>
+      </article>
+    </div>
+
+    <%!-- Po sudionicima --%>
+    <div class="space-y-4">
+      <h2 class="text-2xl font-semibold">Po sudionicima</h2>
+
+      <div class="overflow-x-auto rounded-box border border-base-300">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Ime</th>
+              <th>Početak (UTC)</th>
+              <th>Trajanje</th>
+              <th>Točno</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr :if={@sudionici == []}>
+              <td colspan="4" class="py-8 text-center text-base-content/60">
+                Još nema odgovora.
+              </td>
+            </tr>
+            <tr :for={s <- @sudionici}>
+              <td>{s.ime}</td>
+              <td>{vrijeme(s.pocetak)}</td>
+              <td>{trajanje(s)}</td>
+              <td class="font-mono">{bodovi(s)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 </Layouts.app>

@@ -2,7 +2,10 @@ defmodule SeminarWeb.Admin.AdminController do
   use SeminarWeb, :controller
 
   def index(conn, _params) do
-    render(conn, :index)
+    render(conn, :index,
+      pitanja: Seminar.Kviz.list_aktivna_pitanja_s_odgovorima(),
+      sudionici: Seminar.Kviz.list_sudionici_s_odgovorima()
+    )
   end
 
   def login(conn, _params) do

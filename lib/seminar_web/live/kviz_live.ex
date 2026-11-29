@@ -5,18 +5,16 @@ defmodule SeminarWeb.KvizLive do
   alias Seminar.Kviz.Sudionik
 
   @impl true
-  def mount(_params, _session, socket) do
+  def mount(_params, session, socket) do
     pitanja = Kviz.list_aktivna_pitanja()
-
-    # Za svako aktivno pitanje jedan prazan odgovor, da forma ima polje za njega
     pocetni = %{"odgovori" => Enum.map(pitanja, &%{"pitanje_id" => &1.id})}
 
     {:ok,
      socket
      |> assign(:page_title, "Kviz")
+     |> assign(:vec_poslano, session["kviz_poslan"] == true)
      |> assign(:pitanja, Map.new(pitanja, &{&1.id, &1}))
      |> assign(:pocetak, sad())
-     |> assign(:poslano, false)
      |> assign(:form, to_form(Kviz.change_kviz(%Sudionik{}, pocetni)))}
   end
 
@@ -26,20 +24,20 @@ defmodule SeminarWeb.KvizLive do
     <Layouts.app flash={@flash}>
       <.header>
         Kviz
-        <:subtitle>Upiši ime i odgovori na pitanja.</:subtitle>
+        <:subtitle :if={!@vec_poslano}>Upiši ime i odgovori na pitanja.</:subtitle>
       </.header>
 
-      <div :if={@poslano} class="rounded-box bg-success/10 p-6 text-center">
-        <p class="text-xl font-semibold">Hvala!</p>
-        <p class="text-base-content/70">Tvoji odgovori su spremljeni.</p>
+      <div :if={@vec_poslano} class="rounded-box bg-base-200 p-6 text-center">
+        <p class="text-xl font-semibold">Već si riješio kviz.</p>
+        <p class="text-base-content/70">Hvala na sudjelovanju!</p>
       </div>
 
-      <p :if={!@poslano and @pitanja == %{}} class="text-base-content/70">
+      <p :if={!@vec_poslano and @pitanja == %{}} class="text-base-content/70">
         Trenutno nema aktivnih pitanja.
       </p>
 
       <.form
-        :if={!@poslano and @pitanja != %{}}
+        :if={!@vec_poslano and @pitanja != %{}}
         for={@form}
         id="kviz-form"
         phx-change="validate"
@@ -118,7 +116,7 @@ defmodule SeminarWeb.KvizLive do
 
     case Kviz.posalji_kviz(params) do
       {:ok, _sudionik} ->
-        {:noreply, assign(socket, poslano: true)}
+        {:noreply, redirect(socket, to: ~p"/kviz/hvala")}
 
       {:error, changeset} ->
         {:noreply, assign(socket, form: to_form(changeset))}
