@@ -44,7 +44,7 @@ defmodule SeminarWeb.Layouts do
     <header class="sticky top-0 z-10 border-b border-base-300 bg-base-100/90 backdrop-blur">
       <nav class="mx-auto flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
         <.link navigate={~p"/"} class="mr-auto text-lg font-bold">
-          Naslov seminara
+          Metaprogramiranje u C++-u i drugdje
         </.link>
 
         <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
@@ -66,7 +66,7 @@ defmodule SeminarWeb.Layouts do
     </main>
 
     <footer class="border-t border-base-300 px-4 py-6 text-center text-sm text-base-content/60">
-      Petar Grubić · Seminar iz kolegija · 2026.
+      Petar Grubić · Metaprogramiranje u C++-u i drugdje · 2026.
     </footer>
 
     <.flash_group flash={@flash} />

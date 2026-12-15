@@ -15,27 +15,27 @@
         </li>
         <li>
           <a href="#jezici" class="link link-hover">Metaprogramiranje u drugim programskim jezicima</a>
-          <ol class="mt-1 list-[lower-alpha] space-y-1 pl-5">
-            <li><a href="#lisp" class="link link-hover">Lisp: glavni metaprogramski jezici</a></li>
-            <li><a href="#elixir" class="link link-hover">Elixir: makroi i jezici domene</a></li>
-            <li><a href="#python" class="link link-hover">Python: metaprogramiranje tijekom izvršavanja</a></li>
-            <li><a href="#haskell" class="link link-hover">Haskell: dva pristupa</a></li>
-            <li><a href="#rust" class="link link-hover">Rust</a></li>
-            <li><a href="#c" class="link link-hover">C: Prije C++-a</a></li>
-            <li><a href="#zig" class="link link-hover">Zig: moderni C</a></li>
-            <li><a href="#usporedba-jezika" class="link link-hover">Usporedni pregled jezika</a></li>
+          <ol class="mt-1 list-none space-y-1 pl-4">
+            <li><a href="#lisp" class="link link-hover">2.1 Lisp: glavni metaprogramski jezici</a></li>
+            <li><a href="#elixir" class="link link-hover">2.2 Elixir: makroi i jezici domene</a></li>
+            <li><a href="#python" class="link link-hover">2.3 Python: metaprogramiranje tijekom izvršavanja</a></li>
+            <li><a href="#haskell" class="link link-hover">2.4 Haskell: dva pristupa</a></li>
+            <li><a href="#rust" class="link link-hover">2.5 Rust</a></li>
+            <li><a href="#c" class="link link-hover">2.6 C: Prije C++-a</a></li>
+            <li><a href="#zig" class="link link-hover">2.7 Zig: moderni C</a></li>
+            <li><a href="#usporedba-jezika" class="link link-hover">2.8 Usporedni pregled jezika</a></li>
           </ol>
         </li>
         <li>
           <a href="#cpp" class="link link-hover">Metaprogramiranje u C++-u</a>
-          <ol class="mt-1 list-[lower-alpha] space-y-1 pl-5">
-            <li><a href="#slucajno-metaprogramiranje" class="link link-hover">Slučajno metaprogramiranje</a></li>
-            <li><a href="#cpp98" class="link link-hover">C++98</a></li>
-            <li><a href="#cpp11" class="link link-hover">C++11</a></li>
-            <li><a href="#cpp14" class="link link-hover">C++14</a></li>
-            <li><a href="#cpp17" class="link link-hover">C++17</a></li>
-            <li><a href="#cpp20" class="link link-hover">C++20</a></li>
-            <li><a href="#cpp26" class="link link-hover">C++26</a></li>
+          <ol class="mt-1 list-none space-y-1 pl-4">
+            <li><a href="#slucajno-metaprogramiranje" class="link link-hover">3.1 Slučajno metaprogramiranje</a></li>
+            <li><a href="#cpp98" class="link link-hover">3.2 C++98</a></li>
+            <li><a href="#cpp11" class="link link-hover">3.3 C++11</a></li>
+            <li><a href="#cpp14" class="link link-hover">3.4 C++14</a></li>
+            <li><a href="#cpp17" class="link link-hover">3.5 C++17</a></li>
+            <li><a href="#cpp20" class="link link-hover">3.6 C++20</a></li>
+            <li><a href="#cpp26" class="link link-hover">3.7 C++26</a></li>
           </ol>
         </li>
       </ol>
@@ -132,10 +132,6 @@
           strukturu (u ovom slučaju
           <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">(= n 3)</code>)
           ugrađuje u novi kod, a uvjet se provjerava tek pri izvršenju proizvedene petlje.
-        </p>
-        <p class="leading-relaxed">
-          Kako smo već imali seminar o Lispu (link na Bartolov seminar), ovdje neće biti daljnjeg
-          govora o njegovoj sintaksi.
         </p>
       </div>
 
@@ -789,8 +785,8 @@ struct Struktura{
         </p>
         <p class="leading-relaxed">
           Na prvi pogled, ovo može izgledati kao jednostavni, ali ograničeni alat koji smanjuje
-          duplikaciju koda i povećava njegovu sustavnost. No, godine ??? je ??? pokazao da su
-          mogućnosti predložaka puno veće, napisavši prvu metafunkciju u C++-u.
+          duplikaciju koda i povećava njegovu sustavnost. No, 1995. godine Todd Veldhuizen je
+          pokazao da su mogućnosti predložaka puno veće, napisavši prvu metafunkciju u C++-u.
         </p>
 
         <div class="overflow-hidden rounded-box border border-base-300">
@@ -807,7 +803,7 @@ struct Faktorijel&lt;1&gt;{
 
 template &lt;&gt;
 struct Faktorijel&lt;0&gt;{
-    static const int value = 0;
+    static const int value = 1;
 };</code></pre>
         </div>
 
@@ -888,7 +884,7 @@ struct is_same&lt;T, T&gt; : true_type {};</code></pre>
         <p class="leading-relaxed">
           Ovo je osnovni primjer metafunkcije, koja zapravo nije funkcija, nego klasa/struktura.
           Ispostavlja se da je ovakvo programiranje s klasnim predlošcima zapravo pravo
-          metaprogramiranje. Kao što je pokazao ???, ako stavimo da je rekurzija petlja, a ternarni
+          metaprogramiranje. Kao što je pokazao Todd Veldhuizen 2003. godine, ako stavimo da je rekurzija petlja, a ternarni
           operator <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">?</code>
           da je grananje, dobivamo Turing-potpun jezik
           (<a href="/dokazi#turing-potpunost" class="link link-primary">vidi skicu dokaza</a>).
@@ -1018,7 +1014,7 @@ struct identity{
           <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;int N&gt;
 struct Faktorijel {
     static const int value =
-        N &lt;= 1 ? 1 : N * fact&lt;N - 1&gt;::value;
+        N &lt;= 1 ? 1 : N * Faktorijel&lt;N - 1&gt;::value;
 };</code></pre>
         </div>
 
@@ -1442,8 +1438,8 @@ int&amp;&amp; g = std::move(x); // OK; jos nije premjesteno</code></pre>
         </div>
 
         <p class="leading-relaxed">
-          Velika i bitna tema za C++ je kako se deduciraju parametri funkcije. O tome možete više
-          pročitati ovdje: @link@
+          C++ ima još mnogo pravila i detalja vezanih uz dedukciju parametara s kojima se ovdje
+          nećemo detaljnije baviti.
         </p>
         <p class="leading-relaxed">
           No, tu ćemo navesti prosljeđujuću referencu koja je tek dodana u C++11. Ona nam omogućuje
@@ -1573,7 +1569,7 @@ decltype(auto) call(F&amp;&amp; f, Args&amp;&amp;... args) {
         <div class="overflow-hidden rounded-box border border-base-300">
           <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
           <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
-using remove_all_pointer_t = remove_all_pointer&lt;T&gt;;</code></pre>
+using remove_all_pointer_t = typename remove_all_pointer&lt;T&gt;::type;</code></pre>
         </div>
 
         <p class="leading-relaxed">
@@ -2122,16 +2118,16 @@ constexpr auto twice(T x){
         <div class="overflow-hidden rounded-box border border-base-300">
           <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
           <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;class T&gt;
-    requires IntegerNotBool&lt;T&gt;
+    requires AddableNotBool&lt;T&gt;
 constexpr auto twice(T x) { return x + x; }
 
 template&lt;class T&gt;
-constexpr auto twice(T x) requires IntegerNotBool&lt;T&gt; {
+constexpr auto twice(T x) requires AddableNotBool&lt;T&gt; {
     return x + x;
 }
 
 
-constexpr auto twice(IntegerNotBool auto x) {
+constexpr auto twice(AddableNotBool auto x) {
     return x + x;
 }</code></pre>
         </div>
