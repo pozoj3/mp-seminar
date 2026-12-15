@@ -1,144 +1,2489 @@
 <Layouts.app flash={@flash}>
-  <article class="mx-auto max-w-3xl space-y-12">
+  <article phx-no-curly-interpolation class="mx-auto max-w-3xl space-y-12">
     <%!-- Naslov --%>
     <header class="space-y-2 border-b border-base-300 pb-6">
       <p class="text-sm uppercase tracking-wide text-base-content/60">Seminar · Ime kolegija</p>
-      <h1 class="text-3xl font-bold sm:text-4xl">Naslov seminara</h1>
+      <h1 class="text-3xl font-bold sm:text-4xl">Metaprogramiranje</h1>
       <p class="text-base-content/70">Petar Grubić · studeni 2026.</p>
     </header>
 
     <%!-- Sadržaj --%>
     <nav aria-label="Sadržaj" class="rounded-box bg-base-200 p-6">
       <h2 class="mb-3 text-lg font-semibold">Sadržaj</h2>
-      <ol class="list-decimal space-y-1 pl-5">
-        <li><a href="#uvod" class="link link-hover">Uvod</a></li>
+      <ol class="list-decimal space-y-1.5 pl-5">
         <li>
-          <a href="#pozadina" class="link link-hover">Teorijska pozadina</a>
+          <a href="#uvod" class="link link-hover">Uvod iliti što je metaprogramiranje</a>
+        </li>
+        <li>
+          <a href="#jezici" class="link link-hover">Metaprogramiranje u drugim programskim jezicima</a>
           <ol class="mt-1 list-[lower-alpha] space-y-1 pl-5">
-            <li><a href="#osnovni-pojmovi" class="link link-hover">Osnovni pojmovi</a></li>
-            <li><a href="#povijest" class="link link-hover">Kratka povijest</a></li>
+            <li><a href="#lisp" class="link link-hover">Lisp: glavni metaprogramski jezici</a></li>
+            <li><a href="#elixir" class="link link-hover">Elixir: makroi i jezici domene</a></li>
+            <li><a href="#python" class="link link-hover">Python: metaprogramiranje tijekom izvršavanja</a></li>
+            <li><a href="#haskell" class="link link-hover">Haskell: dva pristupa</a></li>
+            <li><a href="#rust" class="link link-hover">Rust</a></li>
+            <li><a href="#c" class="link link-hover">C: Prije C++-a</a></li>
+            <li><a href="#zig" class="link link-hover">Zig: moderni C</a></li>
+            <li><a href="#usporedba-jezika" class="link link-hover">Usporedni pregled jezika</a></li>
           </ol>
         </li>
-        <li><a href="#implementacija" class="link link-hover">Implementacija</a></li>
-        <li><a href="#rezultati" class="link link-hover">Rezultati</a></li>
-        <li><a href="#zakljucak" class="link link-hover">Zaključak</a></li>
-        <li><a href="#literatura" class="link link-hover">Literatura</a></li>
+        <li>
+          <a href="#cpp" class="link link-hover">Metaprogramiranje u C++-u</a>
+          <ol class="mt-1 list-[lower-alpha] space-y-1 pl-5">
+            <li><a href="#slucajno-metaprogramiranje" class="link link-hover">Slučajno metaprogramiranje</a></li>
+            <li><a href="#cpp98" class="link link-hover">C++98</a></li>
+            <li><a href="#cpp11" class="link link-hover">C++11</a></li>
+            <li><a href="#cpp14" class="link link-hover">C++14</a></li>
+            <li><a href="#cpp17" class="link link-hover">C++17</a></li>
+            <li><a href="#cpp20" class="link link-hover">C++20 i C++23</a></li>
+            <li><a href="#cpp26" class="link link-hover">C++26</a></li>
+          </ol>
+        </li>
       </ol>
     </nav>
 
     <%!-- 1. Uvod --%>
     <section id="uvod" class="scroll-mt-24 space-y-4">
-      <h2 class="text-2xl font-semibold">1. Uvod</h2>
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        1. Uvod iliti što je metaprogramiranje
+      </h2>
       <p class="leading-relaxed">
-        Ovo je privremeni tekst uvoda. Ovdje ukratko opisuješ temu seminara, zašto je
-        zanimljiva i što će čitatelj naučiti. Jedan do dva odlomka su dovoljna.
+        Obično programiranje odvaja sam kod od onoga što taj kod predstavlja. S druge strane,
+        metaprogramiranje je baš ono programiranje gdje je kod sam po sebi podatak. To znači da
+        se tehnikama metaprogramiranja može čitati, generirati, analizirati ili transformirati kod
+        te drugi programi. Metaprogramiranje obično služi za smanjivanje količine i duplikacije
+        koda te generalizaciju nekog rješenja. Često se izvodi za vrijeme prevođenja, ali ne mora
+        nužno biti tako. To može omogućiti brže izvođenje programa premještanjem dijela izračuna u
+        vrijeme prevođenja, ali može i produljiti prevođenje.
       </p>
       <p class="leading-relaxed">
-        Drugi odlomak uvoda može navesti strukturu rada: u drugom poglavlju je teorijska
-        pozadina, u trećem implementacija, a u četvrtom rezultati.
+        Cilj ovog seminara je kroz razne programske jezike pokazati različite filozofije i
+        motivacije za neku konkretnu implementaciju metaprogramiranja. Također, za svaki od tih
+        jezika bit će prikazan i neki osnovni primjer te popratna sintaksa. Kako je fokus ovog
+        seminara na C++-u, on će biti posebno izložen. Za razliku od drugih, za koje ćemo vidjeti
+        samo osnove bez detalja, za C++ ćemo saznati povijest metaprogramiranja i neke detalje o
+        tome kako je ono implementirano, naravno uz popratne primjere.
       </p>
     </section>
 
-    <%!-- 2. Teorijska pozadina --%>
-    <section id="pozadina" class="scroll-mt-24 space-y-6">
-      <h2 class="text-2xl font-semibold">2. Teorijska pozadina</h2>
+    <%!-- 2. Drugi programski jezici --%>
+    <section id="jezici" class="scroll-mt-24 space-y-10">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        2. Metaprogramiranje u drugim programskim jezicima
+      </h2>
 
-      <div id="osnovni-pojmovi" class="scroll-mt-24 space-y-4">
-        <h3 class="text-xl font-semibold">2.1 Osnovni pojmovi</h3>
+      <%!-- 2.1 Lisp --%>
+      <div id="lisp" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.1 Lisp: glavni metaprogramski jezici</h3>
         <p class="leading-relaxed">
-          Privremeni tekst o osnovnim pojmovima. Ovdje definiraš pojmove koje koristiš
-          kroz ostatak seminara.
+          Lisp je vjerojatno najbitniji jezik za metaprogramiranje. Dva su razloga: povijesni te
+          moć i jednostavnost. Dobro je naglasiti da Lisp nije jedan programski jezik, već
+          familija. Ovdje izdvajamo jedan od njegovih poznatih dijalekata: Common Lisp. Osnovna
+          svojstva Lispa koja ga čine jako pogodnim za metaprogramiranje su filozofija
+          <em>bottom-up</em> programiranja i homoikoničnost. Naime, u Lispu je sam kod podatak, jer
+          se programski oblici predstavljaju listama i atomima, koje program može obrađivati. Kod
+          sam po sebi u Lispu je također predstavljen listama i atomima pa ih prevoditelj može
+          tretirati kao i bilo koji drugi podatak. Ovo neformalno svojstvo naziva se
+          homoikoničnošću. Vidimo da zato Lisp ima prednost što se tiče čitanja i analiziranja
+          metakoda, jer je i sama reprezentacija koda ista kao i primitivni tip podataka.
+          Posljedica toga je (relativno) vrlo lagano čitanje metakoda, za razliku od npr. C++-a, u
+          kojem se tradicionalno <em>template</em> metaprogramiranje znatno razlikuje od običnog
+          programiranja. Druga bitna stvar je <em>bottom-up</em> programiranje, koje nam omogućuje
+          da gradimo sloj jezika kako bismo lakše opisali neki problem. To se uglavnom postiže
+          preko makroa. Oni primaju neizračunate oblike koda i proizvode novi kod. U Lispu se makro
+          ekspandira uglavnom tijekom prevođenja, ali i pri interpretaciji. Stoga slijedi jedan
+          jednostavni primjer: ponavljaj dok uvjet ne postane istinit.
         </p>
-        <ul class="list-disc space-y-1 pl-6">
-          <li><strong>Pojam A</strong>: kratka definicija prvog pojma.</li>
-          <li><strong>Pojam B</strong>: kratka definicija drugog pojma.</li>
-          <li><strong>Pojam C</strong>: kratka definicija trećeg pojma.</li>
-        </ul>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Common Lisp</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>(defmacro until (condition &amp;body body)
+    `(loop
+        (when ,condition (return))
+        ,@body))</code></pre>
+        </div>
+
+        <p class="leading-relaxed">Taj makro se može koristiti ovako:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Common Lisp</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>(let ((n 0))
+    (until (= n 3)
+        (print n)
+        (incf n)))</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          To ispisuje <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">0, 1, 2</code>,
+          a makro poziv pretvara u:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Common Lisp</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>(loop
+    (when (= n 3) (return))
+    (print n)
+    (incf n))</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Vidimo da makro omogućuje zapis koji izgleda kao ugrađena upravljačka konstrukcija
+          jezika. To postiže time što on ne provjerava vrijednost
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">n</code>, nego
+          strukturu (u ovom slučaju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">(= n 3)</code>)
+          ugrađuje u novi kod, a uvjet se provjerava tek pri izvršenju proizvedene petlje.
+        </p>
+        <p class="leading-relaxed">
+          Kako smo već imali seminar o Lispu (link na Bartolov seminar), ovdje neće biti daljnjeg
+          govora o njegovoj sintaksi.
+        </p>
       </div>
 
-      <figure class="space-y-2">
-        <img
-          src={~p"/images/placeholder.svg"}
-          alt="Privremena slika: ovdje dolazi dijagram ili ilustracija"
-          class="w-full rounded-box border border-base-300"
-        />
-        <figcaption class="text-center text-sm text-base-content/60">
-          Slika 1. Opis slike (privremeno)
-        </figcaption>
-      </figure>
-
-      <div id="povijest" class="scroll-mt-24 space-y-4">
-        <h3 class="text-xl font-semibold">2.2 Kratka povijest</h3>
+      <%!-- 2.2 Elixir --%>
+      <div id="elixir" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.2 Elixir: makroi i jezici domene</h3>
         <p class="leading-relaxed">
-          Privremeni tekst o povijesti teme: tko je što otkrio ili predložio i kada.
-          Možeš navesti izvore iz literature, npr. [1].
+          Elixir je funkcijski programski jezik koji se uglavnom koristi za web programiranje —
+          ova je web stranica napravljena u Elixiru. Jedan od razloga zašto je Elixir pogodan za
+          web programiranje jest to što njegovo metaprogramiranje omogućuje izgradnju malih
+          programskih jezika za određeni zadatak. Preciznije, u Elixiru je lako definirati nova
+          pravila koja se koriste za specifične zadatke (npr. za opisivanje web ruta ili
+          testiranje), a da nam za to ne treba nešto izvan samog jezika. Kod je isto predstavljen
+          Elixirovim strukturama podataka. To nije očito iz čitanja samog koda jer se u Elixiru
+          piše normalna i čitljiva sintaksa koja je ispod haube zapravo skup lista i
+          <em>tupleova</em>.
         </p>
-      </div>
-    </section>
+        <p class="leading-relaxed">
+          Glavni alati za metaprogramiranje u Elixiru su konstrukcije
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">quote</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">unquote</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">defmacro</code>.
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">quote</code> nam
+          daje strukturu koja predstavlja zadani kod, tj. za poziv funkcije vraća nam
+          <em>tuple</em>.
+        </p>
 
-    <%!-- 3. Implementacija --%>
-    <section id="implementacija" class="scroll-mt-24 space-y-4">
-      <h2 class="text-2xl font-semibold">3. Implementacija</h2>
-      <p class="leading-relaxed">
-        Privremeni tekst o implementaciji. Ovdje objašnjavaš kod i pokazuješ najvažnije
-        isječke. Cijeli kod je u repozitoriju seminara.
-      </p>
-      <pre class="overflow-x-auto rounded-box bg-base-300 p-4 text-sm"><code>def zbroji(a, b) do
-  a + b
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Elixir</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>quote do
+    zbroji(2, 3)
 end</code></pre>
-      <p class="leading-relaxed">
-        Cijeli kod:
-        <a href="https://github.com/pozoj3/seminar" class="link link-primary">github.com/pozoj3/seminar</a>
-      </p>
-    </section>
+        </div>
 
-    <%!-- 4. Rezultati --%>
-    <section id="rezultati" class="scroll-mt-24 space-y-4">
-      <h2 class="text-2xl font-semibold">4. Rezultati</h2>
-      <p class="leading-relaxed">
-        Privremeni tekst o rezultatima. Ako imaš brojeve, tablica ih lijepo prikaže:
-      </p>
-      <div class="overflow-x-auto">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Ulaz</th>
-              <th>Vrijeme (ms)</th>
-              <th>Napomena</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Primjer 1</td>
-              <td>12</td>
-              <td>privremeno</td>
-            </tr>
-            <tr>
-              <td>Primjer 2</td>
-              <td>48</td>
-              <td>privremeno</td>
-            </tr>
-          </tbody>
-        </table>
+        <p class="leading-relaxed">je</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Elixir</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>{:zbroji, [], [2, 3]}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Znači, prikaz poziva funkcije
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">zbroji/2</code>
+          zapravo je <em>tuple</em> od tri elementa, gdje je prvi element atom
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">:zbroji</code>,
+          drugi je lista s metapodacima, a treći lista argumenata. Lista metapodataka ne bi bila
+          prazna ako bismo, na primjer, uzeli operator
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">+</code>:
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            {:+, [context: Elixir, import: Kernel], [2, 3]}
+          </code>.
+        </p>
+        <p class="leading-relaxed">
+          Pomoću
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">unquote</code>
+          umećemo vrijednost ili neki kod u reprezentaciju koju želimo.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Elixir</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>broj = 10
+Macro.to_string(quote do: 11 + unquote(broj))</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          To nam daje
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">"11 + 10"</code>,
+          umjesto
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">"11 + broj"</code>.
+          Zatim dolazimo do makroa:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Elixir</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>defmacro ako_ne(uvjet, do: tijelo) do
+  quote do
+    if !unquote(uvjet) do
+      unquote(tijelo)
+    end
+  end
+end</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovo je jednostavni makro koji izvršava tijelo ako uvjet nije ispunjen. Razlika između
+          njega i obične funkcije jest u tome što on dobiva strukturu koda, a ne izračunate
+          vrijednosti. Time je tok programa drugačiji. Konkretno, ako napravimo funkciju:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Elixir</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>def ako_ne_f(uvjet, tijelo) do
+    if !uvjet, do: tijelo
+end</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Onda će poziv
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            ako_ne_f(true, IO.puts("Bok!"))
+          </code>, zbog izračunavanja argumenata prije poziva funkcije, ispisati
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">"Bok!"</code>,
+          iako je uvjet istinit, dok se u slučaju našeg makroa to neće dogoditi jer bi se on
+          pretvorio u:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Elixir</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>if !true do
+    IO.puts("Bok!")
+end</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Nakon što smo upoznali osnove Elixirova metaprogramiranja, možemo spomenuti i jedan
+          primjer: konkretno, za izradu ove web stranice korišten je programski okvir Phoenix, koji
+          je pisan u Elixiru. On automatski generira stvari potrebne za izradu osnovne web
+          stranice. Jedan primjer je modul
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Router</code>
+          koji nam daje jezik domene za opisivanje ruta. Na primjer,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            get "/seminar", PageController, :seminar
+          </code>
+          opisuje rutu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">/seminar</code>
+          i modul koji upravlja tom rutom. Phoenixovi makroi tom zapisu daju značenje deklaracije
+          web rute.
+        </p>
+      </div>
+
+      <%!-- 2.3 Python --%>
+      <div id="python" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.3 Python: metaprogramiranje tijekom izvršavanja</h3>
+        <p class="leading-relaxed">
+          Glavna je stavka Pythonova metaprogramiranja to što se ono događa tijekom izvršavanja. To
+          omogućuje Pythonov dinamički objektni model, u kojem su funkcije i klase objekti. Naime,
+          program može pregledavati, stvarati i prilagođavati klase te funkcije. Zato se
+          metaprogramiranje može pokazati običnim Pythonovim funkcijama koje obrađuju druge
+          programske objekte.
+        </p>
+        <p class="leading-relaxed">
+          Spomenut ćemo neke osnovne koncepte. Prvi je introspekcija: program pregledava objekte,
+          njihove atribute i tipove. U Pythonu možemo i dinamički stvarati klase pomoću
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            type(ime, bazne_klase, atributi)
+          </code>. Također postoje i metaklase koje omogućuju zajedničko prilagođavanje nastanka
+          skupina klasa. Kao glavni primjer, ovdje ćemo upoznati dekoratore:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Python</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>def kao_rjecnik(klasa):
+    def u_rjecnik(self):
+        return vars(self).copy()
+
+    klasa.u_rjecnik = u_rjecnik
+    return klasa</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovaj dekorator klasi daje metodu koja instancu pretvara u rječnik. Na primjer:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Python</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>@kao_rjecnik
+class Student:
+    def __init__(self, ime, bodovi):
+        self.ime = ime
+        self.bodovi = bodovi
+
+student = Student("Ivan", 52)
+
+print(student.u_rjecnik())</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          ispisuje:
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            {'ime': 'Ivan', 'bodovi': 52}
+          </code>.
+        </p>
+        <p class="leading-relaxed">
+          Uočimo da mi nigdje u klasi
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Student</code>
+          nismo napisali metodu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">u_rjecnik</code>,
+          već je ona sama stvorena pomoću dekoratora, koji je dobio objekt klase
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Student</code> i
+          dodao mu metodu. Taj postupak možemo napraviti i za druge klase koje zadovoljavaju
+          određena svojstva, konkretno za klase čije instance imaju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">__dict__</code>.
+        </p>
+        <p class="leading-relaxed">
+          Vidimo da za razliku od Lispa i Elixira, čiji makroi primaju strukturu koda i vraćaju
+          novi kod, Pythonov dekorator prima već stvoreni objekt i mijenja ga tijekom izvršavanja.
+        </p>
+      </div>
+
+      <%!-- 2.4 Haskell --%>
+      <div id="haskell" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.4 Haskell: dva pristupa</h3>
+        <p class="leading-relaxed">
+          Za Haskell ćemo u nekoliko rečenica izložiti dva pristupa metaprogramiranju dostupna u
+          GHC-u. Jedan je računanje na razini tipova; to je ideja slična C++-u, tj. moguće je da
+          prevoditelj izvodi i računa tipove kako bi naš program bio sigurniji. Možemo koristiti i
+          <em>type families</em> koje su nešto kao skup funkcija nad tipovima. Također, koristi se
+          i podudaranje uzoraka nad tipovima. Drugi pristup je <em>Template Haskell</em>. On,
+          pomoću posebne sintakse, omogućuje izgradnju prikaza koda i umetanje generiranog koda u
+          program tijekom prevođenja, slično kao Lisp i Elixir.
+        </p>
+      </div>
+
+      <%!-- 2.5 Rust --%>
+      <div id="rust" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.5 Rust</h3>
+        <p class="leading-relaxed">
+          U Rustu se metaprogramiranje ostvaruje prvenstveno makroima koji tijekom prevođenja
+          proizvode novi kod. Njihova je motivacija smanjiti ponavljanje i automatizirati obrasce
+          koje bismo inače morali ručno pisati i održavati. Generirani kod zatim prolazi provjeru
+          tipova kao i ostatak programa.
+        </p>
+        <p class="leading-relaxed">
+          Razlikujemo dvije glavne vrste makroa. Deklarativni makroi, definirani pomoću
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">macro_rules!</code>,
+          prepoznaju uzorke u zapisu poziva i prema zadanim pravilima proizvode zamjenski kod.
+          Primjerice, makro može prihvatiti popis izraza i za svaki od njih generirati odgovarajuću
+          naredbu. Za razliku od funkcija, takvi makroi obrađuju zapis programa, a ne već
+          izračunate vrijednosti argumenata.
+        </p>
+        <p class="leading-relaxed">
+          Drugu skupinu čine proceduralni makroi. Oni su napisani kao Rust funkcije koje se
+          izvršavaju tijekom prevođenja te primaju i vraćaju tokove tokena. Omogućuju složenije
+          transformacije i generiranje koda, primjerice automatsko stvaranje implementacija
+          <em>traitova</em>. <em>Trait</em> opisuje zajedničko ponašanje koje različiti tipovi
+          mogu implementirati. Mehanizam
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">#[derive(...)]</code>
+          omogućuje da se određene implementacije izvedu iz definicije strukture ili enumeracije,
+          umjesto da ih pišemo ručno.
+        </p>
+        <p class="leading-relaxed">
+          Rust tako naglašava automatizirano generiranje koda tijekom prevođenja. Ideja je slična
+          Lispovim i Elixirovim makroima, ali proceduralni makroi u Rustu izravno rade s tokenima,
+          koje po potrebi mogu parsirati u strukturirani prikaz koda.
+        </p>
+      </div>
+
+      <%!-- 2.6 C --%>
+      <div id="c" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.6 C: Prije C++-a</h3>
+        <p class="leading-relaxed">
+          Znamo da je C++ nastao iz C-a, pa kao takav vjerojatno ima neke zajedničke
+          karakteristike u metaprogramiranju. Naime, C nema ni klasne ni funkcijske predloške, ali
+          s C++-om dijeli pretprocesor i makroe. Pretprocesor obrađuje pretprocesorske tokene i
+          direktive i ekspandira makroe kroz više koraka. On ne zna za C (ni za C++), ne zna za
+          tipove i vrijednosti programskih varijabli. On radi s tokenima, npr. s nazivima i
+          brojevima. Kako se ovaj dio C-a odnosi i na C++, pokazat ćemo tri primjera korištenja
+          makroa (znači pretprocesora) koji su ili takvi u C++-u ili će biti
+          poboljšani/pojednostavljeni.
+        </p>
+        <p class="leading-relaxed">Prvi primjer je osnovni samo da pokaže sintaksu:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>#define KVADRAT(x) x*x</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ako pozovemo u kodu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            KVADRAT(3); // 3 je int
+          </code>, izraz će nam vratiti vrijednost
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">9</code> jer se
+          taj makro doslovno ekspandira u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">3*3</code>.
+          Uočimo da prije makroa ide
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">#define</code>;
+          ta pretprocesorska direktiva definira zamjenu zapisa i može primati parametre.
+        </p>
+        <p class="leading-relaxed">
+          Također, postoje i ostale pretprocesorske naredbe, kao što su
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">#if</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">#ifdef</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">#ifndef</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">#endif</code>,
+          koje nam omogućavaju da uključujemo ili isključujemo kod ovisno o uvjetima ili
+          definiranim makroima. Primjerice,
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>#ifndef VELICINA
+#define VELICINA 100
+#endif</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovdje se
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">VELICINA</code>
+          definira samo ako već prije nije bila definirana.
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">#if</code> se
+          razlikuje od normalnoga
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if</code> po tome
+          što on bira hoće li se kod uopće prevoditi, pa tako njegov uvjet ne može ovisiti o
+          nečemu što će tek biti poznato za vrijeme izvršavanja ili čak tek u kasnijim fazama
+          prevođenja.
+        </p>
+
+        <p class="leading-relaxed">Drugi primjer je klasični X-makro:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>#define COLOR_LIST(X) \
+    X(Red)            \
+    X(Green)          \
+    X(Blue)
+
+#define ZA_ENUM(c) c,
+#define ZA_STRING(c) case c: return #c;
+
+enum Color {
+    COLOR_LIST(ZA_ENUM)
+    color_count
+};
+
+const char *to_string(enum Color c)
+{
+    switch (c) {
+        COLOR_LIST(ZA_STRING)
+        default: return "?";
+    }
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Glavni je cilj ovdje napisati funkciju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">to_string</code>
+          koja nam vrati <em>string</em> koji je ime neke boje, a da ručno ne pišemo svaki
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">switch</code>
+          slučaj. Prvi makro
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">COLOR_LIST(X)</code>
+          zapravo služi da primi neki makro
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">X</code>. Ovdje je
+          to
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ZA_STRING(c)</code>
+          koji nam postavlja jedan slučaj <em>switcha</em>; tu koristi i sintaksu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">#c</code>, koja
+          pretvara argument makroa u tekstualni niz, što znači da u našem slučaju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">return</code>
+          neće vratiti enumeracijsku konstantu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Red</code>, nego
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">"Red"</code>.
+          Također, postoji i operator
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">##</code> koji
+          spaja dva tokena, npr. može stvoriti naziv funkcije
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">f1</code> ili
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">f2</code> s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">f##1</code>
+          odnosno
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">f##2</code>.
+        </p>
+
+        <p class="leading-relaxed">
+          Zadnji primjer je primitivni
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">STATIC_ASSERT</code>
+          za C. Koristi se za provjeravanje tijekom prevođenja i pokazuje kako je to moguće učiniti
+          s ograničenim alatima C-a.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>#define SPOJI(a, b) a##b
+#define CONCAT(a, b) SPOJI(a, b)
+
+#define STATIC_ASSERT(c)                              \
+    typedef char CONCAT(staticka_provjera, __LINE__) \
+        [sizeof(struct { unsigned int bit : (c) ? 1 : -1; })]
+
+
+STATIC_ASSERT(sizeof(int) &gt;= 2);  /* prolazi */
+
+STATIC_ASSERT(0);                 /* greška */</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ako je uvjet
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">STATIC_ASSERT</code>-a
+          istinit, onda se bitovno polje može deklarirati s veličinom 1 i program se prevodi (to se
+          polje zapravo nigdje ne inicijalizira), a ako je pak uvjet lažan, onda se napravi
+          deklaracija bitovnog polja s negativnom širinom, a to nije valjano, pa prevoditelj baci
+          grešku. Također, dobro je pogledati i generirani naziv tipa, koji se može pojaviti u
+          poruci greške:
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            staticka_provjera__LINE__
+          </code>. Naime,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">__LINE__</code>
+          daje broj linije na kojoj se makro poziva, što koristimo za stvaranje različitih naziva
+          tipova pri pozivima na različitim linijama. Konačno, pogledajmo i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">CONCAT(a, b)</code>,
+          koji nam ovdje u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">STATIC_ASSERT</code>-u
+          za liniju 34 daje
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            staticka_provjera34
+          </code>; da koristimo samo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">SPOJI(a, b)</code>,
+          dobili bismo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            staticka_provjera__LINE__
+          </code>
+          doslovno. To je zato što se argument neposredno uz
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">##</code> ne
+          proširuje prije spajanja, pa vanjski makro omogućuje proširivanje
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">__LINE__</code>
+          prije nego što
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">SPOJI</code>
+          spoji tokene.
+        </p>
+        <p class="leading-relaxed">
+          Zaključno, C ima jako ograničene mogućnosti metaprogramiranja, uglavnom samo makroe (kod
+          kojih je izravna i međusobna rekurzivna ekspanzija spriječena), ali ga je bilo vrijedno
+          izložiti zbog njegove povezanosti s C++-om.
+        </p>
+      </div>
+
+      <%!-- 2.7 Zig --%>
+      <div id="zig" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.7 Zig: moderni C</h3>
+        <p class="leading-relaxed">
+          Zadnji primjer prije C++-a koji ćemo proučiti je programski jezik Zig. On je zamišljen
+          kao moderna varijanta C-a, ali u praksi za neke zadatke može zamijeniti i C++. Jedna od
+          stvari koje Zig dodaje je opcija
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">comptime</code>.
+          Ona omogućava da pišemo običan kod koji se izvršava za vrijeme prevođenja. Pogledajmo
+          kako radi
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">comptime</code>.
+          Prvo, za poziv funkcije označen s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">comptime</code>
+          argumenti trebaju biti poznati za vrijeme prevođenja. To je ilustrirano u ovom primjeru:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Zig</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>fn kvadrat(x: i32) i32 {
+    return x * x;
+}
+
+const rezultat = comptime kvadrat(7);</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Za vrijeme prevođenja bit će spremljeno da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">rezultat</code>
+          49. Pritom funkcija
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">kvadrat</code>
+          nema nikakvu posebnu sintaksu ili strukturu.
+        </p>
+        <p class="leading-relaxed">Zig može tretirati tipove kao vrijednosti:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Zig</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>fn Par(comptime T: type) type{
+    return struct {
+        prvi: T,
+        drugi: T,
+    };
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovdje
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T: type</code>
+          znači da je argument tip, a
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">comptime</code>
+          zahtijeva da argument bude poznat pri prevođenju te funkcija isto vraća tip. To možemo
+          koristiti ovako:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Zig</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>const ParZ = Par(i32);
+
+const brojevi = ParZ{
+    .prvi = 1,
+    .drugi = 2,
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Poziv
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Par(i32)</code>
+          daje tip para dvaju cijelih brojeva, a ako bismo htjeli dobiti par realnih, možemo
+          napisati
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            const ParR = Par(f64);
+          </code>.
+        </p>
+        <p class="leading-relaxed">
+          Moguće je i generično programirati u Zigu; u tom bismo slučaju napisali nešto ovakvo:
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            fn max(comptime T: type, a: T, b: T) T ...
+          </code>. U tu funkciju možemo staviti proizvoljni tip koji možemo uspoređivati i
+          vrijednosti toga tipa. Znači, generičnost proizlazi iz predavanja tipova funkciji.
+        </p>
+        <p class="leading-relaxed">
+          Refleksija je isto dio Ziga. Naime, pomoću
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">@typeInfo</code>
+          možemo dobiti informacije o poljima strukture:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">Zig</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>...
+const Student = struct {
+    ime: []const u8,
+    bodovi: u32,
+};
+
+fn ispisi(comptime T: type) void {
+    inline for (@typeInfo(T).@"struct".fields) |polje| {
+        std.debug.print("{s}\n", .{polje.name});
+    }
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Poziv
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ispisi(Student)</code>
+          ispisuje:
+        </p>
+
+        <pre phx-no-curly-interpolation class="overflow-x-auto rounded-box bg-base-300 p-4 font-mono text-sm"><code>ime
+bodovi</code></pre>
+
+        <p class="leading-relaxed">
+          On očekuje da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> struktura,
+          što je vidljivo po
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">@"struct"</code>.
+          Dok su podaci o poljima dostupni tijekom prevođenja, sam se ispis događa tek pri
+          izvršavanju.
+        </p>
+        <p class="leading-relaxed">
+          Zaključujemo da Zig predstavlja moderniji i ljepši pristup metaprogramiranju nego C. Zig
+          računanje tijekom prevođenja povezuje s generičkim programiranjem, pa možemo povući
+          paralele s C++ predlošcima i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcijama.
+        </p>
+        <p class="leading-relaxed">
+          Stoga, nakon što smo vidjeli nekoliko primjera jezika za metaprogramiranje, od kojih su
+          zadnja dva bila vrlo srodna C++-u, možemo krenuti i na uvodni primjer metaprogramiranja u
+          samom C++-u.
+        </p>
+      </div>
+
+      <%!-- 2.8 Usporedna tablica --%>
+      <div id="usporedba-jezika" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">2.8 Usporedni pregled jezika</h3>
+        <div class="overflow-x-auto rounded-box border border-base-300">
+          <table class="table table-zebra text-sm">
+            <thead>
+              <tr>
+                <th>Jezik</th>
+                <th>Vrijeme izvođenja</th>
+                <th>Glavni mehanizmi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Lisp (Common Lisp)</td>
+                <td>Prevođenje / interpretacija</td>
+                <td>Homoikoničnost, makroi (<code class="font-mono">defmacro</code>), <em>bottom-up</em> pristup</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Elixir</td>
+                <td>Prevođenje</td>
+                <td><code class="font-mono">quote</code>, <code class="font-mono">unquote</code>, <code class="font-mono">defmacro</code>, jezici domene</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Python</td>
+                <td>Izvršavanje (<em>runtime</em>)</td>
+                <td>Introspekcija, <code class="font-mono">type()</code>, metaklase, dekoratori</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Haskell (GHC)</td>
+                <td>Prevođenje</td>
+                <td>Računanje na razini tipova (<em>type families</em>), <em>Template Haskell</em></td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Rust</td>
+                <td>Prevođenje</td>
+                <td>Deklarativni (<code class="font-mono">macro_rules!</code>) i proceduralni makroi (<code class="font-mono">#[derive]</code>)</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">C</td>
+                <td>Pretprocesiranje</td>
+                <td>Pretprocesorske direktive (<code class="font-mono">#define</code>, <code class="font-mono">#if</code>), X-makroi</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Zig</td>
+                <td>Prevođenje</td>
+                <td><code class="font-mono">comptime</code>, tipovi kao vrijednosti, refleksija (<code class="font-mono">@typeInfo</code>)</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">C++</td>
+                <td>Prevođenje (i pretprocesiranje)</td>
+                <td>Predlošci, <code class="font-mono">constexpr</code> / <code class="font-mono">consteval</code>, koncepti, statičke refleksije</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <%!-- 5. Zaključak --%>
-    <section id="zakljucak" class="scroll-mt-24 space-y-4">
-      <h2 class="text-2xl font-semibold">5. Zaključak</h2>
-      <p class="leading-relaxed">
-        Privremeni tekst zaključka: što je pokazano, što je ostalo otvoreno i što bi se
-        moglo napraviti dalje.
-      </p>
-    </section>
+    <%!-- 3. Metaprogramiranje u C++-u --%>
+    <section id="cpp" class="scroll-mt-24 space-y-10">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        3. Metaprogramiranje u C++-u
+      </h2>
 
-    <%!-- Literatura --%>
-    <section id="literatura" class="scroll-mt-24 space-y-4 border-t border-base-300 pt-6">
-      <h2 class="text-2xl font-semibold">Literatura</h2>
-      <ol class="list-decimal space-y-1 pl-6 text-sm">
-        <li>Autor, A. <em>Naslov knjige</em>. Izdavač, godina.</li>
-        <li>Autor, B. „Naslov članka”. <em>Časopis</em>, godina.</li>
-      </ol>
+      <%!-- 3.1 Slučajno metaprogramiranje --%>
+      <div id="slucajno-metaprogramiranje" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">3.1 Slučajno metaprogramiranje</h3>
+        <p class="leading-relaxed">
+          Originalno, C++ je imao mogućnosti generiranja koda slične kao i C, konkretno makroe i
+          pretprocesor. Ipak, imao je i moćniji alat, klasne i funkcijske predloške. Oni postoje u
+          C++-u jer je cilj C++-a da bude objektno orijentirana verzija C-a, pa su klase i funkcije
+          koje mogu biti parametrizirane po nekom općenitom tipu (ili više njih) jako korisna
+          funkcionalnost.
+        </p>
+        <p class="leading-relaxed">Osnovna sintaksa klasnog predloška je:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+struct Struktura{
+    T a;
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Tako se u kodu može pisati
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Struktura&lt;int&gt; A(5);</code>
+          ili
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Struktura&lt;char&gt; B('v');</code>;
+          kao što vidimo, struktura
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Struktura</code>
+          može držati bilo koji tip.
+        </p>
+        <p class="leading-relaxed">
+          Na prvi pogled, ovo može izgledati kao jednostavni, ali ograničeni alat koji smanjuje
+          duplikaciju koda i povećava njegovu sustavnost. No, godine ??? je ??? pokazao da su
+          mogućnosti predložaka puno veće, napisavši prvu metafunkciju u C++-u.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;int N&gt;
+struct Faktorijel{
+    static const int value = N * Faktorijel&lt;N - 1&gt;::value;
+};
+
+template &lt;&gt;
+struct Faktorijel&lt;1&gt;{
+    static const int value = 1;
+};
+
+template &lt;&gt;
+struct Faktorijel&lt;0&gt;{
+    static const int value = 0;
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Kako bismo shvatili što ovdje piše i kako radi, moramo malo pomnije objasniti kako radi
+          prevoditelj (eng. <em>compiler</em>) u C++-u. Naravno, valja naglasiti da postoji više
+          prevoditelja, ali mi pretpostavljamo da prevoditelj prevodi po nekom zadanom standardu,
+          za konkretan primjer u C++98 standardu.
+        </p>
+        <p class="leading-relaxed">
+          Za razliku od „normalnoga” koda u C++-u koji se izvodi za vrijeme izvršavanja (eng.
+          <em>runtime</em>), tipovi se moraju znati prije nego što se sam program pokrene, tj. oni
+          se određuju za vrijeme prevođenja (eng. <em>compile-time</em>). Znači, da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">a = 5</code> tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code>, to se
+          mora znati prije izvršavanja. Stoga se mora znati i da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">A</code> tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Struktura&lt;int&gt;</code>.
+          Bitno je istaknuti da sam predložak nije tip, tj. ne postoji tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Struktura&lt;T&gt;</code>,
+          nego je recept po kojem prevoditelj stvara prave tipove. Nadalje, za vrijeme prevođenja
+          moguće je uz tipove pristupati samo vrijednostima koje su poznate i konstantne,
+          takozvanim <em>compile-time</em> konstantama (eng. <em>compile-time constants</em>). Za
+          klasu to znači da vrijednost mora biti konstantna —
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">const</code> — i
+          da ne smije pripadati objektu klase već samoj klasi, znači
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">static</code>; u
+          suprotnom bi se objekt morao konstruirati za vrijeme prevođenja. Sada vidimo zašto je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">value static const int</code>.
+        </p>
+        <p class="leading-relaxed">
+          Drugi bitni koncept je specijalizacija predloška, koja nam omogućava da postavimo ručno
+          neke tipove iz baznog predloška. U našem slučaju je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">template &lt;int N&gt; struct Faktorijel{...};</code>
+          bazni predložak, a ostala dva su njegove potpune specijalizacije. Potpune su jer je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">template</code>
+          prazan. Također, postoje i parcijalne specijalizacije. Evo primjera:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;typename T, typename U&gt;
+struct is_same : false_type {};
+
+template&lt;typename T&gt;
+struct is_same&lt;T, T&gt; : true_type {};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovdje vidimo metafunkciju koja provjerava jesu li dva tipa točno jednaka. No, time ćemo
+          se baviti kasnije; sada treba reći da prevoditelj pri biranju predložaka gleda koji
+          predlošci odgovaraju, a ako ih odgovara više, uvijek bira onaj specijaliziraniji.
+        </p>
+        <p class="leading-relaxed">
+          Konačno možemo objasniti primjer s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel</code>.
+          Kad u kodu napišemo npr.
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel&lt;5&gt; ...</code>,
+          onda prevoditelj pogleda klasu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel&lt;5&gt;</code>
+          i vidi da statička i konstantna varijabla
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">value</code> nije
+          poznata jer nije poznato kako izgleda klasa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel&lt;4&gt;</code>,
+          pa prevoditelj izvodi nju i tako dalje, sve dok ne dođe do potrebe za izvođenjem klase
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel&lt;1&gt;</code>.
+          Naime, tu može uzeti bazni predložak i specijalizaciju s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;1&gt;</code>.
+          Kako znamo, on bira specijalizaciju. To znači da klasa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel&lt;1&gt;</code>
+          ima <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">value</code>
+          jednak 1. Pomoću toga se rekurzivno izračunaju sve prijašnje vrijednosti. Uočimo da će,
+          ako netko napiše
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel&lt;-3&gt;</code>,
+          doći do beskonačne rekurzije, no kako prevoditelj ima ograničenu dubinu rekurzije, on će
+          baciti grešku pri prevođenju.
+        </p>
+        <p class="leading-relaxed">
+          Ovo je osnovni primjer metafunkcije, koja zapravo nije funkcija, nego klasa/struktura.
+          Ispostavlja se da je ovakvo programiranje s klasnim predlošcima zapravo pravo
+          metaprogramiranje. Kao što je pokazao ???, ako stavimo da je rekurzija petlja, a ternarni
+          operator <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">?</code>
+          da je grananje, dobivamo Turing-potpun jezik.
+        </p>
+        <p class="leading-relaxed">
+          Ta činjenica nije bila planirana dok se stvarao C++, nego je ona slučajan rezultat
+          prevođenja predložaka. Ovdje je bitno istaknuti da je programiranje s predlošcima pravo
+          funkcijsko programiranje: konkretno, tipovi se ne mogu mijenjati (<em>immutable</em> su),
+          koriste se rekurzije, prevoditelj prepoznaje obrasce (eng. <em>pattern matching</em>) te
+          nema nikakvih neželjenih posljedica, tj. metafunkcije su prave funkcije (eng.
+          <em>pure functions</em>).
+        </p>
+        <p class="leading-relaxed">
+          Dalje u tekstu slijedi kratka povijest metaprogramiranja u C++-u, tj. cijelo
+          metaprogramiranje će biti izloženo kroz standarde koji su dodavali nove stvari i stare
+          činili jednostavnijima za čitanje i pisanje. To putovanje će nam pokazati kako je jezik od
+          slučajnog C++98 predložnog metaprogramiranja dobio prave i namjerne alate za generiranje
+          koda.
+        </p>
+      </div>
+
+      <%!-- 3.2 C++98 --%>
+      <div id="cpp98" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">3.2 C++98</h3>
+        <p class="leading-relaxed">
+          C++98 je davni standard C++-a koji daje osnove metaprogramiranja. U prošlom poglavlju smo
+          vidjeli kako funkcioniraju metafunkcije, tj. kako se programira s klasnim predlošcima i
+          njihovim specijalizacijama. Također, u poglavlju koje govori o C-u smo vidjeli makroe i
+          X-makroe; većina tih stvari može biti slično ili jednako definirana i u C++-u, pa se time
+          nećemo više baviti.
+        </p>
+        <p class="leading-relaxed">
+          Stoga, prvo idemo pogledati neke metafunkcije koje nam omogućavaju da organiziramo i
+          generaliziramo ostale metafunkcije. U kasnijim standardima većina tih metafunkcija bit će
+          dodana u standardnu biblioteku pod sličnim nazivima. Dobro je pokazati implementaciju tih
+          metafunkcija da bolje shvatimo kako one funkcioniraju.
+        </p>
+        <p class="leading-relaxed">
+          Krenimo s <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">is_same</code>
+          iz prošlog poglavlja; u njemu se pojavljuju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">true_type</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">false_type</code>.
+          To dovodi do pitanja: što su oni? Kako bismo odgovorili na to, prvo definiramo sljedeće:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T, T v&gt;
+struct integral_constant{
+    static const T value = v;
+    typedef T value_type;
+    typedef integral_constant&lt;T, v&gt; type;
+};
+
+template&lt;typename T, T v&gt;
+const T integral_constant&lt;T, v&gt;::value;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Metafunkcija
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">integral_constant</code>
+          je klasa koja nosi vrijednost tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code>, sam tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> i svoj
+          tip. Nju će nasljeđivati mnogo drugih metafunkcija jer tako ne moramo svaki put ručno
+          pisati
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">static const T value ...</code>,
+          nego već imamo standardizirani alat. Moramo spomenuti i neke nedostatke ove konstrukcije u
+          C++98. Naime, nije moguće parametrizirati predloške s vrijednostima većine tipova, tj.
+          dopušteni su samo cjelobrojni tipovi, kao što su
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">bool</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">char</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">short</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">unsigned long long</code>.
+          Zato moramo paziti da kao vrijednost stavljamo samo te tipove (to nije ni veliki problem
+          jer se samo ti tipovi i mogu gledati za vrijeme prevođenja); najčešće će to biti
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">bool</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code> ili
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::size_t</code>.
+          Nadalje, za korištenje
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">integral_constant&lt;T,v&gt;::value</code>
+          kao stvarni objekt, moramo ju još deklarirati izvan klase (kao što se vidi u primjeru).
+        </p>
+        <p class="leading-relaxed">Sada definiramo dva određena slučaja ove parametrizirane klase:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>typedef integral_constant&lt;bool, true&gt; true_type;
+typedef integral_constant&lt;bool, false&gt; false_type;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          I to su naši konstrukti iz uvodnog primjera. Oni nose vrijednost neke metafunkcije u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">bool</code>
+          slučajevima. Primjerice,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">is_same&lt;int, int&gt;</code>
+          je zapravo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">true_type</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">is_same&lt;int, int&gt;::value</code>
+          je <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">true</code>, dok
+          bi <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">value_type</code>
+          bio <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">bool</code>, a
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">type</code>
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">integral_constant&lt;bool, true&gt;</code>.
+        </p>
+        <p class="leading-relaxed">Slično imamo i metafunkciju koja drži samo tip:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+struct identity{
+    typedef T type;
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Zatim, jedan od glavnih problema C++98 metaprogramiranja je da ternarni operator
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">?</code> ne
+          odbacuje lažnu granu, pa i ona zahtijeva instanciranje tipova. To ćemo demonstrirati
+          pomoću metafunkcije za faktorijele. Recimo da želimo smanjiti broj specijalizacija. Jedan
+          način na koji bismo to mogli pokušati je:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;int N&gt;
+struct Faktorijel {
+    static const int value =
+        N &lt;= 1 ? 1 : N * fact&lt;N - 1&gt;::value;
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Rekurzija izgleda dobro, ali kad dođemo do
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel&lt;1&gt;</code>,
+          ternarni operator ne odbacuje drugu granu, nego ide instancirati i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel&lt;0&gt;</code>,
+          pa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Faktorijel&lt;-1&gt;</code>
+          i tako dalje. Time imamo veliki problem. Jedan način na koji to možemo popraviti je da
+          definiramo:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;bool Cond, typename A, typename B&gt;
+struct if_ : identity&lt;A&gt;{};
+
+template &lt;typename A, typename B&gt;
+struct if_&lt;false, A, B&gt; : identity&lt;B&gt;{};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ta metafunkcija nam omogućuje da se instancira samo tip koji odgovara istinitosti uvjeta.
+          Time bismo riješili naš problem, a i mnoge druge. Valja napomenuti da drugi tip mora i
+          dalje biti sintaktički ispravan.
+        </p>
+        <p class="leading-relaxed">
+          Sljedeći primjer pokazuje jednu bitnu značajku metaprogramiranja u C++-u, a to je
+          podudaranje tipova.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+struct remove_pointer : identity&lt;T&gt; {};
+
+template &lt;typename T&gt;
+struct remove_pointer&lt;T*&gt; : identity&lt;T&gt; {};
+
+template &lt;typename T&gt;
+struct remove_pointer&lt;T* const&gt; : identity&lt;T&gt; {};
+
+template &lt;typename T&gt;
+struct remove_pointer&lt;T* volatile&gt; : identity&lt;T&gt; {};
+
+template &lt;typename T&gt;
+struct remove_pointer&lt;T* const volatile&gt; : identity&lt;T&gt; {};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Prevoditelj gleda je li tip pokazivač (posebno mora gledati za
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">const</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">volatile</code>)
+          te ako jest, makne mu pokazivač i kroz
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">identity</code>
+          dobijemo goli tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> bez
+          pokazivača. Treba naglasiti da je ovo moguće zbog podudaranja obrazaca tipova; još jedan
+          primjer vidjeli smo u uvodu u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">is_same</code>,
+          gdje bazni predložak ima tipove
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">U</code>, dok
+          specijalizacija ima samo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> i tako
+          prevoditelj zna da su dva tipa jednaka.
+        </p>
+        <p class="leading-relaxed">
+          Zadnji primjer koji ćemo detaljnije pogledati u C++98 je zapravo obrazac koji se često
+          koristio za određivanje tipova i mogućnosti pretvorbe. Takav okolni način se koristio
+          zbog činjenice da C++98 nije imao
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">decltype</code>,
+          tj. nije postojao način da provjerimo tip neke varijable. Stoga se koristio
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof</code>.
+          Prvo definiramo dva tipa različitih veličina:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>typedef char yes;
+struct no { char dummy[2]; };</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Sada <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof</code>
+          može razlikovati ova dva slučaja. Zatim, ako želimo napraviti metafunkciju koja vraća
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">true</code> ako je
+          tip <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">From</code>
+          moguće pretvoriti u tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">To</code>, moramo
+          napraviti sljedeće:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename From, typename To&gt;
+struct is_convertible_impl {
+    static yes test(To);
+    static no test(...);
+
+    static From make();
+
+    static const bool value = (sizeof(test(make())) == sizeof(yes));
+};
+
+
+template &lt;typename From, typename To&gt;
+struct is_convertible : integral_constant&lt;bool, is_convertible_impl&lt;From, To&gt;::value&gt; {};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Koristimo preopterećenje funkcije. To su pravila po kojima prevoditelj bira koju instancu
+          funkcije treba pozvati za konkretne tipove. U ovom slučaju, pozovemo funkciju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">test</code> na
+          tipu <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">From</code>;
+          ako ga je moguće konvertirati u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">To</code>, onda se
+          po pravilima preopterećivanja funkcije bira
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">yes test(To)</code>
+          jer ona sigurno bolje odgovara po argumentima nego funkcija koja prima varijadičke
+          argumente. Nakon toga prevoditelj vidi da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(test(make()))</code>
+          ista kao i <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">yes</code>
+          jer ta prva instanca funkcije vraća
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">yes</code> i
+          zaključujemo da se
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">From</code> može
+          pretvoriti u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">To</code>. Ako pak
+          to ne bi bio slučaj, onda
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">test(To)</code>
+          nikako ne bi odgovarao na mjestu argumenta tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">From</code>, a
+          varijadički argumenti odgovaraju bilo čemu pa bi prevoditelj odabrao
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">no test(...)</code>
+          i na isti način bismo zaključili da konverzija nije moguća. Kao kratka napomena, treba
+          uočiti da koristimo funkciju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">From make()</code>.
+          Ona se koristi samo da prevoditelj pogleda
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(test(From))</code>,
+          a da zapravo ne stvori objekt klase
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">From</code>, što
+          bi naravno bilo nemoguće za vrijeme prevođenja. Konačno, samu strukturu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">is_convertible&lt;From, To&gt;</code>
+          implementiramo nasljeđivanjem klase
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">integral_constant</code>
+          u koju stavljamo vrijednost koju nam je pomoćna metafunkcija dala.
+        </p>
+        <p class="leading-relaxed">
+          S ovime smo prošli većinu značajnih karakteristika metaprogramiranja u C++98 i njihovih
+          popratnih nedostataka.
+        </p>
+      </div>
+
+      <%!-- 3.3 C++11 --%>
+      <div id="cpp11" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">3.3 C++11</h3>
+        <p class="leading-relaxed">
+          Od C++98 do C++11 nije se ništa novoga dodalo što je vrijedno pokazati. Stoga, odmah
+          prelazimo na C++11 koji je uvelike modernizirao metaprogramiranje. Prvo ćemo izložiti
+          stvari koje su olakšale pisanje metafunkcija i omogućile pisanje običnih funkcija koje se
+          mogu evaluirati za vrijeme prevođenja.
+        </p>
+        <p class="leading-relaxed">
+          Krenimo s varijadičkim predlošcima. Naime, u C++-u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">...</code> kao
+          argument funkcije označava listu argumenata proizvoljne dužine. Već smo vidjeli da pri
+          preopterećenju funkcije instanca s tim argumentom uvijek odgovara. C++11 je proširio tu
+          ideju i dozvolio korištenje varijadičkih predložaka
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">template &lt;typename ...Ts&gt;</code>,
+          gdje je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Ts...</code> paket
+          tipova. Ovo nam je jako korisno i pogodno za podudaranje obrazaca tipova i metafunkcije
+          koje se s njima pišu.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T, typename ... Ts&gt;
+struct max_sizeof : std::conditional&lt;
+    (sizeof(T) &gt;= max_sizeof&lt;Ts...&gt;::value),
+    std::integral_constant&lt;std::size_t, sizeof(T)&gt;,
+    max_sizeof&lt;Ts...&gt;
+    &gt;::type{};
+
+template &lt;typename T&gt;
+struct max_sizeof&lt;T&gt; : std::integral_constant&lt;std::size_t, sizeof(T)&gt;{};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          U ovom primjeru vidimo nekoliko novih stvari, ali objasnimo prvo kako radi varijadički
+          predložak. Cilj ove metafunkcije je odrediti koja je veličina najvećeg tipa kojim je
+          klasa parametrizirana. Na primjer,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            max_sizeof&lt;bool, double, int&gt;::type = double
+          </code>. Metafunkcija
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">max_sizeof&lt;T, Ts...&gt;</code>
+          to određuje tako da pogleda je li
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(T)</code>
+          veći od
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">max_sizeof&lt;Ts...&gt;::value</code>.
+          Preciznije, kad mi damo paket tipova metafunkciji, prevoditelj prepozna da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> jednak
+          prvom tipu, a paket
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Ts...</code>
+          postavi na ostatak — u našem malom primjeru bi bilo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T = bool</code>, a
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Ts... = (double, int)</code>.
+          Zatim, metafunkcija rekurzivno računa dalje istim načinom. Također, vidimo da su u
+          standardnu biblioteku dodane metafunkcije
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::integral_constant</code>
+          i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::conditional</code>
+          koje zamjenjuju naše
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">integral_constant</code>
+          i <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if_</code>.
+        </p>
+        <p class="leading-relaxed">
+          Natuknica koja je vezana za ovo je da postoji i način za određivanje veličine paketa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof...(Ts)</code>,
+          pomoću kojeg dobivamo tu veličinu bez računanja.
+        </p>
+        <p class="leading-relaxed">
+          Sljedeće poboljšanje je uvođenje ključne riječi
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">decltype</code>;
+          ona za neki izraz vraća tip tog izraza, a da zapravo ne evaluira izraz ili stvara
+          objekte. Primjerice, za
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int x = 0</code>
+          je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">decltype(x) = int</code>,
+          a za
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int&amp; y = x</code>
+          je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">decltype(y) = int&amp;</code>.
+          To nam olakšava rad s tipovima; više u našem primjeru
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">is_convertible</code>
+          ne bismo trebali koristiti tehnike s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">yes</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">no</code>, nego
+          samo možemo koristiti puno standardiziranije
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::true_type</code>
+          i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::false_type</code>
+          i rezultat jednostavno dobiti s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            decltype(test&lt;From, To&gt;(std::declval&lt;From&gt;()))::value
+          </code>. Kako već spominjemo taj primjer, vidimo da smo još nešto novo napisali u njemu.
+          To je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::declval&lt;From&gt;()</code>;
+          on je zamjena za onu funkciju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">From make()</code>.
+          Naime,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::declval</code>
+          deklarira zadani tip, a da ga ne instancira.
+        </p>
+        <p class="leading-relaxed">
+          Povezano, ali obrnuto od
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">decltype</code>,
+          je ključna riječ
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">auto</code>. Ona
+          sama deducira tip neke varijable koja ima inicijalizator.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>const int x = 5;
+
+decltype(x) a = 5; // const int: uzima deklarirani tip x
+auto b = x;        // int: deducira tip iz vrijednosti x
+auto&amp; c = x;       // const int&amp;: cuva referencu na x</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Tako nam C++11 daje nove alate i olakšava nam pisanje koda kojem prevoditelj sam može
+          deducirati tip.
+        </p>
+        <p class="leading-relaxed">
+          Sljedeća bitna stvar su
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcije; to su funkcije koje se mogu računati tijekom prevođenja (i tijekom
+          izvršavanja). U C++11 imaju dosta stroga ograničenja: ne smije biti
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if</code>-ova,
+          petlji, lokalnih varijabli, mora biti najviše jedan
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">return</code> i
+          slično. Bez obzira na to, one nam omogućavaju da za neke zadatke ne moramo pisati
+          metafunkciju za prevođenje i običnu funkciju za izvršavanje. Primjer koji će biti pokazan
+          jako je jednostavan, ali se dobro uklapa u ovaj seminar jer daje još jedan način
+          računanja faktorijela za vrijeme prevođenja.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>constexpr unsigned long long factorial(unsigned long long n){
+    return (n == 0 || n == 1) ? 1 : n * factorial(n-1);
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovo je isto najjednostavnija verzija funkcije koja se ruši za negativne brojeve zbog
+          beskonačne rekurzije. Tek u novijim standardima C++-a će
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcije postati puno korisnije u mnogim slučajevima naspram metafunkcija, jer trenutno
+          nemaju baš velike prednosti, a imaju jednu manu: ne mogu računati s tipovima, nego samo s
+          vrijednostima. Zato će metafunkcije biti aktualne u svakom standardu, ali za računanje s
+          vrijednostima pri prevođenju prevladat će
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcije.
+        </p>
+        <p class="leading-relaxed">
+          Još jedna važna mehanika metaprogramiranja u C++-u je takozvani <em>SFINAE</em>
+          (<em>Substitution Failure Is Not An Error</em> — neuspjela zamjena nije greška). Ona
+          postoji i u C++98, ali tamo smo samo pokazali obično preopterećenje funkcija. Zato ćemo
+          ovdje dati jedan primjer koji objedinjuje SFINAE i metafunkciju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::enable_if</code>,
+          koja služi za odbacivanje predloška ako je uvjet lažan.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T, typename std::enable_if&lt;std::is_integral&lt;T&gt;::value, int&gt;::type = 0&gt;
+std::string describe(T){ return "integral";};
+
+template &lt;typename T, typename std::enable_if&lt;std::is_floating_point&lt;T&gt;::value, int&gt;::type = 0&gt;
+std::string describe(T){ return "floating";};
+
+template &lt;typename T, typename std::enable_if&lt;!std::is_arithmetic&lt;T&gt;::value, int&gt;::type = 0&gt;
+std::string describe(T){ return "other";};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Objasnimo malo što se tu događa. Imamo tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code>, a drugi
+          argument predloška je zapravo vrijednost tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code> s
+          vrijednošću <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">0</code>.
+          Naime, ako je uvjet istinit, u prvom slučaju npr. ako je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code>
+          integralni tip, onda se postavi ovako nešto:
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;typename T, int = 0&gt;</code>.
+          Za druga dva predloška se to ne bi dogodilo jer je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::enable_if</code>
+          za lažni uvjet nepotpun tip. SFINAE tada odbaci druga dva predloška, a da ne baci grešku
+          i bira od onih valjanih, što je u ovom slučaju samo prvi.
+        </p>
+        <p class="leading-relaxed">
+          SFINAE ima i razna druga pravila, ali ti detalji nisu toliko bitni za ovaj seminar, nego
+          glavna ideja, a to je odbacivanje nevaljanih predložaka, a da se ne baci greška.
+        </p>
+        <p class="leading-relaxed">
+          Dodatna poboljšanja su došla i u području referenci. Prvo, u C++-u svaki izraz ima tip i
+          kategoriju. Tip može biti
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">const std::vector</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">volatile char*</code>,
+          ..., dok kategorija izraza govori kako taj izraz predstavlja objekt ili vrijednost.
+          Moguće kategorije su: <em>lvalue</em> (lijeva vrijednost), <em>xvalue</em> (x-vrijednost)
+          i <em>prvalue</em> (prava desna vrijednost).
+        </p>
+        <p class="leading-relaxed">
+          <em>Lvalue</em> je objekt koji zauzima stalno mjesto u memoriji; svi su imenovani izrazi
+          <em>lvalue</em> (nije nužno obrnuto). <em>Xvalue</em> je objekt iz kojeg se smije
+          pokušati premjestiti, dok je <em>prvalue</em> privremeni objekt ili izračunata vrijednost.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>int x = 1;
+int arr[3]{};
+int* p = &amp;x;
+int&amp; get_ref();
+int&amp;&amp; get_rref();
+int get_value();
+
+// lvalue — izrazi koji oznacavaju postojeci objekt
+x;                    // imenovana varijabla
+*p;                   // dereferencirani pokazivac
+arr[0];               // element polja
+++x;                  // preinkrement vraca referencu na x
+get_ref();            // funkcija vraca int&amp;
+
+// xvalue — postojeci objekt iz kojeg se moze premjestiti
+std::move(x);         // pretvara x u xvalue
+static_cast&lt;int&amp;&amp;&gt;(x); // izravna pretvorba
+get_rref();           // funkcija vraca int&amp;&amp;
+std::move(arr[0]);    // element polja kao xvalue
+std::move(*p);        // objekt iza pokazivaca kao xvalue
+
+// prvalue — vrijednost izraza
+42;                   // literal
+x + 1;                // rezultat zbrajanja
+x++;                  // stara vrijednost prije povecanja
+get_value();          // funkcija vraca int po vrijednosti
+std::string("abc");   // privremeni string</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Gore u primjeru vidimo razne izraze koji imaju različite kategorije. Vezano uz to, u
+          C++-u postoje reference na objekte; one su drugo ime za objekt. Referenca se mora
+          inicijalizirati i ne može se vezati za neki drugi objekt kasnije. Prije C++11 postojao je
+          problem što se privremene ili konstantne vrijednosti nisu mogle vezati za referencu. Tim
+          povodom je dodana takozvana <em>rvalue</em> referenca ili, kako ćemo ju mi zvati, desna
+          referenca — u oznaci
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&amp;&amp;</code>.
+          Na primjer,
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>int x = 1;
+const int cx = 2;
+
+int&amp; a = x;            // OK
+// int&amp; b = cx;        // greska: odbacio bi const
+// int&amp; c = 5;         // greska: nekonstantni T&amp; ne veze rvalue
+const int&amp; d = 5;      // OK; produzivanje zivota privremenog objekta
+int&amp;&amp; e = 5;           // OK
+// int&amp;&amp; f = x;        // greska: x je lvalue
+int&amp;&amp; g = std::move(x); // OK; jos nije premjesteno</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Velika i bitna tema za C++ je kako se deduciraju parametri funkcije. O tome možete više
+          pročitati ovdje: @link@
+        </p>
+        <p class="leading-relaxed">
+          No, tu ćemo navesti prosljeđujuću referencu koja je tek dodana u C++11. Ona nam omogućuje
+          da, kad se tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> deducira
+          iz poziva, prihvatimo obje kategorije — lijeve i desne vrijednosti. Ako se funkciji preda
+          <em>lvalue</em>, onda se
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> deducira
+          kao <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T&amp;</code>,
+          a u suprotnom kao
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T&amp;&amp;</code>.
+          U kodu to izgleda ovako:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+void foo(T&amp;&amp; x) ...</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Na primjer, ako pozovemo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">foo(3)</code>,
+          kako je <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">3</code>
+          <em>rvalue</em>, deducira se da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T = int</code>.
+        </p>
+        <p class="leading-relaxed">
+          Uočimo da je argument funkcije sigurno imenovan, stoga je on <em>lvalue</em>. Kako bismo
+          riješili taj problem, moramo koristiti metodu koja se zove savršeno prosljeđivanje. Ona
+          kombinira prosljeđujuću referencu i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::forward</code>,
+          metafunkciju koja čuva kategoriju izraza s kojom je on predan.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename F, typename ... Ts&gt;
+auto call(F &amp;&amp;f, Ts&amp;&amp;... args) -&gt; decltype(std::forward&lt;F&gt;(f)(std::forward&lt;Ts&gt;(args)...)){
+    return std::forward&lt;F&gt;(f)(std::forward&lt;Ts&gt;(args)...);
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovdje vidimo omotač
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">call</code>, koji
+          pomoću varijadičkog predloška i raspakiravanja paketa vraća rezultat funkcije
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">f</code>
+          primijenjen na svim argumentima paketa. Koristi C++11 sintaksu za povratni tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">-&gt;decltype(...)</code>,
+          koji čuva tip koji poziv vraća. Također, koristi se i prosljeđujuća referenca i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::forward</code>
+          i za funkciju i za sve argumente posebno, tj. savršeno prosljeđivanje.
+        </p>
+        <p class="leading-relaxed">
+          Još opaska za kraj: postoji i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::move</code>,
+          koji pretvara vrijednost u <em>xvalue</em>, što omogućuje premještanje kod konstruktora s
+          kopiranjem.
+        </p>
+        <p class="leading-relaxed">
+          S time završavamo sekciju o C++11 i krećemo s C++14.
+        </p>
+      </div>
+
+      <%!-- 3.4 C++14 --%>
+      <div id="cpp14" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">3.4 C++14</h3>
+        <p class="leading-relaxed">
+          C++14 uglavnom dodaje promjene koje olakšavaju i pojednostavljuju pisanje koda. Prva od
+          tih su opuštenije
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcije. Sada se smiju koristiti petlje i lokalne varijable, koje su poznate za vrijeme
+          prevođenja. To je jednostavno demonstrirati sljedećim primjerom:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>constexpr std::size_t count_char(const char* str, const char c){
+    std::size_t br = 0;
+    for(std::size_t i = 0; str[i] != '\0'; ++i)
+        if(str[i] == c) ++br;
+    return br;
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Vidimo da se koriste lokalne varijable tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::size_t</code>,
+          dok se nešto kao
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">double</code> ili
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::vector</code>
+          ne bi moglo koristiti. Također, imamo i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">for</code> petlju.
+        </p>
+        <p class="leading-relaxed">
+          Druga stvar koja nam spašava malo vremena pri pisanju je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">decltype(auto)</code>,
+          umjesto da moramo koristiti sintaksu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">auto foo(...) -&gt; decltype(...)</code>.
+          Najbolje ćemo to vidjeti kod savršenog prosljeđivanja:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;class F, class... Args&gt;
+decltype(auto) call(F&amp;&amp; f, Args&amp;&amp;... args) {
+    return std::forward&lt;F&gt;(f)(std::forward&lt;Args&gt;(args)...);
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Zapis je malo kraći nego u C++11, što smo vidjeli u prošlom poglavlju.
+        </p>
+        <p class="leading-relaxed">
+          Pisanje koda su isto olakšali <em>alias</em> predlošci
+          (<code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">_t</code>) i
+          varijabilni predlošci
+          (<code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">_v</code>).
+          Njihovo korištenje je jednostavno: umjesto da pišemo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">remove_all_pointer&lt;T&gt;::type</code>,
+          možemo napisati
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">remove_all_pointer_t&lt;T&gt;</code>,
+          ako definiramo:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+using remove_all_pointer_t = remove_all_pointer&lt;T&gt;;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Slično, možemo napisati
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">count_type_v&lt;T, Ts...&gt;</code>,
+          umjesto
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">count_type&lt;T, Ts...&gt;::value</code>
+          ako to definiramo s:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T, typename ...Ts&gt;
+constexpr std::size_t count_type_v = count_type&lt;T, Ts...&gt;::value;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Moguće je definirati i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">count_type_v&lt;T, Ts...&gt;</code>
+          bez da ikada definiramo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">count_type&lt;T, Ts...&gt;</code>
+          na sljedeći način:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T, typename ... Ts&gt;
+constexpr std::size_t count_type_v;
+
+template &lt;typename T, typename U, typename ... Ts&gt;
+constexpr std::size_t count_type_v&lt;T, U, Ts...&gt; = std::is_same&lt;T, U&gt;::value + count_type_v&lt;T, Ts...&gt;;
+
+template &lt;typename T&gt;
+constexpr std::size_t count_type_v&lt;T&gt; = 0;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovaj predložak broji koliko se puta tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code>
+          pojavljuje u paketu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Ts</code>, no to
+          nije toliko bitno za razumijevanje varijabilnih predložaka. Standardna biblioteka u C++14
+          ima definirano mnogo <em>alias</em> predložaka s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">_t</code> za
+          metafunkcije iz zaglavlja
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;type_traits&gt;</code>.
+          Varijabilni predlošci s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">_v</code> će biti
+          definirani tek kasnije u standardnoj biblioteci. Konačno, nastavci
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">_t</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">_v</code> nisu
+          nikakva svojstva jezika ili ključne riječi, već su samo dogovori i konvencije.
+        </p>
+        <p class="leading-relaxed">
+          Prelazimo na <em>lambda</em> funkcije, koje su dobile određena poboljšanja u C++14. No,
+          prvo da kažemo nešto o samim lambdama. To su funkcijski objekti s operatorom
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">operator()</code>,
+          za razliku od običnih funkcija koje nisu objekti. One mogu dohvaćati varijable iz lokalnog
+          dosega, dok ih obične funkcije moraju primati kroz argumente.
+        </p>
+        <p class="leading-relaxed">
+          Dodatak za lambde je taj da sada prevoditelj može deducirati argumente označene s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">auto</code>, kao
+          što u sljedećem primjeru pri pozivu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">add(2, 2.5)</code>
+          deducira da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">a</code> tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code>, a
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">b</code> tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">double</code>, a
+          da je povratna vrijednost tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">double</code>; to
+          je već bilo moguće zaključiti u C++11. Implementacija te lambde je sljedeća:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>auto add = [](auto a, auto b){ return a + b; };</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Druga stvar vezana za lambde je <em>init</em>-hvatanje. Ono omogućuje lambdi da pri
+          nastanku spremi novu varijablu.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>auto make_reader(std::unique_ptr&lt;int&gt; p){
+    return [ptr = std::move(p)](auto x){ return *ptr + x; };
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          U ovom primjeru je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ptr = std::move(p)</code>
+          <em>init</em>-hvatanje. Konkretno, ovdje nam je ono omogućilo da preuzmemo vlasništvo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">unique_ptr</code>-a
+          od <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">p</code> i
+          stavimo ga u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ptr</code> te ga
+          tako možemo koristiti unutar lambde čak i kad funkcija
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">make_reader</code>
+          završi.
+        </p>
+        <p class="leading-relaxed">
+          Tako završavamo poglavlje o C++14 koje nam je uvelo dosta poboljšanja, ali ne puno novih
+          stvari.
+        </p>
+      </div>
+
+      <%!-- 3.5 C++17 --%>
+      <div id="cpp17" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">3.5 C++17</h3>
+        <p class="leading-relaxed">
+          Ovaj standard uvodi mnoge nadogradnje za metaprogramiranje. Za početak, spomenimo da je
+          C++17 definirao mnoge varijabilne predloške u standardnoj biblioteci, primjerice
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::is_same_v&lt;T, U&gt;</code>.
+          Onda je omogućio da lambde s prikladnim tijelom budu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>,
+          tj. da se mogu računati pri prevođenju. Tu je kratki primjer koji vraća zbroj prvih
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">n</code> prirodnih
+          brojeva:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>constexpr auto sum_to = [](int n){
+    int sum = 0;
+    for(int i = 0; i &lt;= n; ++i)
+        sum += i;
+    return sum;
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Velika novost je i konstrukcija
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if constexpr</code>,
+          tj. omogućeno je bolje grananje u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcijama. Dok ternarni operator
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">?</code> vrednuje
+          obje grane bez obzira na uvjet,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if constexpr</code>
+          izvodi samo onu za koju je uvjet istinit, ali druga i dalje mora biti sintaktički
+          ispravna, što znači da se ponaša kao naš
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if_</code> iz
+          C++98 ili kao
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::conditional</code>
+          iz
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;type_traits&gt;</code>.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+constexpr auto value_or_deref(T x){
+    if constexpr(std::is_pointer_v&lt;T&gt;){
+        return *x;
+    }
+    else{
+        return x;
+    }
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          U gornjem kodu vidimo primjer
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if constexpr</code>-a
+          i da se u uvjetu koristi metafunkcija koja provjerava je li tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> pokazivač.
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">value_or_deref</code>
+          će dereferencirati pokazivače, inače će samo vratiti originalni argument.
+        </p>
+        <p class="leading-relaxed">
+          Također, postoji i svojevrsni nastavak na varijadičke predloške, takozvani <em>fold</em>
+          izrazi. Oni nam omogućuju da jedan operator primijenimo na cijeli paket bez ručne
+          rekurzije ili pomoćnog polja. To možemo koristiti na primjeru zbrajanja:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T, typename ... Ts&gt;
+constexpr std::size_t count_type_v =
+    (std::size_t{0} + ... + std::is_same_v&lt;T, Ts&gt;);</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovdje se za
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T = int</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Ts = (int, double, int)</code>
+          ovo računa kao:
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            0 + std::is_same_v&lt;int, int&gt; (= 1) + std::is_same_v&lt;int, double&gt; (= 0) + std::is_same_v&lt;int, int&gt; (= 1)
+          </code>
+          i dobijemo da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">count_type_v&lt;T, Ts...&gt; = 2</code>.
+          Može se koristiti i za pozivanje funkcije za svaki argument paketa:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename F, typename ...Ts&gt;
+void for_each_arg(F&amp;&amp; f, Ts&amp;&amp; ... args){
+    (static_cast&lt;void&gt;(f(std::forward&lt;Ts&gt;(args))), ...);
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">for_each_arg</code>
+          poziva funkciju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">f</code> za svaki
+          član od
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">args...</code> te
+          rezultat pretvara u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">void</code>.
+        </p>
+        <p class="leading-relaxed">
+          Dodana je i lagana metoda provjere je li neki izraz valjan; za to se koristi
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::void_t</code>,
+          koji daje
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">void</code> ako su
+          svi tipovi i izrazi u njemu valjani, inače prevoditelj daje grešku. U sljedećem primjeru
+          gledamo ima li tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T&amp;</code>
+          metodu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">reserve</code>.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T, typename = void&gt;
+struct has_reserve : std::false_type{};
+
+template &lt;typename T&gt;
+struct has_reserve&lt;T, std::void_t&lt;
+    decltype(std::declval&lt;T&amp;&gt;().reserve(std::declval&lt;std::size_t&gt;()))&gt;&gt;
+    : std::true_type{};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Koristimo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::declval</code>
+          da dobijemo izraze odgovarajućih tipova bez stvarnog objekta. Ako je izraz valjan, onda
+          su oba predloška dobra, ali, kako znamo, bira se onaj specijaliziraniji, tj. drugi. Ako
+          izraz nije valjan, tada drugi predložak nije valjan pa jedino ostaje bazni predložak.
+        </p>
+        <p class="leading-relaxed">Zatim imamo:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;auto N&gt;
+struct constant{
+    using value_type = decltype(N);
+
+    static constexpr value_type value = N;
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Vrijednosni predložak koristi
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">auto N</code>,
+          gdje prevoditelj deducira
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">auto</code> koji
+          je neki integralni tip. Gore u primjeru se onda
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">value_type</code>
+          postavi na taj tip.
+        </p>
+        <p class="leading-relaxed">
+          Zadnja stvar je <em>CTAD</em> (<em>Class Template Argument Deduction</em> — dedukcija
+          predloška argumenata klase).
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+struct Box{
+    T value;
+
+    Box(T v) : value{std::move(v)} {}
+
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Za gornji primjer prije C++17 morali smo eksplicitno zadati tip pri deklaraciji i
+          inicijalizaciji, npr.
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Box&lt;int&gt; a;</code>.
+          No, sada možemo napisati
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Box b{5};</code>,
+          i to radi zbog CTAD-a, koji deducira da je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">5</code> tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code>.
+          Dodatno, može se zadati i vodič za dedukciju:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename U&gt;
+Box(U&amp;&amp;) -&gt; Box&lt;std::decay_t&lt;U&gt;&gt;;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          To je pravilo koje prevoditelj gleda kad se napiše
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Box</code> bez
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> i onda
+          napravi tip (u našem slučaju
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Box</code>) sa
+          zadanim pravilom (u ovom slučaju bismo dobili raspadnuti tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">U</code>).
+        </p>
+        <p class="leading-relaxed">
+          Napokon smo došli i do kraja C++17, pa možemo krenuti na značajni C++20.
+        </p>
+      </div>
+
+      <%!-- 3.6 C++20 i C++23 --%>
+      <div id="cpp20" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">3.6 C++20 i C++23</h3>
+        <p class="leading-relaxed">
+          C++20 je dodao vrlo značajne stvari za metaprogramiranje, od kojih su najvažniji
+          koncepti. Njih ostavljamo za kraj poglavlja i krećemo s drugim stvarima, od kojih je prva
+          novost da se sada osim integralnih tipova u konstantnom računu mogu koristiti i decimalni
+          tipovi kao
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">double</code> te
+          strukturni tipovi. Strukturni tipovi su oni čije su sve bazne klase javne i same
+          strukturni tipovi, a svi nestatički članovi su
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">public</code> i
+          nisu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">mutable</code>.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;std::size_t N&gt;
+struct fixed_string{
+    char data[N];
+
+    constexpr fixed_string(const char (&amp;text)[N]){
+        for(std::size_t i = 0; i &lt; N; ++i)
+            data[i] = text[i];
+    }
+};
+
+template &lt;fixed_string Text&gt;
+struct TextTag{
+
+    static constexpr char first = Text.data[0];
+
+    static constexpr std::size_t size = sizeof(Text.data) - 1;
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovdje je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">fixed_string&lt;N&gt;</code>
+          strukturni tip pa se njime parametrizira vrijednosni predložak
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">TextTag&lt;Text&gt;</code>.
+          Vidimo da
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">TextTag</code>
+          može imati i statičke članove koji mogu čuvati informacije o parametru
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Text</code>. Kao i
+          za druge predloške,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">TextTag&lt;"seminar"&gt;</code>
+          i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">TextTag&lt;"prezentacija"&gt;</code>
+          su dva različita tipa.
+        </p>
+        <p class="leading-relaxed">
+          Već uobičajeno, C++20 je dodao još stvari koje se mogu koristiti u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcijama. Samo ćemo ih navesti: privremena dinamička alokacija — može se koristiti
+          lokalni
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::vector</code>
+          — čija se memorija oslobodi prije kraja konstantnog računa, pozivi virtualnih funkcija i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          destruktori.
+        </p>
+        <p class="leading-relaxed">
+          Dodan je i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::is_constant_evaluated()</code>
+          kojim se može provjeriti računa li se izraz za vrijeme prevođenja ili ne.
+        </p>
+        <p class="leading-relaxed">
+          Nova stvar su i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">consteval</code>
+          funkcije; to su funkcije koje zahtijevaju računanje pri prevođenju, za razliku od
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcija koje se mogu računati i pri prevođenju i pri izvršavanju. Vezano uz to, dodana
+          je i ključna riječ
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constinit</code>.
+          Varijabla označena s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constinit</code>
+          mora biti inicijalizirana konstantnim izrazom, ali se kasnije može mijenjati.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>consteval unsigned digit_sum(unsigned n){
+    unsigned sum = 0;
+    while(n){
+        sum += n % 10;
+        n /= 10;
+    }
+    return sum;
+}
+
+int main(){
+    constinit int a = digit_sum(276); // ovo prolazi jer digit_sum racuna pri prevodenju
+
+    int br;
+    std::cin &gt;&gt; br;
+
+    int b = digit_sum(br); // greska: br nije poznat pri prevodenju, problem je u consteval
+    constinit c = br; // greska: br nije poznat pri prevodenju, problem je u constinit
+
+    return 0;
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Napokon dolazimo i do koncepata. Koncept (u C++-u) je imenovani uvjet na predložak. Oni
+          nam uvelike olakšavaju pisanje i čitanje koda u kojem želimo ograničiti klasne ili
+          funkcijske predloške. Zaglavlje
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;concepts&gt;</code>
+          ima mnogo definiranih i korisnih koncepata, ali krenimo s definiranjem jednog našeg.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;typename T&gt;
+concept Addable = requires(T a, T b) {
+    a + b;
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Koncept isto treba biti parametriziran. Gore definiramo koncept
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Addable</code>, a
+          zatim se pomoću ključne riječi
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">requires</code>,
+          nakon koje zadamo probne vrijednosti tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code>,
+          provjerava je li izraz
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">a + b</code>
+          valjan.
+        </p>
+        <p class="leading-relaxed">Također, koncept možemo definirati pomoću drugih koncepata.</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+concept AddableNotBool = Addable&lt;T&gt; &amp;&amp; !std::same_as&lt;std::remove_cvref_t&lt;T&gt;, bool&gt;;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          U ovom slučaju koncept gleda je li tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code>
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Addable</code> i
+          zatim provjerava je li on različit od <em>boola</em> nakon micanja vršnih referenci i
+          <em>cv</em>-kvalifikatora. Ovaj kod nam odmah daje i primjer koncepata iz standardne
+          biblioteke, odnosno koncepta
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::same_as</code>
+          koji provjerava jesu li dva tipa jednaka. Neki drugi koncepti koji se nalaze u standardnoj
+          biblioteci su:
+        </p>
+
+        <ul class="list-disc space-y-1.5 pl-6 leading-relaxed">
+          <li>
+            <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::derived_from&lt;D, B&gt;</code>
+            — provjerava nasljeđuje li <code class="font-mono">D</code> javno i nedvosmisleno <code class="font-mono">B</code>,
+          </li>
+          <li>
+            <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::integral&lt;T&gt;</code>
+            — gleda je li <code class="font-mono">T</code> integralni tip,
+          </li>
+          <li>
+            <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::movable&lt;T&gt;</code>
+            — gleda može li se objekt premještati,
+          </li>
+          <li>
+            <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::equality_comparable&lt;T&gt;</code>
+            — daje nam informaciju podržava li tip <code class="font-mono">T</code> usporedbu <code class="font-mono">==</code> i <code class="font-mono">!=</code>,
+          </li>
+          <li>
+            <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::invocable&lt;F, Args...&gt;</code>
+            — provjerava može li se <code class="font-mono">F</code> pozvati s argumentima <code class="font-mono">Args...</code> i mnogi drugi.
+          </li>
+        </ul>
+
+        <p class="leading-relaxed">Ručno definirani koncepti mogu biti i složeniji:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+concept NothrowResettable = requires(T&amp; x){
+    { x.reset() } noexcept -&gt; std::same_as&lt;void&gt;;
+    typename T::is_reseted;
+    requires (sizeof(T) &gt; 4);
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Prvi zahtjev znači: može li se pozvati
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">noexcept</code>
+          metoda
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">reset()</code> na
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">x</code> koji je
+          tipa <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T&amp;</code>
+          i kojoj je povratni tip
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">void</code>. Izraz
+          ovdje ide unutar
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">{}</code>, a iza
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">-&gt;</code> mora
+          stajati drugi koncept ili uvjet. Drugi zahtjev govori da
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> mora
+          imati člansku varijablu
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">is_reseted</code>,
+          dok treći pita je li veličina tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> veća od 4.
+          Kada bismo napisali samo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(T) &gt; 4</code>
+          bez
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">requires</code>,
+          prevoditelj bi samo provjeravao može li se taj izraz napisati, a ne je li on istinit.
+        </p>
+        <p class="leading-relaxed">Vidjeli smo kako se koncepti definiraju, pa slijedi njihovo korištenje.</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;AddableNotBool T&gt;
+constexpr auto twice(T x){
+    return x + x;
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Ovo je jedan način korištenja: odmah umjesto
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">typename</code>
+          stavimo ime koncepta i automatski
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> mora
+          zadovoljavati njegove zahtjeve. Tako ga možemo koristiti za ograničavanje funkcija i
+          klasa. Imajmo na umu da je ovo zapravo skraćena sintaksa. Postoje još dva ekvivalentna
+          načina da napišemo ovu istu stvar:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;class T&gt;
+    requires IntegerNotBool&lt;T&gt;
+constexpr auto twice(T x) { return x + x; }
+
+template&lt;class T&gt;
+constexpr auto twice(T x) requires IntegerNotBool&lt;T&gt; {
+    return x + x;
+}
+
+
+constexpr auto twice(IntegerNotBool auto x) {
+    return x + x;
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Prvi način je osnovni, tj. da napišemo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">requires</code> i
+          koncept nakon predloška, drugi je da napišemo to isto nakon imena i argumenata funkcije,
+          a u zadnjem obliku prevoditelj sam napravi predložak za
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">auto</code>
+          parametar i ograniči ga zadanim konceptom.
+        </p>
+        <p class="leading-relaxed">
+          Koncepti također mogu ograničavati i više tipova, pa i varijadičke tipove te se mogu
+          koristiti kao uvjet u
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if constexpr</code>.
+        </p>
+        <p class="leading-relaxed">
+          C++20 nam omogućava da spojimo lambde, predloške i koncepte. Naime, sada možemo i lambda
+          funkcije eksplicitno parametrizirati i na te parametre primijeniti koncepte.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>auto add_same = []&lt;typename T&gt;(T a, T b)
+        requires requires(T x, T y) {x + y;}
+        { return a + b; };</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">add_same</code>
+          može primiti bilo koja dva argumenta istog tipa za koje je validan izraz
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">x + y;</code> i
+          funkcija će vratiti taj zbroj, dok će
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">auto</code>
+          odrediti kojeg je tipa.
+        </p>
+        <p class="leading-relaxed">
+          Nastavljamo s konceptima jer još treba pojasniti hijerarhiju između njih, odnosno
+          supsumciju ograničenja. To je mehanizam koji kaže: ako su dva preopterećenja funkcije
+          valjana, prevoditelj može prepoznati da je jedno od njih strože ograničeno i odabrati
+          njega.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;class T&gt;
+concept Arithmetic = std::is_arithmetic_v&lt;T&gt;;
+
+template&lt;class T&gt;
+concept IntegralArithmetic =
+    Arithmetic&lt;T&gt; &amp;&amp; std::is_integral_v&lt;T&gt;;
+
+template&lt;Arithmetic T&gt;
+constexpr int kind(T) { return 1; }
+
+template&lt;IntegralArithmetic T&gt;
+constexpr int kind(T) { return 2; }</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Sada ako pozovemo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">kind(3.5)</code>,
+          nema problema, jer samo prvi funkcijski predložak odgovara jer 3.5 nije integralni tip.
+          Ako pak pozovemo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">kind(3)</code>,
+          tada oba predloška odgovaraju. Prevoditelj zaključuje da je onaj s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">IntegralArithmetic</code>
+          stroži (tj. da on podrazumijeva
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Arithmetic</code>)
+          i odabere ga. Primijetimo da smo za to morali definirati
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">IntegralArithmetic</code>
+          pomoću
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Arithmetic</code>.
+          To je jedno važno svojstvo: prevoditelj ne dokazuje proizvoljne matematičke činjenice o
+          izrazima. Kada bismo samo napisali:
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;class T&gt;
+concept IntegralArithmetic = std::is_integral_v&lt;T&gt;;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          i onda pozvali
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">kind(3)</code>,
+          poziv bi bio dvosmislen. Iako mi znamo da je svaki integralni tip ujedno i aritmetički,
+          prevoditelj to ne vidi. Može se reći da su ograničenja zasebni izrazi, a za supsumciju
+          treba upotrijebiti definiciju prošlog koncepta da se između njih uspostavi hijerarhija
+          strogosti.
+        </p>
+        <p class="leading-relaxed">
+          U sekciji Tvrdnje i dokazi nalazi se preciznija formulacija tvrdnje i dokaza
+          protuprimjerom.
+        </p>
+        <p class="leading-relaxed">
+          Ovime završavamo C++20, pa ćemo kratko spomenuti <strong>C++23</strong> u kojem je jako
+          malo toga dodano što se tiče metaprogramiranja. Naravno, još su ublažena ograničenja na
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcije, dodan je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if consteval</code>
+          koji bira tu granu ako se ona može računati tijekom prevođenja i dodan je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::forward_like&lt;T&gt;(x)</code>
+          koji uzme izraz
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">x</code> i vrati
+          referencu i <em>lvalue</em>/<em>rvalue</em> kao
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> (kažemo
+          da je <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code>
+          uzor); drugim riječima,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::forward_like</code>
+          samo mijenja kategoriju izraza.
+        </p>
+      </div>
+
+      <%!-- 3.7 C++26 --%>
+      <div id="cpp26" class="scroll-mt-24 space-y-4">
+        <h3 class="text-xl font-semibold">3.7 C++26</h3>
+        <p class="leading-relaxed">
+          Kao najnoviji standard C++-a, za kraj ćemo pogledati C++26, koji je uveden početkom ove
+          godine.
+        </p>
+        <p class="leading-relaxed">
+          Najprije idemo na indeksiranje paketa, tj. dodana je mogućnost da u paketu pristupimo
+          nekom tipu na proizvoljnoj poziciji pomoću indeksa.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;std::size_t I, typename ...Ts&gt;
+using type_at26_t = Ts...[I];</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Gornju metafunkciju parametriziramo s integralnim tipom
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">I</code> i jednim
+          varijadičkim parametrom te jednostavno pristupimo nekom tipu. Na primjer, imali bismo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            type_at26_t&lt;0, bool, int, char, int&gt; = bool
+          </code>, a
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">
+            type_at26_t&lt;3, bool, int, char, int&gt; = int
+          </code>. Kada bismo stavili prvi parametar izvan dosega paketa, prevoditelj bi dao
+          grešku.
+        </p>
+        <p class="leading-relaxed">
+          Sljedeće je nadogradnja jedne mogućnosti koja postoji još od C++17. Zove se strukturirano
+          vezanje, pa da ga upoznamo.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>struct Point { int a1; double a2; bool b;};
+
+Point tocka{1, 2.22, false};
+
+auto [x, y, z] = tocka;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Prevoditelj deducira tipove i dodijeli im vrijednost:
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">x</code> bi bio
+          tipa <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">x = 1</code>, i
+          tako dalje. Ispred liste za vezivanje može se staviti
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">auto</code> ili
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">const auto&amp;</code>.
+          Prvi bi napravio kopiju od
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">tocka</code>-e,
+          dok bi drugi napravio referencu na originalni objekt. Razlika je u tome želimo li da se
+          naše varijable koje vežemo ažuriraju s originalom ili ne.
+        </p>
+        <p class="leading-relaxed">
+          U C++26 strukturirano vezanje može postati strukturirano vezanje paketa. Prije smo morali
+          znati točan broj članova klase, dok se sad može dati varijadički argument.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+constexpr auto sum_fields(const T&amp; object){
+    const auto&amp; [prvi, ...drugo] = object;
+    return (0 + ... + drugo);
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          U ovom slučaju prvi član se veže za
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">prvi</code>, a
+          ostali za
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">drugo...</code>
+          Funkcija vraća zbroj članova koji nisu prvi. Primjerice,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sum_fields(tocka)</code>
+          bi bilo jednako 2.22 (jer se
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">false</code>
+          pretvori u 0), dok bi se za klasu s jednim članom vratilo 0.
+        </p>
+        <p class="leading-relaxed">
+          Korisna stvar za kontroliranje toka računa pri prevođenju koju sada možemo koristiti su
+          iznimke. C++26 dopušta
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">try</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">throw</code> i
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">catch</code>
+          tijekom konstantnog računa ako se iznimka uhvati unutar istog računanja. Neuhvaćena
+          iznimka je i dalje nevaljan konstantni izraz. Ovo je, naravno, još jedno proširenje
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+          funkcija.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>constexpr int safe_divide(int a, int b){
+    try{
+        if(b == 0)
+            throw b;
+        return a / b;
+    }
+    catch (int){
+        return -1;
+    }
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Zadnje prelazimo na najvažniji dodatak u C++26, a jedan od najvećih dodataka za
+          metaprogramiranje u povijesti C++-a. To su statičke refleksije. Uvodi se operator
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">^^</code> koji
+          stvara refleksiju tipa ili deklaracije. Rezultat je vrijednost tipa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::info</code>,
+          koji sadrži informacije o objektu refleksije. Također, biblioteka
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;meta&gt;</code>
+          može ispisati tu vrijednost, a zapis
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">[: ... :]</code>
+          može reflektirani tip ili entitet vratiti u kod. Idemo proučiti osnovnu sintaksu i
+          mogućnosti ovog oruđa.
+        </p>
+        <p class="leading-relaxed">Definiramo klasu na kojoj ćemo pokazivati primjere:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>struct Knjiga {
+    int broj_stranica;
+    double cijena;
+    bool dostupna;
+};</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Zatim, možemo koristiti
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::identifier_of()</code>
+          da pročitamo ime iz zadane refleksije.
+        </p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>std::meta::identifier_of(^^Knjiga) == "Knjiga";
+std::meta::identifier_of(^^Knjiga::broj_stranica) == "broj_stranica";</code></pre>
+        </div>
+
+        <p class="leading-relaxed">Možemo i pristupiti članu preko refleksije pomoću</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>constexpr std::meta::info polje_stranica = ^^Knjiga::broj_stranica;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">i tako saznati njegov tip:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>constexpr std::meta::info tip_stranica = ^^int;</code></pre>
+        </div>
+
+        <p class="leading-relaxed">Taj tip možemo vratiti u kod ovako:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>[:tip_stranica:] a; // ovdje bi a bio int</code></pre>
+        </div>
+
+        <p class="leading-relaxed">Pokažimo to i na malo kompliciranijoj funkciji:</p>
+
+        <div class="overflow-hidden rounded-box border border-base-300">
+          <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+          <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+int zbroji_cjelobrojna_polja(const T&amp; objekt) {
+    int zbroj = 0;
+
+    template for (constexpr auto clan : std::define_static_array(
+        std::meta::nonstatic_data_members_of(
+            ^^T, std::meta::access_context::current()))) {
+
+        if constexpr (std::meta::is_integral_type(
+                          std::meta::type_of(clan))) {
+            zbroj += objekt.[:clan:];
+        }
+    }
+
+    return zbroj;
+}</code></pre>
+        </div>
+
+        <p class="leading-relaxed">
+          Prvo naglasimo da se ovdje koristi još jedna značajka koja je dodana u C++26, a nije
+          nužno vezana uz refleksije. To je
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">template for</code>
+          koji iterira, pri prevođenju, poznati broj ponavljanja. Tijelo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">template for</code>-a
+          se raspiše tijekom prevođenja, a sama funkcija se može izvršiti i za vrijeme izvršavanja.
+          Vratimo se na refleksije: pomoću
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">template for</code>
+          iteriramo kroz polje koje smo dobili sa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::nonstatic_data_members_of</code>.
+          Ta funkcija nam vraća vektor refleksija članova klase
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> u
+          trenutnom kontekstu. Onda sa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::is_integral_type</code>
+          provjeravamo
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::type_of(clan)</code>
+          za svaki taj član. Ako je član integralnog tipa, onda ga moramo vratiti u kod s
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">objekt.[:clan:]</code>,
+          jer
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::info</code>
+          ne čuva vrijednosti.
+        </p>
+        <p class="leading-relaxed">
+          Zaglavlje
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;meta&gt;</code>
+          nudi nam još mnoge opcije pri dohvaćanju članova. Osim nestatičkih članova, možemo
+          dohvatiti i sve članove sa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::members_of</code>,
+          statička polja sa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::static_data_members_of</code>,
+          bazne klase sa
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::bases_of</code>.
+          Naravno, postoje i mnoge druge opcije. Također, možemo zadati i drugi kontekst osim onog
+          trenutnog iz mjesta s kojeg je funkcija pozvana. Argument
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::access_context::unprivileged()</code>
+          nam daje pristup globalnom prostoru,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::meta::access_context::unchecked()</code>
+          i privatnim članovima, a
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">neki_kontekst.via(^^NekaKlasa)</code>
+          nam daje pristup kad se član imenuje kroz
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">NekaKlasa</code>-u.
+        </p>
+        <p class="leading-relaxed">
+          Ovim malim predstavljanjem zaglavlja
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;meta&gt;</code>
+          završavamo i priču o refleksijama. Napomenimo da o refleksijama već postoji puno više
+          toga, a bit će i više nakon što se nove tehnike razviju. Tako završavamo i s C++26.
+        </p>
+      </div>
     </section>
 
     <p class="pb-8 text-center">
