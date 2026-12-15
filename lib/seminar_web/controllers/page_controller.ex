@@ -13,6 +13,10 @@ defmodule SeminarWeb.PageController do
     render(conn, :kod)
   end
 
+  def dokazi(conn, _params) do
+    render(conn, :dokazi)
+  end
+
   def kviz(conn, _params) do
     render(conn, :kviz)
   end

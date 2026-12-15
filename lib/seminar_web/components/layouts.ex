@@ -50,6 +50,7 @@ defmodule SeminarWeb.Layouts do
         <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <li><.link navigate={~p"/seminar"} class="link link-hover">Seminar</.link></li>
           <li><.link navigate={~p"/kod"} class="link link-hover">Kod</.link></li>
+          <li><.link navigate={~p"/dokazi"} class="link link-hover">Tvrdnje i dokazi</.link></li>
           <%!-- Odkomentiraj kad dodas rutu za kviz:
           <li><.link navigate={~p"/kviz"} class="link link-hover">Kviz</.link></li>
           --%>

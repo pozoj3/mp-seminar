@@ -1,0 +1,246 @@
+<Layouts.app flash={@flash}>
+  <article phx-no-curly-interpolation class="mx-auto max-w-3xl space-y-12">
+    <%!-- Naslov --%>
+    <header class="space-y-2 border-b border-base-300 pb-6">
+      <h1 class="text-3xl font-bold sm:text-4xl">Tvrdnje i dokazi</h1>
+      <p class="leading-relaxed text-base-content/70">
+        Formalnije tvrdnje, skice dokaza i protuprimjeri vezani uz metaprogramiranje u C++-u.
+      </p>
+    </header>
+
+    <%!-- Sadržaj --%>
+    <nav aria-label="Sadržaj" class="rounded-box bg-base-200 p-6">
+      <h2 class="mb-3 text-lg font-semibold">Sadržaj</h2>
+      <ol class="list-decimal space-y-1.5 pl-5">
+        <li>
+          <a href="#turing-potpunost" class="link link-hover">
+            Programiranje s klasnim predlošcima u C++-u je Turing-potpuno
+          </a>
+        </li>
+        <li>
+          <a href="#implikacije-koncepata" class="link link-hover">
+            Prevoditelj ne može odrediti sve logičke implikacije između dva koncepta
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <%!-- 1. Turing-potpunost --%>
+    <section id="turing-potpunost" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        1. Programiranje s klasnim predlošcima u C++-u je Turing-potpuno
+      </h2>
+
+      <div class="rounded-box border-l-4 border-primary bg-base-200 p-5 space-y-2">
+        <p class="font-semibold">Tvrdnja</p>
+        <p class="leading-relaxed">
+          Ako zanemarimo ograničenje broja i dubine instancijacija predložaka, C++ predlošci su
+          Turing-potpuni. Za svaki Turingov stroj i njegov početni sadržaj trake možemo sastaviti
+          C++ program čije instanciranje predložaka simulira korake tog stroja.
+        </p>
+      </div>
+
+      <h3 class="text-lg font-semibold pt-2">Skica dokaza</h3>
+      <p class="leading-relaxed">
+        Dokaz je konstruktivan, tj. pokazuje kako dijelove proizvoljnog Turingovog stroja prikazati
+        C++ tipovima i predlošcima.
+      </p>
+      <p class="leading-relaxed">
+        Prvo svakom stanju stroja i svakom znaku trake pridružimo zaseban tip u C++-u. Sadržaj
+        trake prikažemo kao listu tipova: predložak
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Pair&lt;Head, Tail&gt;</code>
+        predstavlja prvi znak i ostatak liste, a
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Nil</code> praznu
+        listu. Položaj glave prikazujemo tako da traku razdvojimo na lijevi dio, znak koji je
+        trenutačno pod glavom i desni dio. Lijevi dio držimo obrnutim redoslijedom.
+      </p>
+      <p class="leading-relaxed">
+        Pravila prijelaza stroja čine konačnu tablicu. Za svaki par „trenutačno stanje, pročitani
+        znak” napišemo odgovarajuću specijalizaciju predloška
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">TransitionFunction</code>.
+        Ona daje novo stanje i radnju: zapisati znak, pomaknuti se lijevo ili pomaknuti se desno.
+        Drugi predložak,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Configuration</code>,
+        predstavlja cijelu trenutačnu konfiguraciju stroja. Instanciranjem dohvati odgovarajuće
+        pravilo, primijeni radnju na prikaz trake i zatraži instanciranje
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Configuration</code>
+        za novu konfiguraciju.
+      </p>
+
+      <div class="rounded-box border border-base-300 bg-base-200/60 p-5 space-y-2">
+        <p class="font-semibold">Lema</p>
+        <p class="leading-relaxed">
+          Ako je stroj nakon <em>n</em> koraka u konfiguraciji <em>c</em><sub><em>n</em></sub>,
+          tada nakon odgovarajućih <em>n</em> prijelaza u instanciranju predložaka nastaje C++ tip
+          koji predstavlja upravo <em>c</em><sub><em>n</em></sub>.
+        </p>
+        <p class="leading-relaxed pt-1">
+          <strong>Dokaz leme:</strong> Indukcija po <em>n</em>. Za <em>n</em> = 0, to je početni
+          tip koji smo zadali. Pretpostavimo da tvrdnja vrijedi za <em>n</em>. Specijalizacija
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">TransitionFunction</code>
+          odabire točno pravilo stroja za stanje i znak u <em>c</em><sub><em>n</em></sub>, a
+          predložak koji primjenjuje radnju ispravno mijenja traku i položaj glave. Zato sljedeći
+          instancirani tip predstavlja <em>c</em><sub><em>n</em>+1</sub>.
+        </p>
+      </div>
+
+      <p class="leading-relaxed">
+        Kad stroj dođe u završno stanje, simulacija dolazi do završnog slučaja. Prikaže se poruka o
+        grešci prevoditelja iz koje se može pročitati završna konfiguracija. Ako stroj nastavlja
+        raditi, nastavlja se i lanac instancijacija.
+      </p>
+      <p class="leading-relaxed">
+        Za svaki stroj možemo napisati njegovu konačnu tablicu prijelaza kao specijalizacije, pa po
+        lemi instanciranje zatim simulira njegove korake. Time je skica završena.
+      </p>
+      <p class="text-sm text-base-content/70">
+        <a href="/seminar#slucajno-metaprogramiranje" class="link link-hover">
+          ← Natrag na poglavlje Slučajno metaprogramiranje
+        </a>
+      </p>
+    </section>
+
+    <%!-- 2. Implikacije između koncepata --%>
+    <section id="implikacije-koncepata" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        2. Prevoditelj ne može odrediti sve logičke implikacije između dva koncepta
+      </h2>
+
+      <div class="rounded-box border-l-4 border-primary bg-base-200 p-5 space-y-2">
+        <p class="font-semibold">Tvrdnja</p>
+        <p class="leading-relaxed">
+          Postoje dva koncepta
+          <code class="rounded bg-base-300 px-1.5 py-0.5 font-mono text-[0.9em]">P</code> i
+          <code class="rounded bg-base-300 px-1.5 py-0.5 font-mono text-[0.9em]">Q</code> koja su
+          semantički ekvivalentna, ali se njihova ograničenja međusobno ne obuhvaćaju.
+        </p>
+      </div>
+
+      <p class="leading-relaxed">Preciznije, definiramo koncepte:</p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+concept P = sizeof(T) &gt; 0;
+
+template &lt;typename T&gt;
+concept Q = sizeof(T) &gt;= 1;</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Vrijedi: za svaki tip
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code>, koncept
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">P&lt;T&gt;</code>
+        vrijedi ako i samo ako vrijedi koncept
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Q&lt;T&gt;</code>,
+        ali ograničenje
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">P&lt;U&gt;</code> ne
+        obuhvaća ograničenje
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Q&lt;U&gt;</code>,
+        niti
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Q&lt;U&gt;</code>
+        obuhvaća
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">P&lt;U&gt;</code>.
+        <em>Obuhvaćati</em> znači biti barem jednako strog kao.
+      </p>
+
+      <h3 class="text-lg font-semibold pt-2">Dokaz</h3>
+      <p class="leading-relaxed">
+        Neka je <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code>
+        proizvoljan tip. Ako
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(T)</code> nije
+        valjan izraz, zamjena parametra u oba atomska ograničenja nije valjana, pa nijedno
+        ograničenje nije zadovoljeno. Ako je
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(T)</code>
+        valjan, njegov rezultat je pozitivan cijeli broj. Zato su tada istinite i tvrdnja
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(T) &gt; 0</code>
+        i tvrdnja
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(T) &gt;= 1</code>.
+        U oba slučaja
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">P&lt;T&gt;</code> i
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Q&lt;T&gt;</code>
+        imaju istu istinitosnu vrijednost. Time je dokazana semantička ekvivalentnost.
+      </p>
+      <p class="leading-relaxed">
+        Normalizacijom se
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">P&lt;U&gt;</code>
+        svodi na jedno atomsko ograničenje nastalo iz izraza
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(T) &gt; 0</code>,
+        a
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Q&lt;U&gt;</code>
+        na jedno nastalo iz izraza
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof(T) &gt;= 1</code>.
+        U oba slučaja parametar
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">T</code> preslikava
+        se na <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">U</code>.
+      </p>
+      <p class="leading-relaxed">
+        Prema standardu, dva atomska ograničenja identična su samo ako, uz odgovarajuće
+        preslikavanje parametara, potječu iz istog pojavljivanja istog izraza. Navedena ograničenja
+        potječu iz različitih izraza u različitim definicijama, pa nisu identična.
+      </p>
+      <p class="leading-relaxed">
+        Oba naša normalizirana ograničenja sastoje se od samo jednog atoma. Za takva ograničenja
+        pravilo obuhvaćanja svodi se na pravilo da jedan atom obuhvaća drugi ako i samo ako su
+        identični. Budući da atomi nisu identični, obuhvaćanje ne vrijedi ni u jednom smjeru. Time
+        je tvrdnja dokazana.
+      </p>
+
+      <h3 class="text-lg font-semibold pt-2">Posljedica</h3>
+      <p class="leading-relaxed">Za koncepte iz teorema to bi značilo da je za:</p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;P T&gt; int f(T);
+template &lt;Q T&gt; long f(T);</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        poziv <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">f(4)</code>
+        dvosmislen. Nadalje, ako stavimo isti tekst uvjeta na dva različita mjesta, to isto može
+        dati dva različita atomska ograničenja:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template&lt;typename T&gt;
+concept A = sizeof(T) &gt; 0;
+
+template&lt;typename T&gt;
+concept B = sizeof(T) &gt; 0; // doslovno isti uvjet
+
+template&lt;A T&gt; int g(T);
+template&lt;B T&gt; long g(T);</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        I ovdje je poziv
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">g(-3)</code>
+        dvosmislen. Morali bismo napisati:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+concept B = A&lt;T&gt; &amp;&amp; true;</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Tada bi <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">B</code>
+        sadržavao atom koji potječe iz definicije od
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">A</code>, pa bi
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">B</code> obuhvaćalo
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">A</code> i
+        prevoditelj bi mogao odabrati predložak ograničen s
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">B</code>.
+      </p>
+      <p class="text-sm text-base-content/70">
+        <a href="/seminar#cpp20" class="link link-hover">← Natrag na poglavlje C++20</a>
+      </p>
+    </section>
+
+    <p class="pb-8 text-center">
+      <a href="#" class="link link-hover text-sm">Natrag na vrh</a>
+    </p>
+  </article>
+</Layouts.app>

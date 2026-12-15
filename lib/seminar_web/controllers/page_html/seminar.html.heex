@@ -2,9 +2,8 @@
   <article phx-no-curly-interpolation class="mx-auto max-w-3xl space-y-12">
     <%!-- Naslov --%>
     <header class="space-y-2 border-b border-base-300 pb-6">
-      <p class="text-sm uppercase tracking-wide text-base-content/60">Seminar · Ime kolegija</p>
-      <h1 class="text-3xl font-bold sm:text-4xl">Metaprogramiranje</h1>
-      <p class="text-base-content/70">Petar Grubić · studeni 2026.</p>
+      <h1 class="text-3xl font-bold sm:text-4xl">Metaprogramiranje u C++-u i drugdje</h1>
+      <p class="text-base-content/70">Petar Grubić · prosinac 2026.</p>
     </header>
 
     <%!-- Sadržaj --%>
@@ -35,7 +34,7 @@
             <li><a href="#cpp11" class="link link-hover">C++11</a></li>
             <li><a href="#cpp14" class="link link-hover">C++14</a></li>
             <li><a href="#cpp17" class="link link-hover">C++17</a></li>
-            <li><a href="#cpp20" class="link link-hover">C++20 i C++23</a></li>
+            <li><a href="#cpp20" class="link link-hover">C++20</a></li>
             <li><a href="#cpp26" class="link link-hover">C++26</a></li>
           </ol>
         </li>
@@ -891,7 +890,8 @@ struct is_same&lt;T, T&gt; : true_type {};</code></pre>
           Ispostavlja se da je ovakvo programiranje s klasnim predlošcima zapravo pravo
           metaprogramiranje. Kao što je pokazao ???, ako stavimo da je rekurzija petlja, a ternarni
           operator <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">?</code>
-          da je grananje, dobivamo Turing-potpun jezik.
+          da je grananje, dobivamo Turing-potpun jezik
+          (<a href="/dokazi#turing-potpunost" class="link link-primary">vidi skicu dokaza</a>).
         </p>
         <p class="leading-relaxed">
           Ta činjenica nije bila planirana dok se stvarao C++, nego je ona slučajan rezultat
@@ -1889,9 +1889,9 @@ Box(U&amp;&amp;) -&gt; Box&lt;std::decay_t&lt;U&gt;&gt;;</code></pre>
         </p>
       </div>
 
-      <%!-- 3.6 C++20 i C++23 --%>
+      <%!-- 3.6 C++20 --%>
       <div id="cpp20" class="scroll-mt-24 space-y-4">
-        <h3 class="text-xl font-semibold">3.6 C++20 i C++23</h3>
+        <h3 class="text-xl font-semibold">3.6 C++20</h3>
         <p class="leading-relaxed">
           C++20 je dodao vrlo značajne stvari za metaprogramiranje, od kojih su najvažniji
           koncepti. Njih ostavljamo za kraj poglavlja i krećemo s drugim stvarima, od kojih je prva
@@ -2225,8 +2225,9 @@ concept IntegralArithmetic = std::is_integral_v&lt;T&gt;;</code></pre>
           strogosti.
         </p>
         <p class="leading-relaxed">
-          U sekciji Tvrdnje i dokazi nalazi se preciznija formulacija tvrdnje i dokaza
-          protuprimjerom.
+          U sekciji
+          <a href="/dokazi#implikacije-koncepata" class="link link-primary">Tvrdnje i dokazi</a>
+          nalazi se preciznija formulacija tvrdnje i dokaza protuprimjerom.
         </p>
         <p class="leading-relaxed">
           Ovime završavamo C++20, pa ćemo kratko spomenuti <strong>C++23</strong> u kojem je jako
