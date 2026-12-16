@@ -93,6 +93,16 @@ defmodule SeminarWeb.Layouts do
           </li>
           <li>
             <a
+              href="/prezentacija.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg px-3 py-1.5 text-base-content/80 transition hover:bg-base-200 hover:text-base-content"
+            >
+              Prezentacija
+            </a>
+          </li>
+          <li>
+            <a
               href="https://github.com/pozoj3/mp-cpp-seminar"
               target="_blank"
               rel="noopener noreferrer"
