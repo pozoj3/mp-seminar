@@ -41,32 +41,58 @@ defmodule SeminarWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <header class="sticky top-0 z-10 border-b border-base-300 bg-base-100/90 backdrop-blur">
-      <nav class="mx-auto flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <.link navigate={~p"/"} class="mr-auto text-lg font-bold">
+    <header class="sticky top-0 z-10 border-b border-base-300/80 bg-base-100/80 backdrop-blur-md">
+      <nav class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3.5 sm:px-6 lg:px-8">
+        <.link
+          navigate={~p"/"}
+          class="mr-auto text-base font-bold tracking-tight text-base-content transition hover:text-primary sm:text-lg"
+        >
           Metaprogramiranje u C++-u i drugdje
         </.link>
 
-        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <li><.link navigate={~p"/seminar"} class="link link-hover">Seminar</.link></li>
-          <li><.link navigate={~p"/kod"} class="link link-hover">Kod</.link></li>
-          <li><.link navigate={~p"/dokazi"} class="link link-hover">Tvrdnje i dokazi</.link></li>
+        <ul class="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm font-medium">
+          <li>
+            <.link
+              navigate={~p"/seminar"}
+              class="rounded-lg px-3 py-1.5 text-base-content/80 transition hover:bg-base-200 hover:text-base-content"
+            >
+              Seminar
+            </.link>
+          </li>
+          <li>
+            <.link
+              navigate={~p"/kod"}
+              class="rounded-lg px-3 py-1.5 text-base-content/80 transition hover:bg-base-200 hover:text-base-content"
+            >
+              Kod
+            </.link>
+          </li>
+          <li>
+            <.link
+              navigate={~p"/dokazi"}
+              class="rounded-lg px-3 py-1.5 text-base-content/80 transition hover:bg-base-200 hover:text-base-content"
+            >
+              Tvrdnje i dokazi
+            </.link>
+          </li>
           <%!-- Odkomentiraj kad dodas rutu za kviz:
           <li><.link navigate={~p"/kviz"} class="link link-hover">Kviz</.link></li>
           --%>
-          <li><.theme_toggle /></li>
+          <li class="ml-2"><.theme_toggle /></li>
         </ul>
       </nav>
     </header>
 
-    <main class="px-4 py-10 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-3xl">
+    <main class="px-4 py-12 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-5xl">
         {render_slot(@inner_block)}
       </div>
     </main>
 
-    <footer class="border-t border-base-300 px-4 py-6 text-center text-sm text-base-content/60">
-      Petar Grubić · Metaprogramiranje u C++-u i drugdje · 2026.
+    <footer class="mt-8 border-t border-base-300/80 bg-base-200/40 px-4 py-8 text-center text-sm text-base-content/60">
+      <div class="mx-auto max-w-5xl">
+        Petar Grubić · Metaprogramiranje u C++-u i drugdje · 2026.
+      </div>
     </footer>
 
     <.flash_group flash={@flash} />
