@@ -1,18 +1,19 @@
 <Layouts.app flash={@flash}>
-  <article class="mx-auto max-w-3xl space-y-12">
+  <article phx-no-curly-interpolation class="mx-auto max-w-3xl space-y-12">
     <%!-- Naslov --%>
     <header class="space-y-3 border-b border-base-300 pb-6">
       <h1 class="text-3xl font-bold sm:text-4xl">Kod</h1>
       <p class="leading-relaxed text-base-content/70">
-        Ovdje su najvažniji dijelovi koda iz seminara, s kratkim objašnjenjem.
-        Cijeli kod je u repozitoriju.
+        Ovdje su izdvojeni neki od najzanimljivijih i najbitnijih primjera metaprogramiranja u
+        C++-u kroz standarde (od C++98 do C++26), uz kratka objašnjenja. Svi primjeri i testovi
+        nalaze se u repozitoriju na GitHubu.
       </p>
       <div class="flex flex-wrap gap-3">
-        <a href="https://github.com/pozoj3/seminar" class="btn btn-primary">
+        <a href="https://github.com/pozoj3/mp-cpp-seminar" class="btn btn-primary">
           Repozitorij na GitHubu
         </a>
         <a
-          href="https://github.com/pozoj3/seminar/archive/refs/heads/main.zip"
+          href="https://github.com/pozoj3/mp-cpp-seminar/archive/refs/heads/master.zip"
           class="btn btn-outline"
         >
           Preuzmi kod (ZIP)
@@ -20,63 +21,458 @@
       </div>
     </header>
 
-    <%!-- Isječak 1 --%>
-    <section class="space-y-4">
-      <h2 class="text-2xl font-semibold">1. Glavna funkcija</h2>
-      <p class="leading-relaxed">
-        Privremeni opis: što ova funkcija radi i zašto je bitna za temu seminara.
-      </p>
-      <div class="overflow-hidden rounded-box border border-base-300">
-        <div class="bg-base-200 px-4 py-2 font-mono text-xs text-base-content/70">
-          kod/glavno.ex
-        </div>
-        <pre class="overflow-x-auto bg-base-300 p-4 text-sm"><code>def zbroji(a, b) do
-  a + b
-end
-
-def zbroji_listu(lista) do
-  Enum.reduce(lista, 0, &amp;zbroji/2)
-end</code></pre>
-      </div>
-      <p class="leading-relaxed">
-        Privremeno objašnjenje koda ispod isječka, red po red ili samo najvažniji dio.
-      </p>
-    </section>
-
-    <%!-- Isječak 2: kod s vitičastim zagradama --%>
-    <section class="space-y-4">
-      <h2 class="text-2xl font-semibold">2. Pomoćna funkcija</h2>
-      <p class="leading-relaxed">
-        Privremeni opis drugog isječka. Ovaj kod sadrži vitičaste zagrade, pa
-        <code class="font-mono">pre</code>
-        ima atribut <code class="font-mono">phx-no-curly-interpolation</code>,
-        da ih HEEx ne tumači kao Elixir.
-      </p>
-      <div class="overflow-hidden rounded-box border border-base-300">
-        <div class="bg-base-200 px-4 py-2 font-mono text-xs text-base-content/70">
-          kod/pomocno.ex
-        </div>
-        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 text-sm"><code>def novi_igrac(ime) do
-  %{ime: ime, bodovi: 0}
-end
-
-def dodaj_bodove(igrac, n) do
-  {:ok, %{igrac | bodovi: igrac.bodovi + n}}
-end</code></pre>
-      </div>
-    </section>
-
-    <%!-- Pokretanje --%>
-    <section class="space-y-4">
-      <h2 class="text-2xl font-semibold">3. Kako pokrenuti</h2>
-      <ol class="list-decimal space-y-2 pl-6">
-        <li>Preuzmi ili kloniraj repozitorij.</li>
-        <li>Uđi u folder <code class="font-mono">kod</code>.</li>
-        <li>Pokreni naredbu ispod.</li>
+    <%!-- Sadržaj --%>
+    <nav aria-label="Sadržaj" class="rounded-box bg-base-200 p-6">
+      <h2 class="mb-3 text-lg font-semibold">Sadržaj</h2>
+      <ol class="list-decimal space-y-1.5 pl-5">
+        <li>
+          <a href="#typelist" class="link link-hover">
+            Evolucija liste tipova (<code>typelist</code>) i <code>type_at</code>: C++98 → C++11 → C++26
+          </a>
+        </li>
+        <li>
+          <a href="#binary" class="link link-hover">
+            Pretvaranje binarnog zapisa u broj pri prevođenju: C++11 vs C++14
+          </a>
+        </li>
+        <li>
+          <a href="#reserve-hassize" class="link link-hover">
+            Uvjetni poziv metode <code>reserve</code> i koncept <code>HasSize</code>: C++17 vs C++20
+          </a>
+        </li>
+        <li>
+          <a href="#constexpr-vector" class="link link-hover">
+            <code>constexpr std::vector</code> u C++20
+          </a>
+        </li>
+        <li>
+          <a href="#cpp26-primjeri" class="link link-hover">
+            C++26: srednji <em>structured binding pack</em> i refleksije
+          </a>
+        </li>
+        <li>
+          <a href="#pokretanje" class="link link-hover">Kako kompilirati i pokrenuti</a>
+        </li>
       </ol>
-      <pre class="overflow-x-auto rounded-box bg-base-300 p-4 text-sm"><code>git clone https://github.com/pozoj3/seminar.git
-cd seminar/kod
-elixir glavno.exs</code></pre>
+    </nav>
+
+    <%!-- 1. Evolucija liste tipova --%>
+    <section id="typelist" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        1. Evolucija liste tipova (<code class="font-mono">typelist</code>) i <code class="font-mono">type_at</code>
+      </h2>
+      <p class="leading-relaxed">
+        Jedan od najboljih načina da vidimo koliko je metaprogramiranje u C++-u napredovalo kroz
+        standarde jest pogledati isti zadatak: spremanje niza tipova i dohvat tipa na nekom
+        indeksu <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">I</code>.
+      </p>
+      <p class="leading-relaxed">
+        U <strong>C++98</strong> nisu postojali varijadički predlošci, pa se lista tipova morala
+        graditi ručno kao povezana lista glave i repa (slično kao u Lispu), uz pomoć makroa za
+        kraći zapis. Za duljinu i za
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">type_at</code>
+        morali smo pisati rekurzivne specijalizacije:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp98/c98_5.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>struct null_type {};
+
+template&lt;typename Head, typename Tail&gt;
+struct typelist {
+    typedef Head head;
+    typedef Tail tail;
+};
+
+#define TYPELIST_1(T1)                      typelist&lt;T1, null_type&gt;
+#define TYPELIST_2(T1, T2)                  typelist&lt;T1, TYPELIST_1(T2) &gt;
+#define TYPELIST_3(T1, T2, T3)              typelist&lt;T1, TYPELIST_2(T2, T3) &gt;
+#define TYPELIST_4(T1, T2, T3, T4)          typelist&lt;T1, TYPELIST_3(T2, T3, T4) &gt;
+
+typedef TYPELIST_4(char, short, int, double) tl;
+
+template &lt;typename TL&gt;
+struct length : integral_constant&lt;std::size_t, 1 + length&lt;typename TL::tail&gt;::value&gt;{};
+
+template &lt;&gt;
+struct length&lt;null_type&gt; : integral_constant&lt;std::size_t, 0&gt;{};
+
+template &lt;typename TL, std::size_t I, bool Valid = (I &gt;= 0 &amp;&amp; I &lt; length&lt;TL&gt;::value)&gt;
+struct type_at : type_at&lt;typename TL::tail, I - 1&gt; {};
+
+template &lt;typename TL&gt;
+struct type_at&lt;TL, 0, true&gt; : identity&lt;typename TL::head&gt;{};
+
+template &lt;typename TL, std::size_t I&gt;
+struct type_at&lt;TL, I, false&gt;;</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        U <strong>C++11</strong> varijadički predlošci rješavaju potrebu za makroima i
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">null_type</code>-om.
+        Lista je sada samo prazna struktura
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">typelist&lt;Ts...&gt;</code>,
+        a duljinu dobivamo odmah bez rekurzije preko
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sizeof...(Ts)</code>.
+        Za <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">type_at</code>
+        i dalje koristimo rekurziju kroz paket tipova:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp11/c11_6.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename ... Ts&gt;
+struct typelist{};
+
+template &lt;typename TL&gt;
+struct length;
+
+template &lt;typename ... Ts&gt;
+struct length&lt;typelist&lt;Ts...&gt;&gt; : std::integral_constant&lt;std::size_t, sizeof...(Ts)&gt;{};
+
+template&lt;typename TL, std::size_t I&gt;
+struct type_at{};
+
+template&lt;typename T, typename ... Ts&gt;
+struct type_at&lt;typelist&lt;T, Ts...&gt;, 0&gt;{
+    typedef T type;
+};
+
+template&lt;typename T, std::size_t I, typename ... Ts&gt;
+struct type_at&lt;typelist&lt;T, Ts...&gt;, I&gt;{
+    typedef typename type_at&lt;typelist&lt;Ts...&gt;, I - 1&gt;::type type;
+};</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Konačno, u <strong>C++26</strong> dobivamo indeksiranje paketa
+        (<em>pack indexing</em>), pa cijeli
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">type_at</code>
+        postaje jedna jedina linija bez ikakve rekurzije. Isti mehanizam radi i nad vrijednostima
+        argumenata funkcije, uz savršeno prosljeđivanje:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp26/c26_1.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;auto I, typename ...Ts&gt;
+using type_at26_t = Ts...[I];
+
+static_assert(std::same_as&lt;type_at26_t&lt;0, char, int, double&gt;, char&gt;);
+static_assert(std::same_as&lt;type_at26_t&lt;2, char, int, double&gt;, double&gt;);
+
+template &lt;std::size_t I, typename ...Args&gt;
+decltype(auto) nth_arg(Args&amp;&amp; ...args){
+    return std::forward&lt;Args...[I]&gt;(args...[I]);
+}</code></pre>
+      </div>
     </section>
+
+    <%!-- 2. Binarni zapis u broj --%>
+    <section id="binary" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        2. Pretvaranje binarnog zapisa u broj pri prevođenju: C++11 vs C++14
+      </h2>
+      <p class="leading-relaxed">
+        Ovaj primjer lijepo pokazuje koliko su ograničenja
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+        funkcija u C++11 utjecala na način pisanja koda. Želimo napisati funkciju koja binarni
+        tekst (npr.
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">"1011"</code>)
+        pretvara u cijeli broj za vrijeme prevođenja.
+      </p>
+      <p class="leading-relaxed">
+        U <strong>C++11</strong> nismo smjeli imati lokalne varijable ni petlje, nego samo jedan
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">return</code>, pa
+        smo akumulator morali prenositi rekurzivno kroz parametar funkcije:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp11/c11_3.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>constexpr long long binaryH(const char* br, long long acc = 0){
+    return *br == '\0' ? acc : binaryH(br + 1, 2 * acc + (*br - '0'));
+}
+
+static_assert(binaryH("0101") == 5, "");</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Već u <strong>C++14</strong> ograničenja su opuštena, pa istu stvar pišemo kao običnu
+        imperativnu funkciju s lokalnim akumulatorom i
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">for</code> petljom,
+        koja se i dalje u potpunosti računa pri prevođenju:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp14/c14_1.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>constexpr unsigned long long binary(const char* bits){
+    if(*bits == '\0') return 0;
+    unsigned long long acc = 0;
+    for(std::size_t i = 0; bits[i] != '\0'; ++i){
+        acc = 2 * acc + (bits[i] - '0');
+    }
+    return acc;
+}
+
+static_assert(binary("000101") == 5, "vodece nule");
+static_assert(binary("101010") == 42, "vise bitova");</code></pre>
+      </div>
+    </section>
+
+    <%!-- 3. Uvjetni poziv reserve i HasSize --%>
+    <section id="reserve-hassize" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        3. Uvjetni poziv metode <code class="font-mono">reserve</code> i koncept <code class="font-mono">HasSize</code>
+      </h2>
+      <p class="leading-relaxed">
+        Čest praktičan zadatak u generičkom kodu je pozvati neku metodu samo ako ju zadani tip
+        podržava — primjerice, pozvati
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">reserve(n)</code> na
+        spremniku poput
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::vector</code>
+        ili
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::string</code>,
+        a ne raditi ništa ako tip nema tu metodu.
+      </p>
+      <p class="leading-relaxed">
+        U <strong>C++17</strong> to rješavamo kombinacijom
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::void_t</code>
+        (koji smo upoznali u seminaru) i
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if constexpr</code>-a,
+        koji odbacuje granu s pozivom
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">container.reserve(n)</code>
+        kad uvjet nije zadovoljen:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp17/c17_4.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T, typename = void&gt;
+struct has_reserve : std::false_type{};
+
+template &lt;typename T&gt;
+struct has_reserve&lt;T, std::void_t&lt;
+    decltype(std::declval&lt;T&amp;&gt;().reserve(std::declval&lt;std::size_t&gt;()))&gt;&gt;
+    : std::true_type{};
+
+template &lt;typename T&gt;
+constexpr bool has_reserve_v = has_reserve&lt;T&gt;::value;
+
+template &lt;typename T&gt;
+constexpr void reserve_if_supported(T&amp; container, std::size_t n){
+    if constexpr (has_reserve_v&lt;T&gt;)
+        container.reserve(n);
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        U <strong>C++20</strong> za istu stvar više ne trebamo pomoćne strukture ni
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::declval</code>:
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">requires</code>-izraz
+        možemo napisati izravno unutar
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">if constexpr</code>-a.
+        Slično možemo definirati i čitljiv koncept
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">HasSize</code> koji
+        provjerava može li se na konstantnom objektu pozvati
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">size()</code> i je
+        li povratna vrijednost pretvoriva u
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::size_t</code>:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp20/c20_2.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+concept HasSize = requires(const std::remove_cvref_t&lt;T&gt;&amp; x) {
+    { x.size() } -&gt; std::convertible_to&lt;std::size_t&gt;;
+};
+
+template &lt;typename T&gt;
+constexpr void reserve_if_supported(T&amp; container, std::size_t n){
+    if constexpr (requires(T&amp; x, std::size_t br){
+        x.reserve(br);
+    })
+        container.reserve(n);
+}</code></pre>
+      </div>
+    </section>
+
+    <%!-- 4. constexpr std::vector --%>
+    <section id="constexpr-vector" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        4. <code class="font-mono">constexpr std::vector</code> u C++20
+      </h2>
+      <p class="leading-relaxed">
+        U poglavlju o C++20 spomenuli smo da se unutar
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">constexpr</code>
+        funkcija sada smije koristiti privremena dinamička alokacija, sve dok se sva zauzeta
+        memorija oslobodi prije završetka konstantnog računa. To znači da lokalni
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::vector</code>
+        možemo koristiti kao radni prostor pri prevođenju, što je u ranijim standardima bilo
+        nezamislivo:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp20/c20_5.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>constexpr int sum_squares(int n){
+    if(n &lt;= 0) return 0;
+    std::vector&lt;int&gt; veky;
+    veky.reserve(n);
+
+    for(int i = 1; i &lt;= n; ++i)
+        veky.push_back(i * i);
+
+    int sum = 0;
+
+    for(auto it = veky.begin(); it != veky.end(); ++it)
+        sum += *it;
+
+    return sum;
+}
+
+static_assert(sum_squares(0) == 0);
+static_assert(sum_squares(-3) == 0);
+static_assert(sum_squares(3) == 14);
+static_assert(sum_squares(5) == 55);</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Uočimo da su sva četiri
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">static_assert</code>-a
+        provjerena u vrijeme prevođenja: vektor se stvori, napuni kvadratima, zbroji preko
+        iteratora i oslobodi na izlasku iz funkcije, bez ikakvog posla za vrijeme izvršavanja.
+      </p>
+    </section>
+
+    <%!-- 5. C++26 poslastice --%>
+    <section id="cpp26-primjeri" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        5. C++26: srednji <em>structured binding pack</em> i refleksije
+      </h2>
+      <p class="leading-relaxed">
+        U C++26 strukturirano vezanje paketa ne mora stajati samo na kraju liste — paket može biti
+        i u sredini. Tako u funkciji
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">sum_middle</code>
+        jednostavno odbacimo prvi i zadnji element, a sve ostale zbrojimo <em>fold</em> izrazom:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp26/c26_2.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename Tuple&gt;
+constexpr auto sum_middle(Tuple tuple){
+    auto [prvi, ...sredina, zadnji] = tuple;
+
+    return (0 + ... + sredina);
+}
+
+static_assert(sum_middle(std::tuple{2, 9}) == 0);
+static_assert(sum_middle(std::tuple{2, 3, 4, 9}) == 7);
+static_assert(sum_middle(std::tuple{2, -3, 4, 9}) == 1);</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Drugi primjer pokazuje koliko su statičke refleksije iz zaglavlja
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;meta&gt;</code>
+        jednostavne za inspekciju tipova. S nekoliko linija koda možemo pri prevođenju prebrojati
+        nestatička polja proizvoljne strukture, prebrojati vrijednosti nekog
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">enum</code>-a ili
+        provjeriti jesu li sva polja strukture integralnog tipa:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          cpp26/c26_4.cpp
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+consteval std::size_t field_count(){
+    auto mdata = std::meta::nonstatic_data_members_of(
+        ^^T, std::meta::access_context::current());
+    return mdata.size();
+}
+
+template &lt;typename E&gt; requires std::is_enum_v&lt;E&gt;
+consteval std::size_t enumerator_count(){
+    auto mdata = std::meta::enumerators_of(^^E);
+    return mdata.size();
+}
+
+template &lt;typename T&gt;
+consteval bool all_fields_integral(){
+    auto mdata = std::meta::nonstatic_data_members_of(
+        ^^T, std::meta::access_context::current());
+
+    for(auto it = mdata.begin(); it != mdata.end(); ++it){
+        auto type = std::meta::type_of(*it);
+        if(!std::meta::is_integral_type(type)) return false;
+    }
+
+    return true;
+}
+
+struct Pair26 { int left; double right; };
+struct OnlyInts26 { int x; unsigned y; bool ready; };
+enum class Color26 { red, green, blue };
+
+static_assert(field_count&lt;Pair26&gt;() == 2);
+static_assert(enumerator_count&lt;Color26&gt;() == 3);
+static_assert(all_fields_integral&lt;OnlyInts26&gt;());
+static_assert(!all_fields_integral&lt;Pair26&gt;());</code></pre>
+      </div>
+    </section>
+
+    <%!-- 6. Kako kompilirati i pokrenuti --%>
+    <section id="pokretanje" class="scroll-mt-24 space-y-4 border-t border-base-300 pt-6">
+      <h2 class="text-2xl font-semibold">6. Kako kompilirati i pokrenuti</h2>
+      <p class="leading-relaxed">
+        Repozitorij je podijeljen u mape po standardima:
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp98</code>,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp11</code>,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp14</code>,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp17</code>,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp20</code> i
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp26</code>.
+      </p>
+      <ol class="list-decimal space-y-2 pl-6 leading-relaxed">
+        <li>Kloniraj ili preuzmi repozitorij s GitHuba.</li>
+        <li>Uđi u mapu repozitorija.</li>
+        <li>Kompiliraj željenu datoteku pomoću <code class="font-mono">g++</code> (ili <code class="font-mono">clang++</code>) uz odgovarajuću opciju <code class="font-mono">-std=c++XX</code> i pokreni nastali program:</li>
+      </ol>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">bash</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>git clone https://github.com/pozoj3/mp-cpp-seminar.git
+cd mp-cpp-seminar
+g++ -std=c++17 -Wall -Wextra -pedantic cpp17/c17_4.cpp -o /tmp/c17_4
+/tmp/c17_4</code></pre>
+      </div>
+
+      <p class="leading-relaxed text-sm text-base-content/70">
+        Za datoteke iz drugih mapa promijeni verziju standarda (npr.
+        <code class="font-mono">-std=c++98</code>, <code class="font-mono">-std=c++20</code>) i
+        putanju do datoteke. Za primjere iz
+        <code class="font-mono">cpp26</code> potrebna je novija verzija prevoditelja s podrškom za
+        C++26 (za refleksije u <code class="font-mono">c26_4.cpp</code> prevoditelj s podrškom za
+        <code class="font-mono">&lt;meta&gt;</code>, npr. GCC 16 uz
+        <code class="font-mono">-freflection</code>).
+      </p>
+    </section>
+
+    <p class="pb-8 text-center">
+      <a href="#" class="link link-hover text-sm">Natrag na vrh</a>
+    </p>
   </article>
 </Layouts.app>
