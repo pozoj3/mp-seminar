@@ -91,6 +91,16 @@ defmodule SeminarWeb.Layouts do
               Rječnik
             </.link>
           </li>
+          <li>
+            <a
+              href="https://github.com/pozoj3/mp-cpp-seminar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg px-3 py-1.5 text-base-content/80 transition hover:bg-base-200 hover:text-base-content"
+            >
+              GitHub
+            </a>
+          </li>
           <%!-- Odkomentiraj kad dodas rutu za kviz:
           <li><.link navigate={~p"/kviz"} class="link link-hover">Kviz</.link></li>
           --%>
@@ -110,6 +120,33 @@ defmodule SeminarWeb.Layouts do
         Petar Grubić · Metaprogramiranje u C++-u i drugdje · 2026.
       </div>
     </footer>
+
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="Natrag na vrh"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      class="btn btn-primary btn-sm fixed bottom-6 right-6 z-20 hidden gap-1.5 rounded-full shadow-lg"
+    >
+      ↑ Natrag na vrh
+    </button>
+
+    <script phx-no-curly-interpolation>
+      (() => {
+        const btn = document.getElementById("back-to-top");
+        if (!btn) return;
+        let lastY = window.scrollY;
+        window.addEventListener("scroll", () => {
+          const y = window.scrollY;
+          if (y > 300 && y < lastY) {
+            btn.classList.remove("hidden");
+          } else {
+            btn.classList.add("hidden");
+          }
+          lastY = y;
+        }, { passive: true });
+      })();
+    </script>
 
     <.flash_group flash={@flash} />
     """
