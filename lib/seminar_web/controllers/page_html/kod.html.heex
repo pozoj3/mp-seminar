@@ -51,6 +51,11 @@
           </a>
         </li>
         <li>
+          <a href="#apply-evolucija" class="link link-hover">
+            Poziv funkcije nad elementima <code>std::tuple</code> (<code>apply</code>): C++11 → C++26
+          </a>
+        </li>
+        <li>
           <a href="#pokretanje" class="link link-hover">Kako kompilirati i pokrenuti</a>
         </li>
       </ol>
@@ -434,17 +439,138 @@ static_assert(!all_fields_integral&lt;Pair26&gt;());</code></pre>
       </div>
     </section>
 
-    <%!-- 6. Kako kompilirati i pokrenuti --%>
-    <section id="pokretanje" class="scroll-mt-24 space-y-4 border-t border-base-300 pt-6">
-      <h2 class="text-2xl font-semibold">6. Kako kompilirati i pokrenuti</h2>
+    <%!-- 6. Evolucija apply za std::tuple --%>
+    <section id="apply-evolucija" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        6. Poziv funkcije nad elementima <code class="font-mono">std::tuple</code> (<code class="font-mono">apply</code>): C++11 → C++26
+      </h2>
       <p class="leading-relaxed">
-        Repozitorij je podijeljen u mape po standardima:
-        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp98</code>,
+        Slično primjeru s klasom <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Dinosaur</code>
+        u glavnom seminaru, u mapi
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">primjeri/apply.cpp</code>
+        možemo pratiti evoluciju jednog od najčešćih metaprogramskih zadataka: kako raspakirati
+        elemente iz <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::tuple</code>
+        i predati ih kao argumente proizvoljnoj funkciji
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">f</code>, uz
+        čuvanje referenci, praznih <em>tupleova</em> i premještanja
+        (<code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::unique_ptr</code>).
+      </p>
+      <p class="leading-relaxed">
+        U <strong>C++11</strong> još ne postoji
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::index_sequence</code>,
+        pa moramo sami rekurzivno izgraditi paket indeksa
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">0, 1, ..., N-1</code>
+        i koristiti povratni tip
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">-&gt; decltype(...)</code>:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          primjeri/apply.cpp (C++11)
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;std::size_t... Is&gt;
+struct indeksi {};
+
+template &lt;std::size_t N, std::size_t... Is&gt;
+struct napravi_indekse : napravi_indekse&lt;N - 1, N - 1, Is...&gt; {};
+
+template &lt;std::size_t... Is&gt;
+struct napravi_indekse&lt;0, Is...&gt; {
+    typedef indeksi&lt;Is...&gt; type;
+};
+
+template &lt;typename F, typename Tuple, std::size_t... Is&gt;
+auto primijeni_pomocno(F&amp;&amp; f, Tuple&amp;&amp; t, indeksi&lt;Is...&gt;)
+    -&gt; decltype(std::forward&lt;F&gt;(f)(std::get&lt;Is&gt;(std::forward&lt;Tuple&gt;(t))...)) {
+    return std::forward&lt;F&gt;(f)(std::get&lt;Is&gt;(std::forward&lt;Tuple&gt;(t))...);
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        <strong>C++14</strong> donosi standardni
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::index_sequence</code>
+        i <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">decltype(auto)</code>,
+        dok <strong>C++17</strong> cijeli obrazac već ima ugrađen u standardnu biblioteku kao
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::apply</code>:
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          primjeri/apply.cpp (C++14 i C++17)
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>// C++14: standardna sekvenca indeksa i decltype(auto)
+template &lt;typename F, typename Tuple, std::size_t... Is&gt;
+constexpr decltype(auto) primijeni_pomocno(F&amp;&amp; f, Tuple&amp;&amp; t,
+                                          std::index_sequence&lt;Is...&gt;) {
+    return std::forward&lt;F&gt;(f)(std::get&lt;Is&gt;(std::forward&lt;Tuple&gt;(t))...);
+}
+
+template &lt;typename F, typename Tuple&gt;
+constexpr decltype(auto) primijeni(F&amp;&amp; f, Tuple&amp;&amp; t) {
+    constexpr std::size_t n =
+        std::tuple_size&lt;typename std::remove_reference&lt;Tuple&gt;::type&gt;::value;
+    return primijeni_pomocno(std::forward&lt;F&gt;(f), std::forward&lt;Tuple&gt;(t),
+                            std::make_index_sequence&lt;n&gt;{});
+}
+
+// C++17: std::apply vec obavlja raspakiravanje i poziv
+template &lt;typename F, typename Tuple&gt;
+constexpr decltype(auto) primijeni17(F&amp;&amp; f, Tuple&amp;&amp; t) {
+    return std::apply(std::forward&lt;F&gt;(f), std::forward&lt;Tuple&gt;(t));
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        U <strong>C++20</strong> možemo dodati koncept
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">TupleSlicno</code>
+        i pomoću predložne lambde držati raspakiravanje lokalno bez pomoćne funkcije, dok
+        <strong>C++26</strong> uz strukturirano vezanje paketa daje iznimno kratak zapis kad ne
+        trebamo premještati elemente (iako to nije potpuna zamjena za opći
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::apply</code>):
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/70">
+          primjeri/apply.cpp (C++20 i C++26)
+        </div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>// C++20: koncept ogranicava ulaz, a template lambda drzi kod lokalno
+template &lt;typename T&gt;
+concept TupleSlicno = requires {
+    std::tuple_size&lt;std::remove_cvref_t&lt;T&gt;&gt;::value;
+};
+
+template &lt;typename F, TupleSlicno Tuple&gt;
+constexpr decltype(auto) primijeni20(F&amp;&amp; f, Tuple&amp;&amp; t) {
+    constexpr std::size_t n = std::tuple_size_v&lt;std::remove_cvref_t&lt;Tuple&gt;&gt;;
+
+    return [&amp;]&lt;std::size_t... Is&gt;(std::index_sequence&lt;Is...&gt;) -&gt; decltype(auto) {
+        return std::invoke(std::forward&lt;F&gt;(f),
+                           std::get&lt;Is&gt;(std::forward&lt;Tuple&gt;(t))...);
+    }(std::make_index_sequence&lt;n&gt;{});
+}
+
+// C++26: paket u strukturiranom vezanju za slucajeve bez premjestanja
+template &lt;typename F, typename Tuple&gt;
+decltype(auto) primijeni_bez_premjestanja(F&amp;&amp; f, const Tuple&amp; t) {
+    const auto&amp; [...elementi] = t;
+    return std::invoke(std::forward&lt;F&gt;(f), elementi...);
+}</code></pre>
+      </div>
+    </section>
+
+    <%!-- 7. Kako kompilirati i pokrenuti --%>
+    <section id="pokretanje" class="scroll-mt-24 space-y-4 border-t border-base-300 pt-6">
+      <h2 class="text-2xl font-semibold">7. Kako kompilirati i pokrenuti</h2>
+      <p class="leading-relaxed">
+        Repozitorij je podijeljen u mape po standardima
+        (<code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp98</code>,
         <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp11</code>,
         <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp14</code>,
         <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp17</code>,
-        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp20</code> i
-        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp26</code>.
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp20</code>,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">cpp26</code>) te
+        mapu <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">primjeri</code>
+        s cjelovitim usporednim primjerima kroz standarde.
       </p>
       <ol class="list-decimal space-y-2 pl-6 leading-relaxed">
         <li>Kloniraj ili preuzmi repozitorij s GitHuba.</li>

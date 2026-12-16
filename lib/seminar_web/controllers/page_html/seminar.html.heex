@@ -38,6 +38,12 @@
             <li><a href="#cpp26" class="link link-hover">3.7 C++26</a></li>
           </ol>
         </li>
+        <li>
+          <a href="#primjer-kroz-standarde" class="link link-hover">Primjer koda kroz standarde</a>
+        </li>
+        <li>
+          <a href="#zakljucak" class="link link-hover">Zaključak</a>
+        </li>
       </ol>
     </nav>
 
@@ -2481,6 +2487,280 @@ int zbroji_cjelobrojna_polja(const T&amp; objekt) {
           toga, a bit će i više nakon što se nove tehnike razviju. Tako završavamo i s C++26.
         </p>
       </div>
+    </section>
+
+    <%!-- 4. Primjer koda kroz standarde --%>
+    <section id="primjer-kroz-standarde" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        4. Primjer koda kroz standarde
+      </h2>
+      <p class="leading-relaxed">
+        Dolazimo i do primjera koji nam pokazuje kako se dohvaćanje članova klase i njihovih
+        vrijednosti za konkretni objekt mijenjalo kroz povijest. Svaka nova promjena nije nužno
+        pojednostavljenje, već može biti nova tehnika da obavljanje zadatka bude robusnije i
+        sigurnije. Za ovaj primjer definiramo klasu
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Dinosaur</code>,
+        koja ima
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ime</code> tipa
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::string</code>,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">masu</code> tipa
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code>,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">duzinu</code> tipa
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">double</code> i
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">razdoblje</code>
+        tipa <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">char</code>
+        (<code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">'t'</code> je
+        trijas,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">'j'</code> je jura
+        i <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">'k'</code> je
+        kreda).
+      </p>
+
+      <p class="leading-relaxed">
+        U <strong>C++98</strong> ispis je skroz ručni: posebno trebamo navesti svako polje u svoj
+        <em>stream</em>.
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++98</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>void ispisi98(const Dinosaur&amp; d, std::ostream&amp; izlaz) {
+    izlaz &lt;&lt; "ime = " &lt;&lt; d.ime &lt;&lt; '\n';
+    izlaz &lt;&lt; "masa = " &lt;&lt; d.masa &lt;&lt; '\n';
+    izlaz &lt;&lt; "duzina = " &lt;&lt; d.duzina &lt;&lt; '\n';
+    izlaz &lt;&lt; "razdoblje = " &lt;&lt; d.razdoblje &lt;&lt; '\n';
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Zatim, u <strong>C++11</strong>, najprije definiramo pomoćnu klasu
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Polje</code> kako
+        bismo mogli funkciji predati paket. Podsjetimo se da su predložni paketi baš dodani u
+        C++11.
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+struct Polje {
+    const char* ime;
+    const T&amp; vrijednost;
+};
+
+template &lt;typename T&gt;
+Polje&lt;T&gt; polje(const char* ime, const T&amp; vrijednost) {
+    return Polje&lt;T&gt;{ime, vrijednost};
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Vidimo <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Polje</code>
+        i funkciju koja nam ga vraća. Sljedeće nam treba pomoćna funkcija koja rekurzivno ispisuje
+        svaki element paketa, koristeći podudaranje uzoraka. Tek tada možemo napisati glavnu
+        funkciju kojoj predajemo
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Dinosaur</code>-a.
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++11</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename Prvo, typename... Ostala&gt;
+void ispisi_paket11(std::ostream&amp; izlaz, const Prvo&amp; prvo,
+                   const Ostala&amp;... ostala) {
+    izlaz &lt;&lt; prvo.ime &lt;&lt; " = " &lt;&lt; prvo.vrijednost &lt;&lt; '\n';
+    ispisi_paket11(izlaz, ostala...);
+}
+
+void ispisi11(const Dinosaur&amp; d, std::ostream&amp; izlaz) {
+    ispisi_paket11(izlaz,
+        polje("ime", d.ime), polje("masa", d.masa),
+        polje("duzina", d.duzina),
+        polje("razdoblje", d.razdoblje));
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Uočimo da smo i dalje morali ručno navesti imena svih polja. Može nam se činiti da je
+        verzija iz C++98 praktičnija, a to je i istina. Jedina prednost od
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ispisi11</code> je
+        da ako mijenjamo klasu koju ispisujemo moramo samo dodati jedno polje, a ne cijeli izraz za
+        ispisivanje.
+      </p>
+
+      <p class="leading-relaxed">
+        <strong>C++14</strong> donosi
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::index_sequence</code>;
+        to je metafunkcija koja kroz svoje parametre čuva cjelobrojne indekse. Ona odlično paše uz
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::tuple</code>,
+        jer omogućuje prolaz kroz njegove elemente.
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename Tuple, std::size_t... Is&gt;
+void ispisi_tuple14(const Tuple&amp; t, const char* const* imena,
+                   std::ostream&amp; izlaz, std::index_sequence&lt;Is...&gt;) {
+    int redoslijed[] = {
+        0, ((izlaz &lt;&lt; imena[Is] &lt;&lt; " = " &lt;&lt; std::get&lt;Is&gt;(t) &lt;&lt; '\n'), 0)...
+    };
+    (void)redoslijed;
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Pogledajmo malo što se točno događa:
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">redoslijed</code> je
+        polje i početna
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">0</code> osigurava
+        da ono ne bude prazno čak i ako <em>tuple</em> jest. Nakon toga se izvrši ispis za element
+        iz polja
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">imena</code> i za
+        element iz <em>tuple</em>-a; to je moguće jer
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">...</code>
+        raspakiraju paket indeksa
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Is...</code>. Nakon
+        svakog tog ispisa, operator
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">,</code> postavi
+        vrijednost na
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">0</code> tako da u
+        polju budu
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">int</code>-ovi.
+        Glavnu funkciju je sada lakše pisati nego u C++11 jer više ne treba zadati svako polje,
+        nego samo dodati novi element u polje
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">imena</code>.
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++14</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>void ispisi14(const Dinosaur&amp; d, std::ostream&amp; izlaz) {
+    const auto vrijednosti = std::tie(d.ime, d.masa, d.duzina, d.razdoblje);
+    const char* const imena[] = {"ime", "masa", "duzina", "razdoblje"};
+    ispisi_tuple14(vrijednosti, imena, izlaz, std::make_index_sequence&lt;4&gt;{});
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        <strong>C++17</strong> znatno olakšava ovaj zadatak jer već postoji funkcija
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::apply</code>
+        koja pozove danu funkciju za svaki element danog <em>tuple</em>-a.
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++17</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>void ispisi17(const Dinosaur&amp; d, std::ostream&amp; izlaz) {
+    const auto polja = std::make_tuple(
+        polje("ime", d.ime), polje("masa", d.masa),
+        polje("duzina", d.duzina),
+        polje("razdoblje", d.razdoblje));
+
+    std::apply([&amp;izlaz](const auto&amp;... p) {
+        ((izlaz &lt;&lt; p.ime &lt;&lt; " = " &lt;&lt; p.vrijednost &lt;&lt; '\n'), ...);
+    }, polja);
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Prvi argument
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">std::apply</code> je
+        lambda izraz koji pomoću <em>fold</em>-izraza ispisuje jedan element (<em>tuple</em>-a), a
+        drugi argument su polja. Uočimo da je ovo zapravo direktno poboljšanje funkcije
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ispisi11</code>, jer
+        opet moramo pisati cijela polja.
+      </p>
+
+      <p class="leading-relaxed">
+        Pomoću koncepata iz <strong>C++20</strong> možemo napraviti funkciju robusnijom, tj.
+        osigurati da je izraz s operatorom
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">operator&lt;&lt;</code>
+        valjan.
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+concept Ispisivo = requires(std::ostream&amp; izlaz, const T&amp; vrijednost) {
+    izlaz &lt;&lt; vrijednost;
+};</code></pre>
+      </div>
+
+      <p class="leading-relaxed">Pa onda na sličan način ispišemo članove klase:</p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++20</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;Ispisivo... Ts&gt;
+void ispisi_paket20(std::ostream&amp; izlaz, const Polje&lt;Ts&gt;&amp;... polja) {
+    ((izlaz &lt;&lt; polja.ime &lt;&lt; " = " &lt;&lt; polja.vrijednost &lt;&lt; '\n'), ...);
+}
+
+void ispisi20(const Dinosaur&amp; d, std::ostream&amp; izlaz) {
+    ispisi_paket20(izlaz,
+        polje("ime", d.ime), polje("masa", d.masa),
+        polje("duzina", d.duzina),
+        polje("razdoblje", d.razdoblje));
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Najveće i najbitnije poboljšanje je došlo baš u <strong>C++26</strong>; već smo prije
+        vidjeli kako refleksije funkcioniraju na gotovo istom primjeru, no ponovimo to radi
+        usporedbe.
+      </p>
+
+      <div class="overflow-hidden rounded-box border border-base-300">
+        <div class="bg-base-200 px-4 py-1.5 font-mono text-xs text-base-content/60">C++26</div>
+        <pre phx-no-curly-interpolation class="overflow-x-auto bg-base-300 p-4 font-mono text-sm leading-relaxed"><code>template &lt;typename T&gt;
+void ispisi26(const T&amp; objekt, std::ostream&amp; izlaz) {
+    template for (constexpr auto clan : std::define_static_array(
+        std::meta::nonstatic_data_members_of(
+            ^^T, std::meta::access_context::current()))) {
+        izlaz &lt;&lt; std::meta::identifier_of(clan)
+              &lt;&lt; " = " &lt;&lt; objekt.[:clan:] &lt;&lt; '\n';
+    }
+}</code></pre>
+      </div>
+
+      <p class="leading-relaxed">
+        Glavna stvar koja se promijenila je da više nigdje ne moramo navesti polja ili imena —
+        refleksija to može sama dohvatiti. To ju čini mnogo boljom i generaliziranijom. Ta se
+        generalizacija najbolje vidi po tome što je funkcija
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ispisi26</code>
+        zapravo predložak, za razliku od svih do sada koje su bile obične funkcije. Znači,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ispisi26</code>
+        radi za bilo koju klasu (ako gledamo samo nestatičke vrijednosne članove), a u ovom
+        primjeru ako u nekom trenu promijenimo klasu
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Dinosaur</code>,
+        <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">ispisi26</code> je
+        jedina funkcija koju ne treba mijenjati.
+      </p>
+    </section>
+
+    <%!-- 5. Zaključak --%>
+    <section id="zakljucak" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        5. Zaključak
+      </h2>
+      <p class="leading-relaxed">
+        U posljednjem smo primjeru vidjeli kako se metaprogramiranje u C++-u mijenjalo kroz
+        povijest te kako su kroz godine uvedene razne nove stvari i poboljšanja. Neka su se
+        poboljšanja odnosila samo na starije mogućnosti C++-ovog slučajnog metaprogramiranja i
+        olakšala su nam pisanje koda, dok su druga, kao što je statička refleksija, uvela neke
+        mogućnosti koje su jezici poput Ziga i Haskella imali otprije.
+      </p>
+      <p class="leading-relaxed">
+        Vidjeli smo i mnoge zanimljive ideje metaprogramiranja u raznim jezicima, iako jako
+        površno, koje C++ nema. No, možda će ih u budućnosti imati.
+      </p>
+      <p class="leading-relaxed">
+        Konačno, možete pogledati sekcije
+        <a href="/kod" class="link link-primary font-medium">Kod</a> — u kojoj se nalaze dodatni
+        primjeri koda uz kratka objašnjenja,
+        <a href="/dokazi" class="link link-primary font-medium">Tvrdnje i dokazi</a> — u kojoj su
+        izložene dvije tvrdnje od kojih je jedna dokazana, a druga skicirana,
+        <a href="/izvori" class="link link-primary font-medium">Izvori i korisne poveznice</a> —
+        gdje se nalaze literatura i izvori informacija za seminar, izjava o korištenju umjetne
+        inteligencije te razni korisni linkovi za materijale vezane uz C++, te
+        <a href="/rjecnik" class="link link-primary font-medium">Rječnik</a> — u kojem možete
+        vidjeti prave engleske nazive termina vezanih uz C++ koji su ovdje bili prevedeni na
+        hrvatski.
+      </p>
     </section>
 
     <p class="pb-8 text-center">

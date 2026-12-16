@@ -1,0 +1,307 @@
+<Layouts.app flash={@flash}>
+  <article phx-no-curly-interpolation class="mx-auto max-w-5xl space-y-12">
+    <%!-- Naslov --%>
+    <header class="space-y-3 border-b border-base-300/80 pb-8">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">Rječnik pojmova</h1>
+      <p class="leading-relaxed text-base-content/70">
+        Pregled hrvatskih termina korištenih u seminaru i njihovih službenih engleskih naziva iz
+        C++ standarda i literature.
+      </p>
+    </header>
+
+    <section class="space-y-4">
+      <div class="overflow-x-auto rounded-box border border-base-300">
+        <table class="table table-zebra text-sm">
+          <thead>
+            <tr>
+              <th>Hrvatski termin u seminaru</th>
+              <th>Službeni engleski naziv</th>
+              <th>Kratka napomena</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-medium">alias predložak</td>
+              <td class="font-mono">alias template</td>
+              <td>Predložak tipa definiran pomoću <code class="font-mono">using</code> (npr. <code class="font-mono">_t</code>)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">atomsko ograničenje</td>
+              <td class="font-mono">atomic constraint</td>
+              <td>Najmanja nedjeljiva jedinica ograničenja nakon normalizacije</td>
+            </tr>
+            <tr>
+              <td class="font-medium">bazni predložak</td>
+              <td class="font-mono">primary template</td>
+              <td>Osnovna definicija predloška prije specijalizacija</td>
+            </tr>
+            <tr>
+              <td class="font-medium">bitovno polje</td>
+              <td class="font-mono">bit-field</td>
+              <td>Član strukture zadane širine u bitovima</td>
+            </tr>
+            <tr>
+              <td class="font-medium">cjelobrojni / integralni tip</td>
+              <td class="font-mono">integral type</td>
+              <td><code class="font-mono">bool</code>, znakovni tipovi i cjelobrojni tipovi s predznakom ili bez njega</td>
+            </tr>
+            <tr>
+              <td class="font-medium">dedukcija argumenata predloška klase</td>
+              <td class="font-mono">class template argument deduction (CTAD)</td>
+              <td>Zaključivanje tipa predloška klase iz argumenata konstruktora (C++17)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">dedukcija parametara / tipa</td>
+              <td class="font-mono">template argument deduction</td>
+              <td>Automatsko određivanje parametara predloška iz poziva</td>
+            </tr>
+            <tr>
+              <td class="font-medium">desna referenca</td>
+              <td class="font-mono">rvalue reference</td>
+              <td>Referenca <code class="font-mono">T&amp;&amp;</code> koja se veže na <em>rvalue</em> (C++11)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">ekspanzija / proširivanje makroa</td>
+              <td class="font-mono">macro expansion</td>
+              <td>Zamjena poziva makroa njegovom definicijom u pretprocesoru</td>
+            </tr>
+            <tr>
+              <td class="font-medium">ekspanzijska petlja (<code class="font-mono">template for</code>)</td>
+              <td class="font-mono">expansion statement</td>
+              <td>Raspisivanje tijela petlje pri prevođenju (C++26)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">fold izraz</td>
+              <td class="font-mono">fold expression</td>
+              <td>Primjena binarnog operatora na cijeli paket parametara (C++17)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">funkcijski objekt</td>
+              <td class="font-mono">function object (functor)</td>
+              <td>Objekt čija klasa definira <code class="font-mono">operator()</code></td>
+            </tr>
+            <tr>
+              <td class="font-medium">funkcijski predložak</td>
+              <td class="font-mono">function template</td>
+              <td>Predložak iz kojeg prevoditelj stvara funkcije za konkretne tipove</td>
+            </tr>
+            <tr>
+              <td class="font-medium">indeksiranje paketa</td>
+              <td class="font-mono">pack indexing</td>
+              <td>Izravan pristup elementu paketa pomoću <code class="font-mono">Ts...[I]</code> (C++26)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">init-hvatanje</td>
+              <td class="font-mono">init-capture (generalized lambda capture)</td>
+              <td>Inicijalizacija nove varijable u listi hvatanja lambde (C++14)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">instanciranje predloška</td>
+              <td class="font-mono">template instantiation</td>
+              <td>Stvaranje konkretne klase ili funkcije iz predloška pri prevođenju</td>
+            </tr>
+            <tr>
+              <td class="font-medium">kategorija izraza / vrijednosti</td>
+              <td class="font-mono">value category</td>
+              <td>Klasifikacija izraza na <em>lvalue</em>, <em>xvalue</em> i <em>prvalue</em></td>
+            </tr>
+            <tr>
+              <td class="font-medium">klasni predložak</td>
+              <td class="font-mono">class template</td>
+              <td>Predložak iz kojeg prevoditelj stvara klase/strukture</td>
+            </tr>
+            <tr>
+              <td class="font-medium">koncept</td>
+              <td class="font-mono">concept</td>
+              <td>Imenovani skup ograničenja nad parametrima predloška (C++20)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">konstantni izraz / konstantni račun</td>
+              <td class="font-mono">constant expression / constant evaluation</td>
+              <td>Izraz koji se može izračunati u vrijeme prevođenja</td>
+            </tr>
+            <tr>
+              <td class="font-medium">lijeva vrijednost</td>
+              <td class="font-mono">lvalue</td>
+              <td>Izraz koji označava postojeći objekt sa stalnim mjestom u memoriji</td>
+            </tr>
+            <tr>
+              <td class="font-medium">metafunkcija</td>
+              <td class="font-mono">metafunction</td>
+              <td>Predložak (obično struktura) koji računa s tipovima ili konstantama pri prevođenju</td>
+            </tr>
+            <tr>
+              <td class="font-medium">nepotpun tip</td>
+              <td class="font-mono">incomplete type</td>
+              <td>Tip koji je deklariran, ali njegova definicija nije poznata prevoditelju</td>
+            </tr>
+            <tr>
+              <td class="font-medium">neuspjela zamjena nije greška</td>
+              <td class="font-mono">SFINAE (Substitution Failure Is Not An Error)</td>
+              <td>Odbacivanje predloška pri nevaljanoj zamjeni parametara bez greške prevođenja</td>
+            </tr>
+            <tr>
+              <td class="font-medium">normalizacija ograničenja</td>
+              <td class="font-mono">constraint normalization</td>
+              <td>Pretvaranje ograničenja u konjunkciju i disjunkciju atomskih ograničenja</td>
+            </tr>
+            <tr>
+              <td class="font-medium">obuhvaćanje / supsumcija ograničenja</td>
+              <td class="font-mono">constraint subsumption</td>
+              <td>Relacija strogosti među ograničenjima za odabir specifičnijeg preopterećenja</td>
+            </tr>
+            <tr>
+              <td class="font-medium">paket tipova / parametara</td>
+              <td class="font-mono">template parameter pack</td>
+              <td>Niz od nula ili više parametara predloška (<code class="font-mono">typename... Ts</code>)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">parcijalna specijalizacija</td>
+              <td class="font-mono">partial specialization</td>
+              <td>Specijalizacija predloška koja fiksira samo dio parametara ili njihov oblik</td>
+            </tr>
+            <tr>
+              <td class="font-medium">podudaranje obrazaca</td>
+              <td class="font-mono">pattern matching</td>
+              <td>Prepoznavanje oblika tipa (npr. <code class="font-mono">T*</code>) pri odabiru specijalizacije</td>
+            </tr>
+            <tr>
+              <td class="font-medium">potpuna specijalizacija</td>
+              <td class="font-mono">explicit (full) specialization</td>
+              <td>Specijalizacija za točno zadane argumente (<code class="font-mono">template&lt;&gt;</code>)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">prava desna vrijednost</td>
+              <td class="font-mono">prvalue (pure rvalue)</td>
+              <td>Privremena ili izračunata vrijednost bez identiteta u memoriji</td>
+            </tr>
+            <tr>
+              <td class="font-medium">predložak</td>
+              <td class="font-mono">template</td>
+              <td>Parametrizirani recept za generiranje klasa, funkcija ili varijabli</td>
+            </tr>
+            <tr>
+              <td class="font-medium">premještanje</td>
+              <td class="font-mono">move semantics</td>
+              <td>Prijenos resursa iz privremenog ili <code class="font-mono">std::move</code> objekta bez kopiranja</td>
+            </tr>
+            <tr>
+              <td class="font-medium">preopterećenje funkcije</td>
+              <td class="font-mono">function overloading</td>
+              <td>Više funkcija istog imena s različitim parametrima</td>
+            </tr>
+            <tr>
+              <td class="font-medium">pretprocesor</td>
+              <td class="font-mono">preprocessor</td>
+              <td>Faza prije prevođenja koja obrađuje direktive (<code class="font-mono">#define</code>, <code class="font-mono">#if</code>) i makroe</td>
+            </tr>
+            <tr>
+              <td class="font-medium">prevoditelj</td>
+              <td class="font-mono">compiler</td>
+              <td>Program koji izvorni kod prevodi u strojni kod</td>
+            </tr>
+            <tr>
+              <td class="font-medium">prosljeđujuća referenca</td>
+              <td class="font-mono">forwarding reference</td>
+              <td><code class="font-mono">T&amp;&amp;</code> u kontekstu dedukcije tipa koja prihvaća i <em>lvalue</em> i <em>rvalue</em></td>
+            </tr>
+            <tr>
+              <td class="font-medium">raspadnuti tip (<code class="font-mono">std::decay</code>)</td>
+              <td class="font-mono">decayed type</td>
+              <td>Tip nakon uklanjanja referenci/cv-kvalifikatora i pretvorbe polja/funkcija u pokazivače</td>
+            </tr>
+            <tr>
+              <td class="font-medium">raspakiravanje paketa</td>
+              <td class="font-mono">pack expansion</td>
+              <td>Proširivanje paketa parametara pomoću <code class="font-mono">...</code></td>
+            </tr>
+            <tr>
+              <td class="font-medium">savršeno prosljeđivanje</td>
+              <td class="font-mono">perfect forwarding</td>
+              <td>Prosljeđivanje argumenata uz očuvanje tipa i kategorije vrijednosti (<code class="font-mono">std::forward</code>)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">sekvenca indeksa</td>
+              <td class="font-mono">index sequence</td>
+              <td><code class="font-mono">std::index_sequence</code> za generiranje paketa indeksa <code class="font-mono">0, 1, ..., N-1</code> (C++14)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">specijalizacija predloška</td>
+              <td class="font-mono">template specialization</td>
+              <td>Prilagođena definicija predloška za određene tipove ili vrijednosti</td>
+            </tr>
+            <tr>
+              <td class="font-medium">statička refleksija</td>
+              <td class="font-mono">static reflection</td>
+              <td>Inspekcija i generiranje koda iz metapodataka pri prevođenju (<code class="font-mono">^^</code>, <code class="font-mono">&lt;meta&gt;</code>, C++26)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">strukturni tip</td>
+              <td class="font-mono">structural type</td>
+              <td>Tip dopušten kao vrijednosni argument predloška od C++20</td>
+            </tr>
+            <tr>
+              <td class="font-medium">strukturirano vezanje (paketa)</td>
+              <td class="font-mono">structured binding (pack)</td>
+              <td>Raspakiravanje članova objekta ili <em>tuplea</em> u varijable ili paket (C++17 / C++26)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">varijabilni predložak</td>
+              <td class="font-mono">variable template</td>
+              <td>Parametrizirana varijabla ili konstanta (npr. <code class="font-mono">_v</code>, C++14)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">varijadički predložak</td>
+              <td class="font-mono">variadic template</td>
+              <td>Predložak koji prima proizvoljan broj argumenata (C++11)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">vodič za dedukciju</td>
+              <td class="font-mono">deduction guide</td>
+              <td>Pravilo za CTAD oblika <code class="font-mono">Box(U&amp;&amp;) -&gt; Box&lt;...&gt;;</code> (C++17)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">vrijeme izvršavanja</td>
+              <td class="font-mono">runtime</td>
+              <td>Faza dok se prevedeni program izvršava</td>
+            </tr>
+            <tr>
+              <td class="font-medium">vrijeme prevođenja</td>
+              <td class="font-mono">compile time</td>
+              <td>Faza dok prevoditelj obrađuje izvorni kod</td>
+            </tr>
+            <tr>
+              <td class="font-medium">vrijednosni predložak / parametar</td>
+              <td class="font-mono">non-type template parameter (NTTP)</td>
+              <td>Parametar predloška koji nije tip nego konstantna vrijednost</td>
+            </tr>
+            <tr>
+              <td class="font-medium">vršni cv-kvalifikatori</td>
+              <td class="font-mono">top-level cv-qualifiers</td>
+              <td><code class="font-mono">const</code> i <code class="font-mono">volatile</code> izravno na samom tipu</td>
+            </tr>
+            <tr>
+              <td class="font-medium">x-vrijednost</td>
+              <td class="font-mono">xvalue (expiring value)</td>
+              <td>Objekt s identitetom čije se resurse smije premjestiti</td>
+            </tr>
+            <tr>
+              <td class="font-medium">zahtjev (<code class="font-mono">requires</code>)</td>
+              <td class="font-mono">requires-expression / requires-clause</td>
+              <td>Sintaksa za provjeru valjanosti izraza i ograničavanje predložaka (C++20)</td>
+            </tr>
+            <tr>
+              <td class="font-medium">zapis <code class="font-mono">[: ... :]</code></td>
+              <td class="font-mono">splice</td>
+              <td>Pretvaranje vrijednosti <code class="font-mono">std::meta::info</code> natrag u C++ entitet (C++26)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="pb-8 text-center">
+      <a href="#" class="link link-hover text-sm">Natrag na vrh</a>
+    </p>
+  </article>
+</Layouts.app>

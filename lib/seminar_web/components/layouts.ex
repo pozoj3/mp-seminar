@@ -75,6 +75,22 @@ defmodule SeminarWeb.Layouts do
               Tvrdnje i dokazi
             </.link>
           </li>
+          <li>
+            <.link
+              navigate={~p"/izvori"}
+              class="rounded-lg px-3 py-1.5 text-base-content/80 transition hover:bg-base-200 hover:text-base-content"
+            >
+              Izvori
+            </.link>
+          </li>
+          <li>
+            <.link
+              navigate={~p"/rjecnik"}
+              class="rounded-lg px-3 py-1.5 text-base-content/80 transition hover:bg-base-200 hover:text-base-content"
+            >
+              Rječnik
+            </.link>
+          </li>
           <%!-- Odkomentiraj kad dodas rutu za kviz:
           <li><.link navigate={~p"/kviz"} class="link link-hover">Kviz</.link></li>
           --%>

@@ -17,6 +17,14 @@ defmodule SeminarWeb.PageController do
     render(conn, :dokazi)
   end
 
+  def izvori(conn, _params) do
+    render(conn, :izvori)
+  end
+
+  def rjecnik(conn, _params) do
+    render(conn, :rjecnik)
+  end
+
   def kviz(conn, _params) do
     render(conn, :kviz)
   end

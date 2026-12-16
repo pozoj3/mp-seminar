@@ -1,0 +1,197 @@
+<Layouts.app flash={@flash}>
+  <article phx-no-curly-interpolation class="mx-auto max-w-5xl space-y-14">
+    <%!-- Naslov --%>
+    <header class="space-y-3 border-b border-base-300/80 pb-8">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">Izvori i korisne poveznice</h1>
+      <p class="leading-relaxed text-base-content/70">
+        Literatura i službeni izvori korišteni pri izradi seminara, korisni alati i materijali za
+        daljnje učenje C++-a te izjava o korištenju umjetne inteligencije.
+      </p>
+    </header>
+
+    <%!-- Sadržaj --%>
+    <nav aria-label="Sadržaj" class="rounded-box bg-base-200 p-6">
+      <h2 class="mb-3 text-lg font-semibold">Sadržaj</h2>
+      <ol class="list-decimal space-y-1.5 pl-5">
+        <li><a href="#cpp-literatura" class="link link-hover">C++ metaprogramiranje — temeljni radovi i knjige</a></li>
+        <li><a href="#cpp-standard" class="link link-hover">C++ dokumentacija i prijedlozi za C++26 (WG21)</a></li>
+        <li><a href="#ostali-jezici" class="link link-hover">Ostali programski jezici u seminaru</a></li>
+        <li><a href="#korisne-poveznice" class="link link-hover">Korisne poveznice i alati za C++</a></li>
+        <li><a href="#ai-izjava" class="link link-hover">Izjava o korištenju umjetne inteligencije</a></li>
+      </ol>
+    </nav>
+
+    <%!-- 1. Temeljni radovi i knjige --%>
+    <section id="cpp-literatura" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        1. C++ metaprogramiranje — temeljni radovi i knjige
+      </h2>
+      <ol class="list-decimal space-y-2.5 pl-6 leading-relaxed">
+        <li>
+          <strong>Todd L. Veldhuizen</strong>, <em>„Using C++ Template Metaprograms”</em>,
+          <em>C++ Report</em>, Vol. 7, No. 4, str. 36–43, svibanj 1995.
+        </li>
+        <li>
+          <strong>Todd L. Veldhuizen</strong>, <em>„C++ Templates are Turing Complete”</em>,
+          Technical Report, Indiana University, 2003.
+        </li>
+        <li>
+          <strong>Andrei Alexandrescu</strong>,
+          <em>Modern C++ Design: Generic Programming and Design Patterns Applied</em>,
+          Addison-Wesley, 2001.
+        </li>
+        <li>
+          <strong>David Vandevoorde, Nicolai M. Josuttis, Douglas Gregor</strong>,
+          <em>C++ Templates: The Complete Guide</em> (2. izdanje), Addison-Wesley, 2017.
+        </li>
+      </ol>
+    </section>
+
+    <%!-- 2. C++ dokumentacija i C++26 --%>
+    <section id="cpp-standard" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        2. C++ dokumentacija i prijedlozi za C++26 (WG21)
+      </h2>
+      <ul class="list-disc space-y-2.5 pl-6 leading-relaxed">
+        <li>
+          <strong>cppreference.com</strong> —
+          <a href="https://en.cppreference.com/w/cpp/language/constraints" class="link link-primary">
+            Constraints and concepts
+          </a>
+          (normalizacija i supsumcija ograničenja),
+          <a href="https://en.cppreference.com/w/cpp/language/template_argument_deduction" class="link link-primary">
+            Template argument deduction
+          </a>,
+          <a href="https://en.cppreference.com/w/cpp/language/value_category" class="link link-primary">
+            Value categories
+          </a>,
+          <a href="https://en.cppreference.com/w/cpp/language/sfinae" class="link link-primary">
+            SFINAE
+          </a>.
+        </li>
+        <li>
+          <strong>P2996</strong> — <em>Reflection for C++26</em> (statičke refleksije,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">^^</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">[: :]</code>,
+          <code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">&lt;meta&gt;</code>):
+          <a href="https://wg21.link/p2996" class="link link-primary">wg21.link/p2996</a>
+        </li>
+        <li>
+          <strong>P1306</strong> — <em>Expansion Statements</em>
+          (<code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">template for</code>):
+          <a href="https://wg21.link/p1306" class="link link-primary">wg21.link/p1306</a>
+        </li>
+        <li>
+          <strong>P2662</strong> — <em>Pack Indexing</em>
+          (<code class="rounded bg-base-200 px-1.5 py-0.5 font-mono text-[0.9em]">Ts...[I]</code>):
+          <a href="https://wg21.link/p2662" class="link link-primary">wg21.link/p2662</a>
+        </li>
+        <li>
+          <strong>P1061</strong> — <em>Structured Bindings Can Introduce a Pack</em>:
+          <a href="https://wg21.link/p1061" class="link link-primary">wg21.link/p1061</a>
+        </li>
+        <li>
+          <strong>P3068</strong> — <em>Allowing Exception Throwing in Constant-Evaluation</em>:
+          <a href="https://wg21.link/p3068" class="link link-primary">wg21.link/p3068</a>
+        </li>
+      </ul>
+    </section>
+
+    <%!-- 3. Ostali jezici --%>
+    <section id="ostali-jezici" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        3. Ostali programski jezici u seminaru
+      </h2>
+      <ul class="list-disc space-y-2.5 pl-6 leading-relaxed">
+        <li>
+          <strong>Common Lisp</strong>: Paul Graham, <em>On Lisp</em> (Prentice Hall, 1993) —
+          <a href="https://www.paulgraham.com/onlisp.html" class="link link-primary">paulgraham.com/onlisp.html</a>;
+          Peter Seibel, <em>Practical Common Lisp</em> (Apress, 2005) —
+          <a href="https://gigamonkeys.com/book/" class="link link-primary">gigamonkeys.com/book</a>.
+        </li>
+        <li>
+          <strong>Elixir i Phoenix</strong>:
+          <a href="https://hexdocs.pm/elixir/Macro.html" class="link link-primary">Elixir Macro dokumentacija</a>
+          i
+          <a href="https://hexdocs.pm/phoenix/routing.html" class="link link-primary">Phoenix Routing vodič</a>.
+        </li>
+        <li>
+          <strong>Python</strong>:
+          <a href="https://docs.python.org/3/reference/datamodel.html" class="link link-primary">Python Data Model</a>
+          (introspekcija, metaklase, dekoratori).
+        </li>
+        <li>
+          <strong>Haskell (GHC)</strong>:
+          <a href="https://downloads.haskell.org/ghc/latest/docs/users_guide/exts/" class="link link-primary">GHC User's Guide</a>
+          (<em>Type Families</em> i <em>Template Haskell</em>).
+        </li>
+        <li>
+          <strong>Rust</strong>:
+          <a href="https://doc.rust-lang.org/reference/macros.html" class="link link-primary">The Rust Reference — Macros</a>
+          i
+          <a href="https://doc.rust-lang.org/book/ch20-05-macros.html" class="link link-primary">The Rust Programming Language — Macros</a>.
+        </li>
+        <li>
+          <strong>C pretprocesor</strong>:
+          <a href="https://gcc.gnu.org/onlinedocs/cpp/Macros.html" class="link link-primary">GNU CPP Manual — Macros</a>.
+        </li>
+        <li>
+          <strong>Zig</strong>:
+          <a href="https://ziglang.org/documentation/master/#comptime" class="link link-primary">Zig Language Reference — comptime</a>.
+        </li>
+      </ul>
+    </section>
+
+    <%!-- 4. Korisne poveznice --%>
+    <section id="korisne-poveznice" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        4. Korisne poveznice i alati za C++
+      </h2>
+      <ul class="list-disc space-y-2.5 pl-6 leading-relaxed">
+        <li>
+          <a href="https://godbolt.org/" class="link link-primary font-medium">Compiler Explorer (Godbolt)</a>
+          — interaktivno testiranje C++ koda na različitim prevoditeljima (uključujući najnovije C++26 i refleksijske verzije) i pregled generiranog asemblera.
+        </li>
+        <li>
+          <a href="https://cppinsights.io/" class="link link-primary font-medium">C++ Insights</a>
+          — prikazuje kako prevoditelj iza kulisa instancira predloške, lambde, <em>fold</em> izraze i strukturirana vezanja.
+        </li>
+        <li>
+          <a href="https://en.cppreference.com/" class="link link-primary font-medium">cppreference.com</a>
+          — najpotpunija neslužbena referenca za C++ jezik i standardnu biblioteku.
+        </li>
+        <li>
+          <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" class="link link-primary font-medium">C++ Core Guidelines</a>
+          — skup preporuka za pisanje modernog i sigurnog C++ koda.
+        </li>
+        <li>
+          <a href="https://github.com/pozoj3/mp-cpp-seminar" class="link link-primary font-medium">Repozitorij s kodom seminara</a>
+          — svi primjeri i testovi od C++98 do C++26 korišteni u ovom radu.
+        </li>
+      </ul>
+    </section>
+
+    <%!-- 5. Izjava o korištenju AI --%>
+    <section id="ai-izjava" class="scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-semibold border-b border-base-300 pb-2">
+        5. Izjava o korištenju umjetne inteligencije
+      </h2>
+      <div class="rounded-box border border-base-300 bg-base-200/70 p-6 space-y-3">
+        <p class="leading-relaxed">
+          Pri izradi ovog seminara i prateće web stranice korišteni su alati temeljeni na umjetnoj
+          inteligenciji kao pomoć pri lekturi (ispravljanju pravopisnih i gramatičkih pogrešaka),
+          oblikovanju i stiliziranju HTML/HEEx predložaka u Phoenixu, provjeri tehničkih detalja te
+          traženju i provjeri izvora.
+        </p>
+        <p class="leading-relaxed">
+          Svi koncepti, struktura seminara, objašnjenja i primjeri koda autorovo su djelo te su
+          provjereni i testirani prije objave.
+        </p>
+      </div>
+    </section>
+
+    <p class="pb-8 text-center">
+      <a href="#" class="link link-hover text-sm">Natrag na vrh</a>
+    </p>
+  </article>
+</Layouts.app>
